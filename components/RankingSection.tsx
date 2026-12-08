@@ -42,7 +42,7 @@ export function RankingSection() {
       id="why-lifewise"
       eyebrow="Why LifeWise"
       title="Unique because Family Hub is the product"
-      subtitle="Not a medicine app, not a bill app, not a tracker. Official listing: LifeWise - AI Family Hub on the App Store and Google Play."
+      subtitle="Not a medicine app, not a bill app, not a tracker. Official listing: LifeWise: Smart Life Assistant on Google Play and the App Store."
     >
       <Reveal>
         <div className="mb-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800/90">

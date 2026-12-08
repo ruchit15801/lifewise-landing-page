@@ -118,9 +118,9 @@ export function organizationSchema() {
     name: SITE_NAME,
     legalName: SITE_NAME,
     alternateName: [
-      "LifeWise - AI Family Hub",
-      "LifeWise AI Family Hub",
-      "lifewise-ai-family-hub",
+      "LifeWise: Your Smart Life Assistant",
+      "LifeWise: Smart Life Assistant",
+      "lifewise-smart-life-assistant",
       "LifeWise App",
       "LifeWise India",
       "LifeWise",
@@ -139,7 +139,7 @@ export function organizationSchema() {
     },
     image: `${SITE_URL}/og-image.svg`,
     description:
-      "LifeWise (lifewiseee.com) is the official LifeWise - AI Family Hub app for medicine reminders, bill alerts, Family Hub, and WiseAI. Google Play package: com.lifewise. App Store listing: LifeWise - AI Family Hub. Not affiliated with LifeWise Student Insurance.",
+      "LifeWise (lifewiseee.com) is the official LifeWise: Your Smart Life Assistant app for medicine reminders, bill alerts, Family Hub, and WiseAI. Google Play package: com.lifewise. Store listing: LifeWise: Smart Life Assistant. Not affiliated with LifeWise Student Insurance.",
     email: CONTACT_EMAIL,
     telephone: SUPPORT_PHONE,
     address: {
@@ -174,8 +174,8 @@ export function organizationSchema() {
     },
     knowsAbout: [
       "LifeWise",
-      "LifeWise - AI Family Hub",
-      "LifeWise AI Family Hub",
+      "LifeWise: Your Smart Life Assistant",
+      "LifeWise: Smart Life Assistant",
       "Family Hub",
       "family health management",
       "medicine reminders for parents",
@@ -236,14 +236,14 @@ export function websiteSchema() {
     name: APP_STORE_NAME,
     alternateName: [
       "LifeWise App",
-      "LifeWise AI Family Hub",
-      "lifewise-ai-family-hub",
+      "LifeWise: Smart Life Assistant",
+      "lifewise-smart-life-assistant",
       "lifewiseee.com",
       "com.lifewise"
     ],
     url: SITE_URL,
     description:
-      "Official LifeWise website (lifewiseee.com). Download LifeWise - AI Family Hub on Google Play (com.lifewise) and the App Store for medicine reminders, bill alerts, Family Hub, and WiseAI.",
+      "Official LifeWise website (lifewiseee.com). Download LifeWise: Your Smart Life Assistant on Google Play (com.lifewise) and the App Store for medicine reminders, bill alerts, Family Hub, and WiseAI.",
     publisher: { "@id": ORG_ID },
     inLanguage: ["en-IN", "en", "hi"],
     potentialAction: {
@@ -266,8 +266,8 @@ export function softwareApplicationSchema() {
     alternateName: [
       "LifeWise",
       "LifeWise App",
-      "LifeWise AI Family Hub",
-      "lifewise-ai-family-hub",
+      "LifeWise: Your Smart Life Assistant",
+      "lifewise-smart-life-assistant",
       PLAY_PACKAGE_ID
     ],
     applicationCategory: "LifestyleApplication",
@@ -383,7 +383,7 @@ export function iosApplicationSchema() {
     "@type": "MobileApplication",
     "@id": `${SITE_URL}/#ios-app`,
     name: PLAY_APP_TITLE,
-    alternateName: ["LifeWise", APP_STORE_NAME, "lifewise-ai-family-hub"],
+    alternateName: ["LifeWise", APP_STORE_NAME, "lifewise-smart-life-assistant"],
     operatingSystem: "iOS",
     applicationCategory: "LifestyleApplication",
     url: SITE_URL,
@@ -408,7 +408,7 @@ export function webPageSchema() {
     "@type": "WebPage",
     "@id": `${SITE_URL}/#webpage`,
     url: SITE_URL,
-    name: `${PLAY_APP_TITLE} - Medicine & Bill Reminder App India | Family Hub`,
+    name: `${APP_STORE_NAME} - Medicine & Bill Reminder App India | Family Hub`,
     description: PLAY_SHORT_DESCRIPTION,
     isPartOf: { "@id": WEBSITE_ID },
     about: [{ "@id": APP_ID }, { "@id": `${SITE_URL}/#family-operating-system` }],

@@ -124,7 +124,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "ios", "iphone", "get app", "where to download", "kaise download",
       "link", "google play"
     ],
-    response: "Download LifeWise now on Google Play and the App Store! 📲\n\n🤖 Android: https://play.google.com/store/apps/details?id=com.lifewise\n🍎 iPhone / iPad: https://apps.apple.com/us/app/lifewise-ai-family-hub/id6803865970\n🌐 Website: https://www.lifewiseee.com\n\n⚠️ Only download from lifewiseee.com or official stores. Avoid fake apps with similar names.",
+    response: "Download LifeWise now on Google Play and the App Store! 📲\n\n🤖 Android: https://play.google.com/store/apps/details?id=com.lifewise\n🍎 iPhone / iPad: https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970\n🌐 Website: https://www.lifewiseee.com\n\n⚠️ Only download from lifewiseee.com or official stores. Avoid fake apps with similar names.",
     followUp: "Need help with setup after downloading?"
   },
 

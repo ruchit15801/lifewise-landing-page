@@ -14,7 +14,7 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is LifeWise?",
     answer:
-      "LifeWise - AI Family Hub is a family management app for Indian households: one mobile app that lets one person manage medicine reminders, bills, insurance, health, Family Ledger, documents and daily routines for their entire family, not just themselves. Instead of using 5 different apps for Papa's medicine, Mummy's doctor visits, electricity bills and insurance renewals, everything lives inside one Family Hub, and every family member can see and act on it together.",
+      "LifeWise: Your Smart Life Assistant is a family management app for Indian households: one mobile app that lets one person manage medicine reminders, bills, insurance, health, Family Ledger, documents and daily routines for their entire family, not just themselves. Instead of using 5 different apps for Papa's medicine, Mummy's doctor visits, electricity bills and insurance renewals, everything lives inside one Family Hub, and every family member can see and act on it together.",
     keywords: [
       "what is lifewise",
       "lifewise app kya hai",
@@ -276,13 +276,13 @@ export const SUPPORT_FAQ_ITEMS: FaqItem[] = [
   {
     question: "How do I download the official LifeWise app?",
     answer:
-      "Download LifeWise - AI Family Hub free on Google Play at https://play.google.com/store/apps/details?id=com.lifewise (package com.lifewise) or on the App Store at https://apps.apple.com/us/app/lifewise-ai-family-hub/id6803865970. Use only lifewiseee.com or the official store listings. Avoid similarly named insurance apps.",
+      "Download LifeWise: Your Smart Life Assistant free on Google Play at https://play.google.com/store/apps/details?id=com.lifewise (package com.lifewise) or on the App Store at https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970. Use only lifewiseee.com or the official store listings. Avoid similarly named insurance apps.",
     keywords: ["download", "install", "play store", "app store", "android", "ios", "iphone", "com.lifewise"]
   },
   {
     question: "Is lifewiseee.com the official LifeWise website?",
     answer:
-      "Yes. https://www.lifewiseee.com is the official LifeWise website. The official app is LifeWise - AI Family Hub on the App Store (lifewise-ai-family-hub) and on Google Play (package com.lifewise).",
+      "Yes. https://www.lifewiseee.com is the official LifeWise website. The official app is LifeWise: Smart Life Assistant on Google Play (package com.lifewise) and the App Store (lifewise-smart-life-assistant).",
     keywords: ["official", "lifewiseee", "website", "real lifewise"]
   },
   {

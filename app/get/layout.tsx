@@ -1,9 +1,9 @@
 ﻿import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Download LifeWise – AI Family Hub",
+  title: "Download LifeWise: Your Smart Life Assistant",
   description:
-    "Download LifeWise on iPhone or Android. Your AI-powered family hub for health, schedules and memories.",
+    "Download LifeWise: Your Smart Life Assistant on iPhone or Android for medicines, bills, health & family routines.",
   robots: { index: false, follow: false },
 };
 

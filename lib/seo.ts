@@ -12,7 +12,7 @@ assertPlayListingLimits();
 
 export const SITE_URL = "https://www.lifewiseee.com";
 export const SITE_NAME = "LifeWise";
-export const SITE_TAGLINE = "AI Family Hub";
+export const SITE_TAGLINE = "Your Smart Life Assistant";
 export const SITE_LOCALE = "en_IN";
 
 /**
@@ -20,13 +20,13 @@ export const SITE_LOCALE = "en_IN";
  * ~60 chars ideal for Google title display.
  */
 export const DEFAULT_TITLE =
-  "LifeWise - AI Family Hub | Medicine & Bill Reminders";
+  "LifeWise: Your Smart Life Assistant | Medicine & Bill Reminders";
 
 /**
  * Meta description: 70–160 chars. Brand + intent + CTA.
  */
 export const DEFAULT_DESCRIPTION =
-  "Official LifeWise - AI Family Hub for Indian families. Family Hub, medicine & bills, Family Ledger, health sync & WiseAI. Free on Play & App Store.";
+  "Official LifeWise: Your Smart Life Assistant for Indian families. Family Hub, medicine & bills, Family Ledger, health sync & WiseAI. Free on Play & App Store.";
 
 export const KEYWORDS = [
   ...PLAY_KEYWORDS,
@@ -40,9 +40,9 @@ export const KEYWORDS = [
   "LifeWise website",
   "what is LifeWise",
   "LifeWise kya hai",
-  "LifeWise - AI Family Hub",
-  "LifeWise AI Family Hub",
-  "lifewise-ai-family-hub",
+  "LifeWise: Your Smart Life Assistant",
+  "LifeWise: Smart Life Assistant",
+  "lifewise-smart-life-assistant",
   "LifeWise India",
   "lifewiseee",
   "lifewiseee.com",
@@ -115,14 +115,14 @@ const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: `LifeWise - AI Family Hub | Medicine & Bill Reminders for Indian Families`
+  alt: `LifeWise: Your Smart Life Assistant | Medicine & Bill Reminders for Indian Families`
 };
 
 const OG_IMAGE_ABSOLUTE = {
   url: `${SITE_URL}/og-image.png`,
   width: 1200,
   height: 630,
-  alt: `LifeWise - AI Family Hub | Medicine & Bill Reminders for Indian Families`,
+  alt: `LifeWise: Your Smart Life Assistant | Medicine & Bill Reminders for Indian Families`,
   type: "image/png"
 };
 
@@ -276,7 +276,7 @@ export function buildSupportMetadata(): Metadata {
     openGraph: {
       title: "LifeWise Support - India Customer Care",
       description:
-        "Get help with LifeWise - AI Family Hub for medicine reminders, bills, Family Hub, and plans.",
+        "Get help with LifeWise: Your Smart Life Assistant for medicine reminders, bills, Family Hub, and plans.",
       url: `${SITE_URL}/support`,
       type: "website",
       locale: "en_IN",
@@ -310,9 +310,9 @@ export function buildPrivacyMetadata(): Metadata {
 }
 
 export function buildNotFoundMetadata(): Metadata {
-  const title = "Page not found | LifeWise - AI Family Hub";
+  const title = "Page not found | LifeWise: Your Smart Life Assistant";
   const description =
-    "This LifeWise page does not exist. Go home for LifeWise - AI Family Hub, medicine reminders, bills, or contact support.";
+    "This LifeWise page does not exist. Go home for LifeWise: Your Smart Life Assistant, medicine reminders, bills, or contact support.";
 
   return {
     title: { absolute: title },

@@ -2,30 +2,30 @@
  * Single source of truth for Google Play Console listing copy.
  * Keep website SEO / schema / AEO in sync with these strings.
  *
- * Play limits: title ≤ 30 chars, short description ≤ 80 chars.
+ * Play limits: title <= 30 chars, short description <= 80 chars.
  * Package: com.lifewise
  *
- * NOTE: If you change the live Play Console title, update PLAY_APP_TITLE here first.
+ * NOTE: If you change the live Play Console title, update STORE_LISTING_TITLE in lib/stores.ts first.
  */
 
-import { APP_STORE_NAME, PLAY_STORE_URL } from "@/lib/stores";
+import { PLAY_STORE_URL, STORE_LISTING_TITLE } from "@/lib/stores";
 
 /** Android applicationId / Play package name */
 export const PLAY_PACKAGE_ID = "com.lifewise";
 
-/** Exact Play Store listing title (≤30 chars). Same as App Store name. */
-export const PLAY_APP_TITLE = APP_STORE_NAME;
+/** Exact Play Store listing title (<=30 chars). Unified title without separate subtitle. */
+export const PLAY_APP_TITLE = STORE_LISTING_TITLE;
 
-/** Play short description (≤80 chars) - primary SERP / store snippet keywords */
+/** Play short description (<=80 chars) - primary SERP / store snippet keywords */
 export const PLAY_SHORT_DESCRIPTION =
-  "LifeWise - AI Family Hub for India: medicine, bills, Family Hub & WiseAI.";
+  "LifeWise: Your Smart Life Assistant for India — meds, bills & family.";
 
 /**
  * Play full-description opening (keyword-dense, matches website H1 intent).
  * Use for meta description + AEO citation alignment.
  */
 export const PLAY_FULL_DESCRIPTION_LEAD =
-  "LifeWise - AI Family Hub (lifewise-ai-family-hub) is India's family management app, built for family use. Manage Papa's medicine reminders, electricity (bijli) bills, Health Monitoring with Apple Health / Health Connect, Family Ledger, Family Location, doctor appointments, insurance, subscriptions, and daily routines in one Family Hub, with WiseAI, voice reminders, caregiver alerts, and bill scan OCR. Official app: com.lifewise on Google Play and LifeWise - AI Family Hub on the App Store. Website: lifewiseee.com.";
+  "LifeWise: Your Smart Life Assistant (lifewise-smart-life-assistant) is India's family management app, built for family use. Manage Papa's medicine reminders, electricity (bijli) bills, Health Monitoring with Apple Health / Health Connect, Family Ledger, Family Location, doctor appointments, insurance, subscriptions, and daily routines in one Family Hub, with WiseAI, voice reminders, caregiver alerts, and bill scan OCR. Official app: com.lifewise on Google Play and LifeWise: Smart Life Assistant on the App Store. Website: lifewiseee.com.";
 
 /** Store category alignment for schema */
 export const PLAY_CATEGORY = "Lifestyle";
@@ -37,9 +37,9 @@ export const PLAY_CATEGORY_SCHEMA = "LifestyleApplication";
  */
 export const PLAY_KEYWORDS = [
   "LifeWise",
-  "LifeWise - AI Family Hub",
-  "LifeWise AI Family Hub",
-  "lifewise-ai-family-hub",
+  "LifeWise: Your Smart Life Assistant",
+  "LifeWise: Smart Life Assistant",
+  "lifewise-smart-life-assistant",
   "LifeWise app",
   "LifeWise Android",
   "com.lifewise",
@@ -72,7 +72,7 @@ export const PLAY_KEYWORDS = [
 
 /** Entity disambiguation - another “LifeWise” exists on Play (insurance) */
 export const PLAY_DISAMBIGUATION =
-  "LifeWise (com.lifewise / lifewiseee.com / App Store: LifeWise - AI Family Hub) is a family management app for medicine and bill reminders. It is not LifeWise Student Insurance or LifeWise Assurance Company.";
+  "LifeWise: Your Smart Life Assistant (com.lifewise / lifewiseee.com / Store listing: LifeWise: Smart Life Assistant) is a smart life assistant and family management app for medicine and bill reminders. It is not LifeWise Student Insurance or LifeWise Assurance Company.";
 
 export const PLAY_STORE_LISTING = {
   packageId: PLAY_PACKAGE_ID,

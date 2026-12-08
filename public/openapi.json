@@ -3,7 +3,7 @@
   "info": {
     "title": "LifeWise Family Operating System API",
     "version": "1.0.0",
-    "description": "API for LifeWise AI Family Hub, medicine reminders, bill tracking, family ledger, and subscription checkout."
+    "description": "API for LifeWise: Your Smart Life Assistant — medicine reminders, bill tracking, family ledger, and subscription checkout."
   },
   "servers": [
     {
