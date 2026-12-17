@@ -688,3 +688,26 @@ export function legalPageSchemas(opts: {
     ])
   ];
 }
+
+export function docsPageSchemas() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "@id": `${SITE_URL}/docs#article`,
+      url: `${SITE_URL}/docs`,
+      headline: "LifeWise API & Agent Discovery Documentation",
+      description:
+        "Machine-readable discovery protocols, API catalog, OAuth metadata, AP2, and agent documentation for LifeWise.",
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntityOfPage: `${SITE_URL}/docs`,
+      inLanguage: "en-IN"
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "API & Agent Documentation", path: "/docs" }
+    ])
+  ];
+}

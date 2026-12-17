@@ -28,6 +28,12 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.9
   },
   {
+    path: "/docs",
+    label: "LifeWise API & Agent Discovery Documentation",
+    changeFrequency: "weekly",
+    priority: 0.8
+  },
+  {
     path: "/privacy-policy",
     label: "LifeWise Privacy Policy - DPDP Act India",
     changeFrequency: "monthly",

@@ -1,10 +1,14 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Download LifeWise: Your Smart Life Assistant",
   description:
     "Download LifeWise: Your Smart Life Assistant on iPhone or Android for medicines, bills, health & family routines.",
   robots: { index: false, follow: false },
+  alternates: {
+    canonical: `${SITE_URL}/get`
+  }
 };
 
 /**

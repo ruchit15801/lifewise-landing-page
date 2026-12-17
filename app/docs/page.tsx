@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { docsPageSchemas } from "@/lib/json-ld";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "API & Agent Documentation | LifeWise",
-  description: "Machine-readable discovery protocols, API catalog, and agent documentation for LifeWise."
+  description: "Machine-readable discovery protocols, API catalog, and agent documentation for LifeWise.",
+  alternates: {
+    canonical: `${SITE_URL}/docs`
+  }
 };
 
 export default function DocsPage() {
   return (
-    <main className="section-max py-16 sm:py-20">
+    <>
+      <JsonLd data={docsPageSchemas()} />
+      <main className="section-max py-16 sm:py-20">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">
           LifeWise Developer &amp; Agent Documentation
@@ -99,6 +107,7 @@ export default function DocsPage() {
         </div>
       </div>
     </main>
+    </>
   );
 }
 
