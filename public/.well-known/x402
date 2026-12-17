@@ -1,14 +1,35 @@
 {
-  "status": 402,
-  "title": "Payment Required",
-  "detail": "Payment required to access agentic subscription execution via x402 protocol",
-  "payment": {
-    "version": "1.0.0",
-    "network": "base",
-    "currency": "USDC",
-    "recipient": "0x0000000000000000000000000000000000000000",
-    "amount": "1.00",
-    "facilitator": "https://x402.org/facilitator"
-  }
+  "$schema": "https://x402.org/schema/v1/discovery.json",
+  "x402Version": "1.0",
+  "version": "1.0",
+  "facilitator": "https://facilitator.x402.org",
+  "network": "base",
+  "asset": "USDC",
+  "wallet": "0x2e9f1a2636a0E5728a38F3c3757C4c30c5123d6a",
+  "payTo": "0x2e9f1a2636a0E5728a38F3c3757C4c30c5123d6a",
+  "schemes": ["exact"],
+  "endpoints": [
+    {
+      "path": "/api",
+      "amount": "1000",
+      "currency": "USDC",
+      "scheme": "exact",
+      "description": "LifeWise API & Agent Subscription Execution"
+    },
+    {
+      "path": "/api/v1",
+      "amount": "1000",
+      "currency": "USDC",
+      "scheme": "exact",
+      "description": "LifeWise API v1 Agent Access"
+    },
+    {
+      "path": "/api/payment",
+      "amount": "10000",
+      "currency": "USDC",
+      "scheme": "exact",
+      "description": "LifeWise Agentic Checkout Execution"
+    }
+  ]
 }
 

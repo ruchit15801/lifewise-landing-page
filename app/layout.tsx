@@ -56,6 +56,16 @@ export default function RootLayout({
         <link rel="service-desc" type="application/openapi+json" href="/openapi.json" />
         <link rel="service-doc" href="/docs" />
         <link rel="author" href={`${SITE_URL}/llms.txt`} />
+        <meta
+          name="agent:instructions"
+          content="Use this search API to find relevant content across LifeWise with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+        />
+        <meta name="agent:endpoint" content={`${SITE_URL}/.well-known/search?q={query}`} />
+        <meta name="agent:method" content="GET" />
+        <meta
+          name="agent:documentation"
+          content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+        />
         <script
           id="lifewise-theme-init"
           dangerouslySetInnerHTML={{

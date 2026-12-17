@@ -77,10 +77,22 @@ LifeWise provides standard machine-readable protocols for AI agents:
     }
   }
 
-  return new Response(markdown, {
+  const frontmatter = `---
+agent:
+  endpoint: https://www.lifewiseee.com/.well-known/search?q={query}
+  method: GET
+  instructions: Use this search API to find relevant content across LifeWise with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+`;
+  const body = markdown.startsWith("---\n") || markdown.startsWith("---\r\n") ? markdown : `${frontmatter}${markdown}`;
+
+  return new Response(body, {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      "Content-Signal": "ai-train=yes, search=yes, ai-input=yes",
       "Vary": "Accept",
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"

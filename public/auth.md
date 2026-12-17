@@ -55,6 +55,11 @@ Allows cryptographic identity assertions and federated agent tokens.
   "agent_auth": {
     "skill": "https://www.lifewiseee.com/auth.md",
     "register_uri": "https://www.lifewiseee.com/api/agent/register",
+    "identity_endpoint": "https://www.lifewiseee.com/api/agent/register",
+    "claim_uri": "https://www.lifewiseee.com/api/agent/claim",
+    "claim_endpoint": "https://www.lifewiseee.com/api/agent/claim",
+    "revocation_uri": "https://www.lifewiseee.com/api/agent/revoke",
+    "events_supported": ["revocation", "urn:ietf:params:oauth:event:token-revocation"],
     "methods": [
       {
         "type": "anonymous",

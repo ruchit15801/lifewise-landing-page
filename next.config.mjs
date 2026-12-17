@@ -66,7 +66,7 @@ const nextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Content-Signal", value: "ai-train=no, search=yes, ai-input=no" },
+          { key: "Content-Signal", value: "ai-train=yes, search=yes, ai-input=yes" },
           {
             key: "Link",
             value:
@@ -101,7 +101,7 @@ const nextConfig = {
         source: "/robots.txt",
         headers: [
           { key: "Content-Type", value: "text/plain; charset=utf-8" },
-          { key: "Content-Signal", value: "ai-train=no, search=yes, ai-input=no" },
+          { key: "Content-Signal", value: "ai-train=yes, search=yes, ai-input=yes" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Cache-Control", value: "public, max-age=86400" }
         ]

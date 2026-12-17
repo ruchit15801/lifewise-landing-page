@@ -27,7 +27,7 @@ export function middleware(request: NextRequest) {
     "Link",
     '</.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"; type="application/openapi+json", </docs>; rel="service-doc", </llms.txt>; rel="describedby"'
   );
-  response.headers.set("Content-Signal", "ai-train=no, search=yes, ai-input=no");
+  response.headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
   response.headers.set("Vary", "Accept");
 
   return response;

@@ -11,11 +11,15 @@ export function GET() {
     supportedInterfaces: [
       {
         url: "https://www.lifewiseee.com/api/agent",
+        protocolBinding: "HTTP+JSON",
+        protocolVersion: "1.0",
         transport: "http",
         protocol: "a2a/1.0"
       },
       {
         url: "https://www.lifewiseee.com/api/mcp",
+        protocolBinding: "SSE",
+        protocolVersion: "1.0",
         transport: "sse",
         protocol: "mcp/1.0"
       }
@@ -26,9 +30,9 @@ export function GET() {
       ap2Supported: true,
       extensions: [
         {
-          uri: "https://ap2-protocol.org/specs/v0.1",
+          uri: "https://github.com/google-agentic-commerce/AP2/tree/v0.1.0",
           name: "ap2",
-          description: "Agent Payments Protocol (AP2) extension for secure transaction handling",
+          description: "Agent Payments Protocol (AP2 v0.1.0) extension for secure transaction handling",
           required: true,
           params: {
             role: "merchant",
@@ -36,9 +40,9 @@ export function GET() {
           }
         },
         {
-          uri: "https://protocol.agentpayments.org/extensions/ap2",
+          uri: "https://github.com/google-agentic-commerce/ap2/v1",
           name: "ap2",
-          description: "Agent Payments Protocol (AP2) extension",
+          description: "Agent Payments Protocol (AP2 v1) extension",
           required: true,
           params: {
             role: "merchant",
@@ -46,8 +50,9 @@ export function GET() {
           }
         },
         {
-          uri: "https://github.com/google-agentic-commerce/AP2",
+          uri: "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
           name: "ap2",
+          description: "Agent Payments Protocol (AP2 v0.1) extension",
           required: true,
           params: {
             role: "merchant",
@@ -59,9 +64,9 @@ export function GET() {
     ap2Supported: true,
     extensions: [
       {
-        uri: "https://ap2-protocol.org/specs/v0.1",
+        uri: "https://github.com/google-agentic-commerce/AP2/tree/v0.1.0",
         name: "ap2",
-        description: "Agent Payments Protocol (AP2) extension for secure transaction handling",
+        description: "Agent Payments Protocol (AP2 v0.1.0) extension for secure transaction handling",
         required: true,
         params: {
           role: "merchant",
@@ -69,9 +74,9 @@ export function GET() {
         }
       },
       {
-        uri: "https://protocol.agentpayments.org/extensions/ap2",
+        uri: "https://github.com/google-agentic-commerce/ap2/v1",
         name: "ap2",
-        description: "Agent Payments Protocol (AP2) extension",
+        description: "Agent Payments Protocol (AP2 v1) extension",
         required: true,
         params: {
           role: "merchant",
@@ -79,8 +84,9 @@ export function GET() {
         }
       },
       {
-        uri: "https://github.com/google-agentic-commerce/AP2",
+        uri: "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
         name: "ap2",
+        description: "Agent Payments Protocol (AP2 v0.1) extension",
         required: true,
         params: {
           role: "merchant",
