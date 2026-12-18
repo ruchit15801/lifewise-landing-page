@@ -3,9 +3,18 @@ import { join } from "path";
 import { NextRequest } from "next/server";
 import { GUIDES } from "@/lib/guides-data";
 
-export function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
-  const targetPath = searchParams.get("path") || "/";
+export const dynamic = "force-dynamic";
+
+export function GET(
+  request: NextRequest,
+  context: { params: { slug?: string[] } }
+) {
+  const slugPath = context.params?.slug?.length
+    ? `/${context.params.slug.join("/")}`
+    : "";
+  const headerPath = request.headers.get("x-markdown-path") || "";
+  const queryPath = request.nextUrl.searchParams.get("path") || "";
+  const targetPath = slugPath || headerPath || queryPath || "/";
 
   let markdown = "";
 
@@ -22,7 +31,7 @@ export function GET(request: NextRequest) {
 LifeWise is an AI-powered Family Operating System for Indian and global families.
 
 ## Key Sections
-1. **About LifeWise:** Family Hub, medicine reminders, bill & UPI tracking, document vault, safe places & location sharing, WiseAI assistant.
+1. **About LifeWise:** Family Hub, medicine reminders, Autopilot Safe-to-Spend & EMIs, document vault, safe places & location sharing, WiseAI assistant.
 2. **Subscriptions & Pricing:**
    - Free: Rs. 0
    - Starter: Rs. 99/month (Rs. 799/year)
@@ -45,8 +54,18 @@ LifeWise is built with privacy-by-design principles adhering to India's DPDP Act
 ### Data Collection & Usage:
 - **Location Data:** Strict explicit opt-in only. Used for Family Location & Safe Places. Can be paused or stopped in one tap.
 - **Health Data:** Medicine schedules, adherence logs, health vitals sync (Apple Health & Android Health Connect). Encrypted in transit and at rest.
-- **Financial Data:** Family Ledger & bill reminders. Read-only permissions for Gmail transaction reminders where explicitly authorized.
+- **Financial Data:** Autopilot Safe-to-Spend & Family Money ledger. Read-only permissions for Gmail transaction reminders where explicitly authorized; raw message text is never uploaded or stored.
 - **Advertising:** We never sell personal data and never use it for advertising.
+`;
+  } else if (targetPath.includes("support")) {
+    markdown = `# LifeWise Support & India Customer Care
+
+**Official Support URL:** https://www.lifewiseee.com/support
+**Email:** support@lifewiseee.com
+**WhatsApp & Phone (India):** +91 63538 91986
+**Languages Supported:** English, Hindi, Gujarati, Marathi
+
+Contact our India support team for help with Family Hub setup, caregiver invites, Autopilot EMIs & bills, medicine reminders, or Starter/Family/Pro billing. Average response time is under 24 hours.
 `;
   } else if (targetPath.includes("docs")) {
     markdown = `# LifeWise API & Agent Discovery Documentation
@@ -77,7 +96,7 @@ LifeWise provides standard machine-readable protocols for AI agents:
       ...guide.comparisonRows.map((r) => `| ${r.criterion} | ${r.typical} | ${r.lifewise} |`)
     ].join("\n");
     const qaMd = guide.qas.map((q) => `### ${q.q}\n${q.a}`).join("\n\n");
-    markdown = `# ${guide.h1.en}\n\n> ${guide.pitch.en}\n\n## ${guide.definitionTitle}\n\n**${guide.definitionTerm}** is ${guide.definitionBody}\n\n## ${guide.stepsTitle}\n\n${stepsMd}\n\n## ${guide.comparisonTitle}\n\n${tableMd}\n\n## Frequently Asked Questions\n\n${qaMd}\n`;
+    markdown = `# ${guide.h1.en}\n\n> ${guide.pitch.en}\n\n## ${guide.definitionTitle}\n\n${guide.definitionBody}\n\n## ${guide.stepsTitle}\n\n${stepsMd}\n\n## ${guide.comparisonTitle}\n\n${tableMd}\n\n## Frequently Asked Questions\n\n${qaMd}\n`;
   } else {
     // Default to the comprehensive llms-full.txt or llms.txt
     try {
@@ -115,4 +134,3 @@ agent:
     }
   });
 }
-

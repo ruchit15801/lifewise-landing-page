@@ -482,7 +482,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     updatedAt: "2026-12-18",
     seoTitle: "Medicine Reminder App for Parents & Caregivers India",
     seoDescription:
-      "Never miss Papa or Mummy BP, sugar, or heart doses. Voice reminders in 7 Indian languages, 30-min caregiver escalation, pill stock refill links.",
+      "Never miss Papa or Mummy's BP, sugar, or heart tablets. Senior Mode alerts in 7 Indian languages, 30-min caregiver escalation, and pill stock refills.",
     keywords: [
       "medicine reminder app for parents India",
       "Papa BP tablet reminder",

@@ -15,9 +15,15 @@ export function middleware(request: NextRequest) {
 
   if (hasMarkdownAccept || hasMarkdownParam) {
     const url = request.nextUrl.clone();
-    url.pathname = "/api/markdown";
+    url.pathname = pathname === "/" ? "/api/markdown" : `/api/markdown${pathname}`;
     url.searchParams.set("path", pathname);
-    return NextResponse.rewrite(url);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-markdown-path", pathname);
+    return NextResponse.rewrite(url, {
+      request: {
+        headers: requestHeaders
+      }
+    });
   }
 
   // 2. Normal request flow with enhanced Link & Content-Signal headers

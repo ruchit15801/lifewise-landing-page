@@ -258,6 +258,9 @@ export function SupportSection({
     }
   };
 
+  const CardHeading = titleAs === "h1" ? "h2" : "h3";
+  const PromoHeading = titleAs === "h1" ? "h3" : "h4";
+
   return (
     <SectionShell
       id="support"
@@ -272,7 +275,7 @@ export function SupportSection({
             <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-indigo-100 bg-indigo-50 text-indigo-600">
               <Mail className="h-6 w-6" />
             </div>
-            <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Email Support</h3>
+            <CardHeading className="font-display text-lg font-bold text-slate-900 dark:text-white">Email Support</CardHeading>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Drop us a line anytime. We usually reply within 24 hours.
             </p>
@@ -289,7 +292,7 @@ export function SupportSection({
             <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-emerald-200 bg-emerald-100 text-emerald-700">
               <Phone className="h-6 w-6" />
             </div>
-            <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">WhatsApp & Call</h3>
+            <CardHeading className="font-display text-lg font-bold text-slate-900 dark:text-white">WhatsApp & Call</CardHeading>
             <p className="mt-2 text-sm font-medium leading-relaxed text-slate-700 dark:text-slate-300">
               Message or call the LifeWise India team on WhatsApp.
             </p>
@@ -330,9 +333,9 @@ export function SupportSection({
                 <Sparkles className="h-3.5 w-3.5" />
                 Priority Care
               </div>
-              <h4 className="font-display text-xl font-bold tracking-tight">
+              <PromoHeading className="font-display text-xl font-bold tracking-tight">
                 Family setup, solved with you.
-              </h4>
+              </PromoHeading>
               <p className="mt-2 text-sm leading-relaxed text-indigo-100">
                 Need help inviting caregivers, Senior Mode, or medicine routines?
                 We walk Indian families through setup live.
@@ -370,9 +373,9 @@ export function SupportSection({
             <div className="relative z-10">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  <CardHeading className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                     Send us a message
-                  </h3>
+                  </CardHeading>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     Tell us what you need. We reply to your email.
                   </p>
