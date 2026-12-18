@@ -105,8 +105,8 @@ function subscriptionOffers() {
   ];
 }
 
-const ORG_ID = `${SITE_URL}/#organization`;
-const WEBSITE_ID = `${SITE_URL}/#website`;
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 const APP_ID = `${SITE_URL}/#software`;
 const LOCAL_ID = `${SITE_URL}/#localbusiness`;
 
@@ -288,7 +288,8 @@ export function softwareApplicationSchema() {
       "Health Monitoring with Apple Health and Health Connect",
       "WiseAI family assistant",
       "Voice reminders via OpenAI Whisper",
-      "Bill scan OCR",
+      "Autopilot Safe to Spend Today & Bounce Shield",
+      "New EMI Impact & Loan Killer Calculator",
       "Medicine and bill reminders with caregiver escalation",
       "Caregiver real-time sync",
       "Smart Automation workflows",
@@ -501,29 +502,29 @@ export function howToBillSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How to scan and track an electricity bill in LifeWise",
+    name: "How to calculate Safe to Spend Today with LifeWise Autopilot",
     description:
-      "Use LifeWise Bill Scan OCR to extract due date and amount from an Indian utility bill.",
+      "Lock savings, rent, EMIs, and utility bills in LifeWise Autopilot to see your daily Safe to Spend limit and prevent auto-debit bounces.",
     inLanguage: "en-IN",
     totalTime: "PT2M",
     step: [
       {
         "@type": "HowToStep",
         position: 1,
-        name: "Tap Scan Bill",
-        text: "From the LifeWise home screen, tap Scan Bill."
+        name: "Set budget & savings lock",
+        text: "Enter your monthly budget or salary and lock your monthly savings or SIP target upfront."
       },
       {
         "@type": "HowToStep",
         position: 2,
-        name: "Capture the bill",
-        text: "Photograph the electricity or utility bill. OCR extracts name, amount, and due date."
+        name: "Lock fixed bills & EMIs",
+        text: "Confirm recurring EMIs, rent, electricity bills, credit cards, and household expenses under Fixed Money Shield."
       },
       {
         "@type": "HowToStep",
         position: 3,
-        name: "Save reminder",
-        text: "Confirm the details and save. LifeWise reminds the family before the due date."
+        name: "Follow Safe to Spend & Bounce Shield",
+        text: "Check your Morning Autopilot Brief daily and receive 72-hour low-balance alerts or Salary-Week warnings before any EMI bounce."
       }
     ]
   };
@@ -577,7 +578,7 @@ export function featureItemListSchema() {
         position: 3,
         name: "Bill Management plus Family Ledger",
         description:
-          "Due-date bills stay separate from family money events. Bijli scan OCR and optional ledger posting."
+          "Autopilot locks fixed EMIs and bills, protects against low-balance bounces, and links paid obligations cleanly to Family Ledger."
       },
       {
         "@type": "ListItem",
@@ -708,6 +709,50 @@ export function docsPageSchemas() {
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "API & Agent Documentation", path: "/docs" }
+    ])
+  ];
+}
+
+export function guidePageSchemas(opts: {
+  path: string;
+  headline: string;
+  description: string;
+  category: string;
+  keywords: readonly string[];
+  aboutName: string;
+  aboutDescription: string;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const url = `${SITE_URL}${opts.path}`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${url}#article`,
+      url,
+      headline: opts.headline,
+      description: opts.description,
+      articleSection: opts.category,
+      keywords: opts.keywords.join(", "),
+      datePublished: opts.datePublished ?? "2026-12-18",
+      dateModified: opts.dateModified ?? "2026-12-18",
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntityOfPage: url,
+      image: `${SITE_URL}/og-image.png`,
+      inLanguage: ["en-IN", "en", "hi", "gu"],
+      about: {
+        "@type": "Thing",
+        name: opts.aboutName,
+        description: opts.aboutDescription
+      }
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: opts.aboutName, path: opts.path }
     ])
   ];
 }

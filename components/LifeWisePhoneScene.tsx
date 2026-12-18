@@ -72,7 +72,7 @@ export function screenBeat(screen: PhoneScreen): { icon: LucideIcon; label: stri
     case "score":
       return { icon: CheckCircle2, label: `Life Score ${screen.value}` };
     case "scan":
-      return { icon: Camera, label: screen.ready ? "Amount and due filled" : "Scan the bill" };
+      return { icon: Camera, label: screen.ready ? "Safe to Spend & Shield ready" : "Autopilot locking EMIs" };
     default:
       return { icon: CheckCircle2, label: screen.ok ? `${screen.person} is OK` : `Waiting on ${screen.person}` };
   }
@@ -486,18 +486,18 @@ function ScreenBody({ screen }: { screen: PhoneScreen }) {
 
   if (screen.type === "scan") {
     return (
-      <AppShell tab="reminders" title="Scan bill" subtitle="Photo → due date">
+      <AppShell tab="reminders" title="Autopilot" subtitle="Budget → Safe to Spend">
         <div className="flex h-full flex-col pb-2">
           <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl bg-slate-900 text-white">
-            <div className="absolute inset-6 rounded-xl border border-white/35" />
-            <Camera className="h-8 w-8 text-white/80" />
+            <div className="absolute inset-6 rounded-xl border border-emerald-400/35" />
+            <Camera className="h-8 w-8 text-emerald-300" />
             <p className="mt-2 px-4 text-center text-[13px] font-semibold">{screen.label}</p>
             {screen.ready ? <LiveDot tone="ok" /> : <LiveDot tone="wait" />}
           </div>
           <div className="mt-2 rounded-2xl bg-white px-3 py-2 ring-1 ring-slate-200">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Converted</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Daily Limit</p>
             <p className="text-[13px] font-semibold text-slate-900">
-              {screen.ready ? `${screen.amount} · due ${screen.due}` : "Reading amount and due date…"}
+              {screen.ready ? `${screen.amount} · ${screen.due}` : "Locking savings and EMIs…"}
             </p>
           </div>
         </div>

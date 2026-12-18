@@ -224,7 +224,7 @@ export default function TermsAndConditionsPage() {
             </li>
           </ul>
           <p>
-            Where payment information is imported or captured (e.g. via bill scan OCR), users should
+            Where payment information is imported or captured (e.g. via UPI notification or document OCR), users should
             review and confirm the information before relying on it.
           </p>
         </LegalSection>

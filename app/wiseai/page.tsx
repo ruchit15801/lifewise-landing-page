@@ -1,0 +1,28 @@
+import { GuidePageShell } from "@/components/GuidePageShell";
+import { JsonLd } from "@/components/JsonLd";
+import { buildGuideMetadata, getGuideBySlug } from "@/lib/guides-data";
+import { guidePageSchemas } from "@/lib/json-ld";
+
+const guide = getGuideBySlug("wiseai");
+export const metadata = buildGuideMetadata("wiseai");
+
+export default function WiseAIPage() {
+  return (
+    <>
+      <JsonLd
+        data={guidePageSchemas({
+          path: guide.path,
+          headline: guide.h1.en,
+          description: guide.seoDescription,
+          category: guide.category,
+          keywords: guide.keywords,
+          aboutName: guide.definitionTerm,
+          aboutDescription: guide.definitionBody,
+          datePublished: guide.updatedAt,
+          dateModified: guide.updatedAt
+        })}
+      />
+      <GuidePageShell guide={guide} />
+    </>
+  );
+}

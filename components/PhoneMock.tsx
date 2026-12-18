@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Bell,
-  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -137,7 +136,7 @@ function HomeContent() {
       <div className="grid grid-cols-3 gap-3 px-1 mt-2">
         {[
           { label: "Voice Reminder", icon: Mic, color: "text-indigo-500", border: "border-indigo-100", bg: "bg-indigo-50/50" },
-          { label: "Scan Bills", icon: Camera, color: "text-blue-500", border: "border-blue-100", bg: "bg-blue-50/50" },
+          { label: "Autopilot", icon: ShieldCheck, color: "text-emerald-600", border: "border-emerald-100", bg: "bg-emerald-50/50" },
           { label: "Wise AI", icon: MessageSquare, color: "text-amber-500", border: "border-amber-100", bg: "bg-amber-50/50" },
         ].map((action, i) => (
           <div key={i} className="flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition-transform">

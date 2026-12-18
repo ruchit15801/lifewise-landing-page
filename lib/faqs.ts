@@ -117,13 +117,15 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    question: "Can LifeWise read a bill automatically instead of me typing it?",
+    question: "How does LifeWise Autopilot calculate Safe to Spend Today and protect against EMI bounces?",
     answer:
-      "Yes  the Scan Bill feature lets you photograph any bijli, gas, water, or mobile bill, and LifeWise uses OCR to automatically read the bill name, amount, and due date, then pre-fills the form for you. You just confirm which family member the bill belongs to and save  no manual typing of amounts or dates.",
+      "LifeWise Autopilot locks your savings goal, upcoming EMIs, rent, utility bills, credit card dues, SIPs, and recurring cash expenses first, then divides what remains by the days left in the month to give you an exact Safe to Spend Today number every morning. Smart Bounce Shield also warns if 60%+ of EMIs fall between the 1st and 10th or if your recent 72-hour bank balance is lower than an upcoming auto-debit, while New EMI Impact Check and the Loan Killer Calculator show how new EMIs or extra prepayments change your monthly buffer.",
     keywords: [
-      "scan bill ocr app india",
-      "electricity bill reminder",
-      "bijli bill"
+      "lifewise autopilot",
+      "safe to spend today app india",
+      "emi bounce shield alert",
+      "loan killer calculator",
+      "electricity bill reminder"
     ]
   },
   {
@@ -197,7 +199,7 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
   {
     question: "What do I get for free, and what are the LifeWise paid plans?",
     answer:
-      "LifeWise has a Free plan plus three paid subscriptions: Starter, Family, and Pro. Free is Rs. 0 and includes 2 family members, 3 modules per member, 10 reminders, 7 days of expense history, 1 bill per member, 1 Aadhaar or PAN document, 5 voice uses, 3 bill scans, and 5 WiseAI messages per month, with unlimited push notifications and no ads. Starter is Rs. 99/month or Rs. 799/year (33% off) for 4 members and 8 modules. Family is the recommended plan at Rs. 199/month or Rs. 1,499/year (37% off) with unlimited members, all 20 modules, Money Leak, location for up to 6 people, SOS, and PDF reports. Pro is Rs. 499/month or Rs. 3,999/year for unlimited documents, 300 WiseAI messages, medicine interaction checks, and 5 sub-accounts. Listed prices are INR. The pricing section can show USD, EUR, and GBP converted from INR. Stores bill in your local currency.",
+      "LifeWise has a Free plan plus three paid subscriptions: Starter, Family, and Pro. Free is Rs. 0 and includes 2 family members, 3 modules per member, 10 reminders, 7 days of expense history, 1 bill per member, 1 Aadhaar or PAN document, 5 voice uses, basic Autopilot Safe-to-Spend, and 5 WiseAI messages per month, with unlimited push notifications and no ads. Starter is Rs. 99/month or Rs. 799/year (33% off) for 4 members, 8 modules, and Autopilot Bounce Shield. Family is the recommended plan at Rs. 199/month or Rs. 1,499/year (37% off) with unlimited members, all 20 modules, Autopilot Loan Killer, Money Leak, location for up to 6 people, SOS, and PDF reports. Pro is Rs. 499/month or Rs. 3,999/year for unlimited documents, 300 WiseAI messages, medicine interaction checks, and 5 sub-accounts. Listed prices are INR. The pricing section can show USD, EUR, and GBP converted from INR. Stores bill in your local currency.",
     keywords: [
       "lifewise free plan",
       "lifewise starter 99",
@@ -211,7 +213,7 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
   {
     question: "When does LifeWise show a paywall on the Free plan?",
     answer:
-      "LifeWise uses hard limits, not a broken Free app. The paywall appears when you try to add a 3rd family member, a 4th module on any member, an 11th reminder, history older than 7 days, a 2nd document, a 6th voice reminder in the month, a 4th bill scan, or a 6th WiseAI message. PDF export, monthly reports, bank statement import, and budget limits are paid-plan features. The idea is you need more after regular use, typically within the first one to two months.",
+      "LifeWise uses hard limits, not a broken Free app. The paywall appears when you try to add a 3rd family member, a 4th module on any member, an 11th reminder, history older than 7 days, a 2nd document, a 6th voice reminder in the month, advanced Autopilot Loan Killer/EMI checks, or a 6th WiseAI message. PDF export, monthly reports, bank statement import, and budget limits are paid-plan features. The idea is you need more after regular use, typically within the first one to two months.",
     keywords: [
       "lifewise free limits",
       "lifewise paywall",

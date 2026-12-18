@@ -71,12 +71,12 @@ const features: Feature[] = [
   {
     key: "bills",
     icon: Receipt,
-    title: "Bills",
-    point: "Scan once. Amount and due date fill in. The family is reminded before it is late.",
-    detail: "Paid bills can post once to Family Money so the obligation and the spend stay linked.",
+    title: "Autopilot & Bills",
+    point: "Locks savings, EMIs, and fixed bills upfront. Safe to Spend Today updates live with 3d/1d alerts.",
+    detail: "Bounce Shield warns before low-balance auto-debits fail, and paid bills never double-deduct.",
     screens: [
       { type: "bill", name: "UGVCL Electricity", amount: "₹2,458", due: "15 Oct" },
-      { type: "lock", clock: "9:10", title: "Electricity due in 3 days", body: "Reminder on your phone" },
+      { type: "lock", clock: "9:10", title: "Autopilot · Safe ₹1,000 today", body: "EMIs & bills locked · Electricity due in 3d" },
       { type: "bill", name: "UGVCL Electricity", amount: "₹2,458", due: "15 Oct", paid: true }
     ]
   },
@@ -208,18 +208,18 @@ const features: Feature[] = [
   {
     key: "conversion",
     icon: ScanLine,
-    title: "Conversion",
-    point: "A paper bill becomes amount, due date, then a Family Money line. One capture, not three apps.",
-    detail: "Photo in. Structured bill out. Optional post to the khata when you mark paid.",
+    title: "Autopilot Engine",
+    point: "Detects recurring EMIs and bills, shows Safe to Spend Today, and tests new EMIs + Loan Killer savings.",
+    detail: "Confirm Yes / Edit / Ignore on recurring items, pay via GPay/UPI, and stay ahead of every 1st–10th salary-week crunch.",
     screens: [
-      { type: "scan", label: "Hold over the UGVCL bill" },
-      { type: "scan", label: "Amount and due date found", amount: "₹2,458", due: "15 Oct", ready: true },
-      { type: "bill", name: "UGVCL Electricity", amount: "₹2,458", due: "15 Oct", paid: true },
+      { type: "scan", label: "Fixed Money Shield · EMIs Locked" },
+      { type: "scan", label: "Safe to Spend Today calculated", amount: "₹1,000/day", due: "₹15k locked", ready: true },
+      { type: "bill", name: "Home Loan EMI + Utility", amount: "₹15,000", due: "10th · Protected", paid: true },
       {
         type: "caregiver",
-        person: "Family Money",
-        title: "Posted once",
-        body: "₹2,458 · electricity · on Papa’s card",
+        person: "Loan Killer",
+        title: "+₹1,000/mo saves ₹1.42L interest",
+        body: "Autopilot keeps you bounce-free",
         done: true
       }
     ]

@@ -84,6 +84,15 @@ export function HomeSections() {
           }
         />
       ) : null}
+      <LazySection
+        id="guides"
+        minHeight={480}
+        loader={() =>
+          import("@/components/GuidesShowcaseSection").then((m) => ({
+            default: m.GuidesShowcaseSection
+          }))
+        }
+      />
       <FAQSection />
       <LazySection
         id="support"

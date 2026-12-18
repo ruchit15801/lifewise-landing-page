@@ -94,29 +94,35 @@ export function Features() {
                 <ScanLine className="h-7 w-7" />
               </div>
               <h3 className="mb-3 text-xl font-bold text-slate-900 dark:text-white">
-                Snap & Extract
+                Autopilot &amp; Bounce Shield
               </h3>
               <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-400">
-                Photograph an electricity bill, insurance paper, or lab report. Amounts and due dates
-                fill the form, then sit on the right family member, not a generic inbox.
+                Locks your savings, rent, EMIs, and fixed household bills upfront so you see your
+                true Safe to Spend Today every morning — plus low-balance &amp; 1st–10th salary-week warnings.
               </p>
             </div>
 
             <div className="relative z-10 mt-4 border-t border-slate-100 pt-4 dark:border-slate-800/60">
               <div className="mx-auto w-full max-w-[240px] rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm dark:border-slate-700/50 dark:bg-slate-900/60">
-                <div className="relative mb-3 h-24 w-full overflow-hidden rounded-xl border border-slate-300 bg-slate-200 dark:border-slate-700 dark:bg-slate-800">
-                  <div className="absolute left-0 top-0 h-1 w-full animate-[scan_2s_ease-in-out_infinite] bg-sky-500 shadow-[0_0_15px_rgba(14,165,233,0.8)]" />
-                  <div className="absolute inset-4 flex flex-col justify-center gap-2 rounded-lg border border-dashed border-slate-400 p-2 dark:border-slate-600">
-                    <div className="h-2 w-full rounded bg-slate-300 dark:bg-slate-700" />
-                    <div className="h-2 w-3/4 rounded bg-slate-300 dark:bg-slate-700" />
-                    <div className="h-2 w-1/2 rounded bg-slate-300 dark:bg-slate-700" />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-[11px] font-bold">
-                  <span className="text-slate-500 dark:text-slate-400">Due: 15 Aug</span>
-                  <span className="rounded bg-sky-100 px-2 py-0.5 text-sky-700 dark:bg-sky-500/20 dark:text-sky-400">
-                    ₹2,450
+                <div className="mb-2 flex items-center justify-between text-[11px] font-bold">
+                  <span className="text-emerald-600 dark:text-emerald-400">Safe to Spend Today</span>
+                  <span className="rounded bg-emerald-100 px-2 py-0.5 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                    ₹1,000 / day
                   </span>
+                </div>
+                <div className="space-y-1.5 rounded-xl border border-slate-200/80 bg-white p-2.5 text-[11px] dark:border-slate-700/50 dark:bg-slate-800/70">
+                  <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                    <span>Budget ₹50,000</span>
+                    <span>30 days left</span>
+                  </div>
+                  <div className="flex items-center justify-between font-semibold text-indigo-600 dark:text-indigo-300">
+                    <span>Locked EMIs &amp; Bills</span>
+                    <span>- ₹15,000</span>
+                  </div>
+                  <div className="flex items-center justify-between font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span>Locked Savings / SIP</span>
+                    <span>- ₹5,000</span>
+                  </div>
                 </div>
               </div>
             </div>

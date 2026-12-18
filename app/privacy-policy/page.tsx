@@ -143,7 +143,7 @@ export default function PrivacyPolicyPage() {
             2.6 Camera, photos, microphone and speech
           </h3>
           <p>
-            Camera and gallery are used for scanning bills, documents and receipts (OCR). Microphone
+            Camera and gallery are used for scanning documents, IDs, and receipts (OCR). Microphone
             and speech are used for voice expense entry and voice reminders. Access is requested
             only when you use these features.
           </p>

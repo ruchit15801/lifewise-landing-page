@@ -22,7 +22,7 @@ function MobileHeroShot({ className }: { className?: string }) {
   return (
     <Image
       src="/app-screens/home.png"
-      alt="LifeWise home: Voice Reminder, Scan Bills, and WiseAI"
+      alt="LifeWise home: Voice Reminder, Autopilot, and WiseAI"
       width={390}
       height={844}
       priority

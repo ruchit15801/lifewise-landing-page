@@ -22,6 +22,48 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 1
   },
   {
+    path: "/guides",
+    label: "LifeWise Guides & Interactive Feature Library",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/autopilot",
+    label: "LifeWise Autopilot: Safe to Spend Today, Bounce Shield & Loan Killer",
+    changeFrequency: "weekly",
+    priority: 0.95
+  },
+  {
+    path: "/family-hub",
+    label: "LifeWise Family Hub: 22 Member Modules",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/medicine-reminders",
+    label: "Medicine Reminder App for Parents & Caregivers India",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/family-money",
+    label: "Family Money Shared Khata & Safety Net Funds",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/wiseai",
+    label: "WiseAI Bilingual Voice & Privacy-First Family Assistant",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/family-safety",
+    label: "Family Safety, Consent Location, SOS & Wearables Sync",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
     path: "/support",
     label: "LifeWise Support & Contact India | Customer Care WhatsApp",
     changeFrequency: "weekly",

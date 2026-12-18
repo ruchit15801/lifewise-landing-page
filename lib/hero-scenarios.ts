@@ -65,34 +65,34 @@ export const HERO_SCENARIOS: HeroScenario[] = [
     key: "bills",
     icon: Receipt,
     badge: {
-      en: "Bill Tracker",
-      gu: "બિલ મેનેજમેન્ટ",
-      hi: "बिल ट्रैकर"
+      en: "Autopilot & Bills",
+      gu: "Autopilot અને બિલ",
+      hi: "Autopilot और बिल"
     },
     question: {
-      en: "Late fee on electricity bill?",
-      gu: "લાઈટ બિલ પર પેનલ્ટી લાગી ગઈ?",
-      hi: "बिजली बिल पर लेट फीस लग गई?"
+      en: "EMIs and bills eating your month?",
+      gu: "EMI અને બિલથી મહિનાનું બજેટ બગડે છે?",
+      hi: "EMI और बिल से महीने का बजट बिगड़ता है?"
     },
     resolution: {
-      en: "Never pay a penalty again.",
-      gu: "હવે ક્યારેય પેનલ્ટી નહીં ભરવી પડે.",
-      hi: "अब कभी पेनाल्टी नहीं लगेगी।"
+      en: "Know your Safe to Spend Today.",
+      gu: "રોજની Safe to Spend લિમિટ જુઓ.",
+      hi: "हर दिन की Safe to Spend लिमिट जानें।"
     },
     subline: {
-      en: "Scan any utility bill once. LifeWise tracks due dates, auto-calculates amounts, and alerts the whole family.",
-      gu: "ઘરનું કોઈપણ બિલ એકવાર સ્કેન કરો. LifeWise છેલ્લી તારીખ ટ્રેક કરીને સમયસર આખા પરિવારને યાદ કરાવશે.",
-      hi: "कोई भी बिल एक बार स्कैन करें। LifeWise तारीख ट्रैक करके आखिरी तारीख से पहले पूरे परिवार को अलर्ट भेजता है।"
+      en: "Autopilot locks savings, rent, EMIs, and bills upfront — showing your true daily limit plus Bounce Shield and 3-day reminders.",
+      gu: "Autopilot બચત, ભાડું, બિલ અને EMIs પહેલેથી અલગ રાખીને આજે તમે કેટલા રૂપિયા બેફિકર વાપરી શકો તે દરરોજ સવારે બતાવે છે.",
+      hi: "Autopilot आपकी बचत, किराया, बिल और EMIs पहले ही अलग रखकर हर सुबह बताता है कि आज आप बेफिक्र होकर कितना खर्च कर सकते हैं।"
     },
     problem: {
-      en: "Late fee on the electricity bill again",
-      gu: "લાઈટ બિલ ભરવામાં મોડું થવાથી પેનલ્ટી લાગી",
-      hi: "बिजली बिल लेट होने से लेट फीस लग गई"
+      en: "Salary vanishes before rent, EMIs, and bijli bills",
+      gu: "EMI અને બિલ કપાયા પહેલાં જ બજેટ ખર્ચાઈ જાય છે",
+      hi: "EMI और बिजली बिल से पहले ही सैलरी खर्च हो जाती है"
     },
     solution: {
-      en: "Scan once, get reminded 3 days before the due date",
-      gu: "એકવાર બિલ સ્કેન કરો, છેલ્લી તારીખના 3 દિવસ પહેલા સમયસર રિમાઇન્ડર મેળવો",
-      hi: "एक बार स्कैन करें, आखिरी तारीख से 3 दिन पहले रिमाइंडर पाएं"
+      en: "Autopilot locks EMIs & bills, guards low balance, and alerts 3d/1d early",
+      gu: "Autopilot EMIs લોક રાખે છે, બાઉન્સ પહેલાં ચેતવે છે અને 3 દિવસ પહેલાં યાદ કરાવે છે",
+      hi: "Autopilot EMIs लॉक रखता है, लो-बैलेंस अलर्ट और 3 दिन पहले रिमाइंडर देता है"
     },
     fixLabel: {
       en: "LifeWise Fix",

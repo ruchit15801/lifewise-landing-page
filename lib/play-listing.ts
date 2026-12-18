@@ -25,7 +25,7 @@ export const PLAY_SHORT_DESCRIPTION =
  * Use for meta description + AEO citation alignment.
  */
 export const PLAY_FULL_DESCRIPTION_LEAD =
-  "LifeWise: Your Smart Life Assistant (lifewise-smart-life-assistant) is India's family management app, built for family use. Manage Papa's medicine reminders, electricity (bijli) bills, Health Monitoring with Apple Health / Health Connect, Family Ledger, Family Location, doctor appointments, insurance, subscriptions, and daily routines in one Family Hub, with WiseAI, voice reminders, caregiver alerts, and bill scan OCR. Official app: com.lifewise on Google Play and LifeWise: Smart Life Assistant on the App Store. Website: lifewiseee.com.";
+  "LifeWise: Your Smart Life Assistant (lifewise-smart-life-assistant) is India's family management app, built for family use. Manage Papa's medicine reminders, electricity (bijli) bills, Autopilot Safe-to-Spend & EMI Bounce Shield, Health Monitoring with Apple Health / Health Connect, Family Ledger, Family Location, doctor appointments, insurance, subscriptions, and daily routines in one Family Hub, with WiseAI, voice reminders, and caregiver alerts. Official app: com.lifewise on Google Play and LifeWise: Smart Life Assistant on the App Store. Website: lifewiseee.com.";
 
 /** Store category alignment for schema */
 export const PLAY_CATEGORY = "Lifestyle";
@@ -55,7 +55,10 @@ export const PLAY_KEYWORDS = [
   "bijli bill reminder",
   "WiseAI",
   "voice reminder",
-  "bill scan OCR",
+  "Lifewise Autopilot",
+  "safe to spend app",
+  "EMI bounce shield",
+  "Loan Killer calculator",
   "caregiver app India",
   "family management app",
   "Family Ledger",

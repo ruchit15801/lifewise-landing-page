@@ -40,18 +40,18 @@ const HERO_FEATURES: HeroFeature[] = [
     icon: Mic,
     title: "Voice reminder in Hindi / Gujarati",
     point:
-      "Home screen Voice Reminder  spoken alerts parents actually understand.",
+      "Home screen Voice Reminder — spoken alerts parents actually understand.",
     image: "/app-screens/feature-home.jpg",
-    alt: "LifeWise home with Voice Reminder, Scan Bills and Wise AI"
+    alt: "LifeWise home with Voice Reminder, Autopilot and Wise AI"
   },
   {
     key: "scan",
     icon: ScanLine,
-    title: "Scan Bill & reminders",
+    title: "Autopilot Safe-to-Spend & EMIs",
     point:
-      "Bills and subscriptions in one list  amount, due date, overdue clear.",
+      "Locks savings, EMIs, and bills first so Safe to Spend Today stays real — with 3d/1d alerts.",
     image: "/app-screens/feature-reminders.jpg",
-    alt: "LifeWise Reminders screen with electricity bill and Netflix"
+    alt: "LifeWise Autopilot and Reminders screen with electricity bill and EMI schedule"
   },
   {
     key: "family",

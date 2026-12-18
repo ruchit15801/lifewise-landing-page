@@ -17,8 +17,8 @@ export const HOME_QUICK_ACTIONS = [
   },
   {
     icon: "camera" as const,
-    title: "Scan Bill",
-    desc: "Google ML Kit OCR extracts bill name, amount, and due date. Auto-fills the bill form for any family member."
+    title: "Autopilot",
+    desc: "Locks savings, rent, EMIs, and fixed bills first so you see your real Safe to Spend Today every morning — with Bounce Shield and Loan Killer."
   },
   {
     icon: "ai" as const,
@@ -81,7 +81,7 @@ export const FREE_PLAN = {
     "1 bill per member (max 2 bills)",
     "1 document (Aadhaar or PAN only)",
     "Voice reminder: 5 uses per month",
-    "Bill scan: 3 scans per month",
+    "Autopilot: Safe to Spend Today & 2 fixed bills",
     "WiseAI chat: 5 messages per month",
     "Unlimited push notifications",
     "iOS + Android, no ads"
@@ -93,7 +93,7 @@ export const FREE_PLAN = {
     "History older than 7 days",
     "PDF export and monthly report",
     "Bank statement import and budget limits",
-    "2nd document, 6th voice use, 4th scan, or 6th WiseAI message"
+    "2nd document, 6th voice use, or 6th WiseAI message"
   ]
 } as const;
 
@@ -118,7 +118,7 @@ export const STARTER_PLAN = {
     "Monthly spending summary and basic charts",
     "5 bills per member",
     "10 documents (all types)",
-    "Voice: 30/month, bill scan: 20/month, WiseAI: 30/month",
+    "Voice: 30/month, WiseAI: 30/month, Autopilot Bounce Shield",
     "Bank statement PDF import: 1 per month",
     "Basic monthly report in-app (no PDF export)",
     "1 caregiver per family member",
@@ -156,7 +156,7 @@ export const FAMILY_PLAN = {
     "Full spending dashboard",
     "Unlimited bill tracking",
     "50 documents (all types, all members)",
-    "Unlimited voice reminders and bill scans",
+    "Unlimited voice reminders & full Autopilot (EMI check + Loan Killer)",
     "WiseAI chat: 100 messages per month",
     "Unlimited bank statement PDF imports",
     "Full monthly and annual reports with PDF export",
@@ -352,7 +352,7 @@ export const PRICING_FEATURES = [
   { name: "Bill tracking", free: "1 per member", starter: "5 per member", family: "Unlimited", pro: "Unlimited" },
   { name: "Documents", free: "1 (Aadhaar or PAN)", starter: "10", family: "50", pro: "Unlimited" },
   { name: "Voice reminder", free: "5 / month", starter: "30 / month", family: "Unlimited", pro: "Unlimited" },
-  { name: "Bill scan (OCR)", free: "3 / month", starter: "20 / month", family: "Unlimited", pro: "Unlimited" },
+  { name: "Autopilot (Safe-to-Spend & EMIs)", free: "Basic (2 fixed)", starter: "Full + Bounce Shield", family: "Full + Loan Killer", pro: "Unlimited + Loan Killer" },
   { name: "WiseAI chat", free: "5 messages", starter: "30 messages", family: "100 messages", pro: "300 messages" },
   { name: "Bank PDF import", free: "Not available", starter: "1 / month", family: "Unlimited", pro: "Unlimited" },
   { name: "PDF reports", free: "Not available", starter: "Not available", family: "Yes", pro: "Yes" },

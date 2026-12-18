@@ -102,7 +102,7 @@ export function WebMcpProvider() {
           properties: {
             page: {
               type: "string",
-              description: "Target page: home, pricing, terms, privacy, support, get"
+              description: "Target page: home, guides, autopilot, family-hub, medicine-reminders, family-money, wiseai, family-safety, docs, pricing, terms, privacy, support, get"
             }
           }
         },
@@ -110,6 +110,14 @@ export function WebMcpProvider() {
           const page = String(args.page || "home").toLowerCase();
           const siteMap: Record<string, string> = {
             home: "https://www.lifewiseee.com/",
+            guides: "https://www.lifewiseee.com/guides",
+            autopilot: "https://www.lifewiseee.com/autopilot",
+            "family-hub": "https://www.lifewiseee.com/family-hub",
+            "medicine-reminders": "https://www.lifewiseee.com/medicine-reminders",
+            "family-money": "https://www.lifewiseee.com/family-money",
+            wiseai: "https://www.lifewiseee.com/wiseai",
+            "family-safety": "https://www.lifewiseee.com/family-safety",
+            docs: "https://www.lifewiseee.com/docs",
             pricing: "https://www.lifewiseee.com/#pricing",
             terms: "https://www.lifewiseee.com/terms-and-conditions",
             privacy: "https://www.lifewiseee.com/privacy-policy",

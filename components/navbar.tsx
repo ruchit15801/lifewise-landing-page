@@ -12,6 +12,7 @@ const navItems = [
   { href: "#who-its-for", label: "Who it's for" },
   { href: "#in-the-app", label: "In the app" },
   { href: "#pricing", label: "Pricing" },
+  { href: "/guides", label: "Guides" },
   { href: "#faq", label: "FAQ" },
   { href: "#support", label: "Support" }
 ];
@@ -91,7 +92,15 @@ export function Navbar() {
     className: string;
     onClick?: () => void;
   }) => {
-    const isActive = active === item.href;
+    const isRoute = item.href.startsWith("/");
+    const isActive = !isRoute && active === item.href;
+    if (isRoute) {
+      return (
+        <Link href={item.href} onClick={onClick} className={className}>
+          <span className="relative z-10">{item.label}</span>
+        </Link>
+      );
+    }
     return (
       <a
         href={`/${item.href}`}

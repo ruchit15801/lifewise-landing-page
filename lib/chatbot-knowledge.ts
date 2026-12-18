@@ -67,7 +67,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "split expense", "expense tracking"
     ],
     response: "Family Ledger is LifeWise's family money module inside Family Hub.\n\nRecord: amount, category, paid by, expense for, payment method, date, optional receipt.\nIt answers who paid and for whom. Bill Management answers what still needs to be paid.\nWhen you mark a bill paid, LifeWise can ask to add that amount to Family Ledger once, so the two records stay linked without duplicating the payment.",
-    followUp: "Want bill scan OCR or Money Leak alerts next?"
+    followUp: "Want Autopilot Safe-to-Spend or Money Leak alerts next?"
   },
 
   {
@@ -97,10 +97,10 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     triggers: [
       "bill", "electricity", "bijli", "recharge", "mobile bill",
       "gas bill", "broadband", "credit card", "rent", "upi",
-      "payment", "due date", "utility", "scan bill"
+      "payment", "due date", "utility", "upi pay"
     ],
-    response: "Never miss a bill again! 💡\n\nLifeWise tracks all your bills:\n⚡ Electricity & Gas\n📱 Mobile Recharge\n🌐 Broadband / WiFi\n💳 Credit Card\n🏠 Rent & Maintenance\n\n📅 Set due dates (e.g., every 15th) with reminders days before\n💰 Track amounts in ₹\n📸 Scan Bill: 3 scans/month on Free, 20 on Starter, unlimited on Family and Pro. Camera OCR auto-fills bill details.\n\nMoney Leak Detection is on the Family and Pro plans. It flags unused subscriptions and suggests savings.",
-    followUp: "Want to know about pricing or other features?"
+    response: "Never miss a bill or EMI again with Autopilot! 💡\n\nLifeWise Fixed Money Shield tracks all commitments in one place:\n⚡ Electricity, Gas & Fiber\n🏠 Rent & Home/Bike EMIs\n💳 Credit Card bills & SIPs\n🥛 Cash household costs (Milk, Maid, Tuition)\n\n📅 Alerts at 3 days before, 1 day before, and on due date\n💳 One-tap Pay via GPay / UPI + Paid/Unpaid toggle\n🛡️ Bounce Shield warns before low-balance auto-debits fail\n\nMoney Leak Detection also flags unused subscriptions on Family & Pro.",
+    followUp: "Want Safe-to-Spend & Loan Killer details next?"
   },
 
   // ── Pricing ──
@@ -112,7 +112,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "subscription", "plan", "rupees",
       "rs", "monthly", "yearly", "payment plan", "kimat", "rate", "kya app free hai", "is it free", "paywall"
     ],
-    response: "LifeWise has Free plus three paid plans.\n\nFREE Rs. 0:\n• 2 family members, 3 modules each, 10 reminders\n• 7 days expense history, 1 bill per member, 1 document\n• Voice 5/month, bill scan 3/month, WiseAI 5/month\n• Unlimited push notifications, no ads\n\nSTARTER Rs. 99/month or Rs. 799/year (33% off):\n• 4 members, 8 modules, 50 reminders, 3 months history\n• 1 caregiver per member, in-app monthly report (no PDF)\n\nFAMILY Rs. 199/month or Rs. 1,499/year (37% off), recommended:\n• Unlimited members, all 20 modules, Money Leak, SOS\n• Location for up to 6, PDF reports, WiseAI 100/month\n\nPRO Rs. 499/month or Rs. 3,999/year:\n• Everything in Family, unlimited documents, WiseAI 300/month\n• Medicine interaction checker, 5 sub-accounts, 24-hour support\n\nPrices are listed in INR. The website can show USD, EUR, and GBP converted from INR. Cancel from Profile, then Subscription.",
+    response: "LifeWise has Free plus three paid plans.\n\nFREE Rs. 0:\n• 2 family members, 3 modules each, 10 reminders\n• 7 days expense history, 1 bill per member, 1 document\n• Voice 5/month, Autopilot Safe-to-Spend (2 fixed items), WiseAI 5/month\n• Unlimited push notifications, no ads\n\nSTARTER Rs. 99/month or Rs. 799/year (33% off):\n• 4 members, 8 modules, 50 reminders, 3 months history\n• 1 caregiver per member, in-app monthly report (no PDF)\n\nFAMILY Rs. 199/month or Rs. 1,499/year (37% off), recommended:\n• Unlimited members, all 20 modules, Money Leak, SOS\n• Location for up to 6, PDF reports, WiseAI 100/month\n\nPRO Rs. 499/month or Rs. 3,999/year:\n• Everything in Family, unlimited documents, WiseAI 300/month\n• Medicine interaction checker, 5 sub-accounts, 24-hour support\n\nPrices are listed in INR. The website can show USD, EUR, and GBP converted from INR. Cancel from Profile, then Subscription.",
     followUp: "Ready to download, or have questions about specific features?"
   },
 
@@ -251,18 +251,18 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "bolo", "awaz", "speech"
     ],
     response: "Set reminders with your voice! 🎤\n\nJust speak naturally on the Home screen:\n\n\"Papa ki medicine 8 baje\"\n\"Mummy ka doctor appointment Friday\"\n\"Bijli ka bill 15 tarikh ko\"\n\n⚡ Whisper AI detects:\n• Which family member\n• Time & date\n• Type of reminder\n\nWorks in Hindi & English. No typing needed!\n\nFree includes 5 voice reminders per month. Starter 30. Family and Pro are unlimited.",
-    followUp: "Want bill scan or plan limits?"
+    followUp: "Want Autopilot Safe-to-Spend or plan limits?"
   },
 
-  // ── Scan Bill ──
+  // ── Autopilot ──
   {
-    intent: "scan_bill",
+    intent: "autopilot",
     triggers: [
-      "scan", "camera", "ocr", "photo bill", "bill photo",
-      "capture bill", "scan bill"
+      "autopilot", "safe to spend", "emi", "loan", "loan killer",
+      "bounce shield", "salary week", "emi impact", "low balance"
     ],
-    response: "Scan bills instantly with your camera! 📸\n\n📱 Tap Scan Bill on Home screen\n📷 Point camera at any bill\n🤖 Google ML Kit OCR extracts:\n• Bill name / provider\n• Amount in ₹\n• Due date\n\n✅ Auto-fills the bill form for any family member. No manual entry needed!\n\nFree includes 3 bill scans per month. Starter 20. Family and Pro are unlimited.",
-    followUp: "Want pricing or Family Ledger next?"
+    response: "Meet LifeWise Autopilot — your daily Safe to Spend Today shield! 🛡️\n\n💡 How it works:\n• Locks Savings/SIP, Rent, EMIs, Bills, Credit Cards & cash expenses upfront\n• Shows exact Safe to Spend Today divided across remaining days\n\n🚨 Smart Bounce Shield:\n• Salary-Week (1st–10th) Warning if 60%+ EMIs fall early in the month\n• 72h Low-Balance Check compares bank balance SMS against upcoming auto-debits\n\n🧮 Two Smart Decision Tools:\n• New EMI Impact Check: test how a new loan/EMI shrinks your daily safe limit\n• Loan Killer Calculator: see total ₹ interest saved & months shaved off early by paying +₹500/+₹1,000 extra or lump sums!",
+    followUp: "Try the live calculator at /autopilot or check Family Plans!"
   }
 ];
 

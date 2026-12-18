@@ -176,7 +176,7 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Product links" className="space-y-3 lg:col-span-2 lg:col-start-6">
+          <nav aria-label="Product links" className="space-y-3 lg:col-span-2">
             <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Product</div>
             <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
               <li>
@@ -218,6 +218,47 @@ export function Footer() {
                 >
                   App Store
                 </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Feature guides" className="space-y-3 lg:col-span-2">
+            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Guides</div>
+            <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/guides">
+                  All Guides
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/autopilot">
+                  Autopilot &amp; Loan Killer
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/family-hub">
+                  Family Hub
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/medicine-reminders">
+                  Medicine Reminders
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/family-money">
+                  Family Money
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/wiseai">
+                  WiseAI &amp; Voice
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/family-safety">
+                  Safety &amp; Watch Sync
+                </Link>
               </li>
             </ul>
           </nav>

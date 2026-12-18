@@ -27,7 +27,7 @@ const PLAN_SUMMARY: Record<PlanTier, { bestFor: string; points: readonly string[
     points: [
       "2 family members",
       "10 reminders",
-      "Bill scan and WiseAI to try",
+      "Autopilot Safe-to-Spend & WiseAI",
       "No ads, no card needed"
     ]
   },
@@ -45,7 +45,7 @@ const PLAN_SUMMARY: Record<PlanTier, { bestFor: string; points: readonly string[
     points: [
       "Unlimited members and reminders",
       "All modules for every member",
-      "Unlimited voice reminders and bill scans",
+      "Unlimited voice & full Autopilot + Loan Killer",
       "SOS, family location and PDF reports"
     ]
   },

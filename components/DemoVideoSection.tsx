@@ -164,7 +164,7 @@ export function DemoVideoSection() {
       id="demo"
       eyebrow="20-sec demo"
       title="See LifeWise in one short film."
-      subtitle="Papa's reminder, bill scan, Family Hub watch how the day changes."
+      subtitle="Papa's reminder, Autopilot Safe-to-Spend, Family Hub — watch how the day changes."
       className="py-5 sm:py-7"
     >
       <Reveal>

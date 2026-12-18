@@ -1,6 +1,7 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { NextRequest } from "next/server";
+import { GUIDES } from "@/lib/guides-data";
 
 export function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -62,6 +63,21 @@ LifeWise provides standard machine-readable protocols for AI agents:
 - **Universal Commerce Protocol (UCP):** https://www.lifewiseee.com/.well-known/ucp
 - **x402 Payment Protocol:** https://www.lifewiseee.com/.well-known/x402
 `;
+  } else if (targetPath === "/guides" || targetPath.startsWith("/guides/")) {
+    const items = GUIDES.map(
+      (g) => `- [${g.definitionTerm}](https://www.lifewiseee.com${g.path}): ${g.cardSummary}`
+    ).join("\n");
+    markdown = `# LifeWise Feature Guides & Calculators\n\nExplore detailed interactive guides for LifeWise: Your Smart Life Assistant:\n\n${items}\n`;
+  } else if (GUIDES.some((g) => targetPath === g.path || targetPath.startsWith(`${g.path}/`))) {
+    const guide = GUIDES.find((g) => targetPath === g.path || targetPath.startsWith(`${g.path}/`))!;
+    const stepsMd = guide.steps.map((s, idx) => `${idx + 1}. **${s.title}** — ${s.detail}`).join("\n");
+    const tableMd = [
+      `| Capability | Typical Apps | LifeWise |`,
+      `|---|---|---|`,
+      ...guide.comparisonRows.map((r) => `| ${r.criterion} | ${r.typical} | ${r.lifewise} |`)
+    ].join("\n");
+    const qaMd = guide.qas.map((q) => `### ${q.q}\n${q.a}`).join("\n\n");
+    markdown = `# ${guide.h1.en}\n\n> ${guide.pitch.en}\n\n## ${guide.definitionTitle}\n\n**${guide.definitionTerm}** is ${guide.definitionBody}\n\n## ${guide.stepsTitle}\n\n${stepsMd}\n\n## ${guide.comparisonTitle}\n\n${tableMd}\n\n## Frequently Asked Questions\n\n${qaMd}\n`;
   } else {
     // Default to the comprehensive llms-full.txt or llms.txt
     try {
