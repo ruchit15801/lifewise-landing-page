@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 import { Bot, MessageCircle, Send, X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/components/cn";
 import {
   getChatbotGreeting,
-  getChatbotReply,
+  getChatbotReplyWithContext,
   getQuickReplies,
   type ChatMessage
 } from "@/lib/chatbot";
@@ -38,8 +39,52 @@ function TypingIndicator() {
   );
 }
 
+const LINK_REGEX =
+  /(https?:\/\/[^\s)]+|\/(?:autopilot|family-hub|medicine-reminders|family-money|wiseai|family-safety|insurance-vault|life-score|family-trips|nri-parents-care|guides|support)\b)/g;
+
+function renderFormattedText(text: string, isUser: boolean, onNavigate: () => void): ReactNode[] {
+  const parts = text.split(LINK_REGEX);
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (part.startsWith("http://") || part.startsWith("https://")) {
+      return (
+        <a
+          key={`${idx}-${part}`}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            "underline underline-offset-2 break-all font-semibold",
+            isUser ? "text-white" : "text-indigo-600 hover:text-indigo-800 dark:text-indigo-300"
+          )}
+        >
+          {part.replace(/^https?:\/\//, "")}
+        </a>
+      );
+    }
+    if (part.startsWith("/")) {
+      return (
+        <Link
+          key={`${idx}-${part}`}
+          href={part}
+          onClick={onNavigate}
+          className={cn(
+            "inline-block rounded-md px-1.5 py-0.5 font-semibold underline underline-offset-2",
+            isUser
+              ? "bg-white/20 text-white"
+              : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-500/20 dark:text-indigo-200"
+          )}
+        >
+          {part}
+        </Link>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 /* ── Single message bubble ── */
-function MessageBubble({ message }: { message: ChatMessage }) {
+function MessageBubble({ message, onNavigate }: { message: ChatMessage; onNavigate: () => void }) {
   const isUser = message.role === "user";
   return (
     <motion.div
@@ -58,10 +103,10 @@ function MessageBubble({ message }: { message: ChatMessage }) {
           "max-w-[82%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed",
           isUser
             ? "bg-gradient-to-br from-primary to-indigo-600 text-white rounded-br-md"
-            : "border border-slate-200/70 bg-white/80 text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 rounded-bl-md"
+            : "border border-slate-200/70 bg-white/95 text-slate-800 dark:border-white/10 dark:bg-slate-900/90 dark:text-slate-200 rounded-bl-md"
         )}
       >
-        {message.text}
+        {renderFormattedText(message.text, isUser, onNavigate)}
       </div>
     </motion.div>
   );
@@ -72,6 +117,8 @@ export function SupportChatbot() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
+  const [quickReplies, setQuickReplies] = useState<readonly string[]>(() => getQuickReplies());
+  const lastIntentRef = useRef<string>("greeting");
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -80,9 +127,10 @@ export function SupportChatbot() {
     if (open && messages.length === 0) {
       setIsTyping(true);
       const timer = setTimeout(() => {
-        setMessages([{ id: uid(), role: "bot", text: getChatbotGreeting() }]);
+        setMessages([{ id: uid(), role: "bot", text: getChatbotGreeting(), intent: "greeting" }]);
+        lastIntentRef.current = "greeting";
         setIsTyping(false);
-      }, 600);
+      }, 400);
       return () => clearTimeout(timer);
     }
   }, [open, messages.length]);
@@ -100,7 +148,7 @@ export function SupportChatbot() {
   // Focus input when opened
   useEffect(() => {
     if (open) {
-      setTimeout(() => inputRef.current?.focus(), 300);
+      setTimeout(() => inputRef.current?.focus(), 250);
     }
   }, [open]);
 
@@ -113,18 +161,22 @@ export function SupportChatbot() {
     setInput("");
     setIsTyping(true);
 
-    // Simulate realistic typing delay (300-900ms based on response length)
-    const reply = getChatbotReply(trimmed);
-    const delay = Math.min(300 + reply.length * 1.5, 900);
+    const result = getChatbotReplyWithContext(trimmed, lastIntentRef.current);
+    const delay = Math.min(260 + result.text.length * 0.9, 650);
 
     setTimeout(() => {
-      const botMsg: ChatMessage = { id: uid(), role: "bot", text: reply };
+      const botMsg: ChatMessage = {
+        id: uid(),
+        role: "bot",
+        text: result.text,
+        intent: result.intent
+      };
+      lastIntentRef.current = result.intent;
+      setQuickReplies(result.quickReplies);
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
     }, delay);
   }, []);
-
-  const quickReplies = getQuickReplies();
 
   return (
     <>
@@ -137,7 +189,7 @@ export function SupportChatbot() {
             exit={{ opacity: 0, y: 20, scale: 0.92 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "fixed z-[60] flex flex-col overflow-hidden rounded-3xl border border-slate-200/60 bg-white/[0.97] shadow-2xl backdrop-blur-2xl",
+              "fixed z-[60] flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white/[0.98] shadow-2xl",
               "dark:border-white/10 dark:bg-slate-950/[0.97]",
               "bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 left-4 sm:left-auto sm:w-[min(100vw-2rem,26rem)]",
               "max-h-[min(75dvh,36rem)]"
@@ -178,7 +230,7 @@ export function SupportChatbot() {
             {/* Messages */}
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4 scrollbar-none">
               {messages.map((m) => (
-                <MessageBubble key={m.id} message={m} />
+                <MessageBubble key={m.id} message={m} onNavigate={() => setOpen(false)} />
               ))}
               {isTyping && <TypingIndicator />}
             </div>
@@ -230,9 +282,9 @@ export function SupportChatbot() {
 
               <p className="mt-2 text-center text-[10px] text-slate-400">
                 Powered by LifeWise AI •{" "}
-                <a href="#support" className="font-semibold text-primary hover:underline" onClick={() => setOpen(false)}>
+                <Link href="/support" className="font-semibold text-primary hover:underline" onClick={() => setOpen(false)}>
                   Contact human support
-                </a>
+                </Link>
               </p>
             </div>
           </motion.div>

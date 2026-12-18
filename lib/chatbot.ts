@@ -6,9 +6,11 @@
 import { FAQ_ITEMS, SUPPORT_FAQ_ITEMS } from "@/lib/faqs";
 import { SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY } from "@/lib/support";
 import {
-  KNOWLEDGE_BASE,
-  SYNONYMS,
+  AFFIRMATIVES,
   GREETINGS,
+  KNOWLEDGE_BASE,
+  NEGATIVES,
+  SYNONYMS,
   THANKS,
   type KnowledgeEntry
 } from "@/lib/chatbot-knowledge";
@@ -17,31 +19,74 @@ export type ChatMessage = {
   id: string;
   role: "user" | "bot";
   text: string;
+  intent?: string;
+};
+
+export type ChatReplyResult = {
+  text: string;
+  intent: string;
+  quickReplies: readonly string[];
 };
 
 const GREETING_RESPONSE =
-  "Namaste! 🙏 I'm LifeWise Assistant, your smart guide to India's Family Operating System.\n\nI can help you with:\n💊 Medicine reminders\n💡 Bill tracking\n👨‍👩‍👧‍👦 Family Hub & Caregivers\n💰 Pricing & Plans\n🤖 WiseAI features\n🆘 SOS & Safety\n📲 Download & Setup\n\nAsk me anything about LifeWise!";
+  "Namaste! 🙏 I'm LifeWise Assistant, your smart guide to India's Family Operating System.\n\nI can help you with:\n💊 Medicine reminders & 30-min alerts\n💸 Autopilot Safe-to-Spend & Loan Killer\n👨‍👩‍👧‍👦 Family Hub (22 modules) & Caregivers\n💰 Pricing & Plans (Free, ₹99, ₹199, ₹499)\n🔐 Insurance Vault, Trips & NRI Care\n📲 Download & Setup\n\nAsk me anything about LifeWise!";
 
 const THANKS_RESPONSE =
   "You're welcome! 🙏 Happy to help. Feel free to ask anything else about LifeWise anytime!";
 
+const NO_RESPONSE =
+  "No problem at all! 😊 Feel free to ask anytime about Family Hub, Autopilot, medicine reminders, NRI parent care, or download links.";
+
 const FALLBACK =
-  `I appreciate your question! While I don't have a specific answer for that, here's how to get help:\n\n📧 Email: ${SUPPORT_EMAIL}\n📞 Call/WhatsApp: ${SUPPORT_PHONE_DISPLAY}\n\nOr scroll to the Support form on this page. Our team replies within 24 hours!\n\nYou can also try asking me about features, pricing, medicine reminders, or Family Hub.`;
+  `I'd love to help with that! Here are ways to reach our team or jump to what you need:\n\n📧 Email: ${SUPPORT_EMAIL}\n📞 Call/WhatsApp: ${SUPPORT_PHONE_DISPLAY}\n🌐 Support page: /support\n\nOr pick a topic below like Plan Pricing, All 22 Features, Autopilot, or Medicine Reminders!`;
 
 const QUICK_REPLIES = [
   "What is LifeWise?",
   "Plan pricing ₹",
+  "All 22 features",
   "Medicine reminder setup",
-  "Family Hub features",
   "Download the app"
 ] as const;
 
 function normalize(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9\s₹]/g, " ")
+    .replace(/[^\da-z\u0900-\u097F\u0A80-\u0AFF₹\s]/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function stripLeadingAffirmative(q: string): string {
+  const words = q.split(" ");
+  if (words.length <= 1) return q;
+  if (AFFIRMATIVES[words[0]]) {
+    return words.slice(1).join(" ");
+  }
+  return q;
+}
+
+function isPureAffirmative(q: string): boolean {
+  if (AFFIRMATIVES[q]) return true;
+  const words = q.split(" ").filter(Boolean);
+  return words.length > 0 && words.length <= 3 && words.every((w) => Boolean(AFFIRMATIVES[w]));
+}
+
+function isPureNegative(q: string): boolean {
+  if (NEGATIVES[q]) return true;
+  const words = q.split(" ").filter(Boolean);
+  return words.length > 0 && words.length <= 2 && words.every((w) => Boolean(NEGATIVES[w]));
+}
+
+function formatEntryReply(entry: KnowledgeEntry, prefix = ""): ChatReplyResult {
+  let reply = prefix ? `${prefix}\n\n${entry.response}` : entry.response;
+  if (entry.followUp) {
+    reply += `\n\n${entry.followUp}`;
+  }
+  return {
+    text: reply,
+    intent: entry.intent,
+    quickReplies: entry.quickReplies ?? QUICK_REPLIES
+  };
 }
 
 /** Expand query words using synonym map */
@@ -61,6 +106,7 @@ function expandWithSynonyms(words: string[]): string[] {
 /** Score a knowledge entry against user query */
 function scoreEntry(query: string, entry: KnowledgeEntry): number {
   const q = normalize(query);
+  if (!q) return 0;
   const words = q.split(" ").filter((w) => w.length >= 2);
   const expanded = expandWithSynonyms(words);
   let score = 0;
@@ -68,7 +114,8 @@ function scoreEntry(query: string, entry: KnowledgeEntry): number {
   // Direct trigger match (highest weight)
   for (const trigger of entry.triggers) {
     const t = normalize(trigger);
-    if (q === t) return 100; // exact match
+    if (!t) continue;
+    if (q === t) return 100;
     if (q.includes(t)) score += 15;
     if (t.includes(q) && q.length > 3) score += 12;
   }
@@ -96,12 +143,13 @@ function scoreEntry(query: string, entry: KnowledgeEntry): number {
 /** Score FAQ items as fallback */
 function scoreFaq(query: string, faq: (typeof FAQ_ITEMS)[number]): number {
   const q = normalize(query);
+  if (!q) return 0;
   const words = q.split(" ").filter((w) => w.length >= 2);
   const expanded = expandWithSynonyms(words);
   let score = 0;
 
   const question = normalize(faq.question);
-  if (q.includes(question) || question.includes(q)) score += 10;
+  if (q.includes(question) || (question.includes(q) && q.length >= 4)) score += 10;
 
   for (const word of expanded) {
     if (word.length < 3) continue;
@@ -123,41 +171,78 @@ export function getQuickReplies(): readonly string[] {
   return QUICK_REPLIES;
 }
 
-export function getChatbotReply(userMessage: string): string {
-  const q = normalize(userMessage);
+export function getChatbotReplyWithContext(
+  userMessage: string,
+  lastIntent?: string
+): ChatReplyResult {
+  const rawNormalized = normalize(userMessage);
 
-  if (!q) return "Please type your question about LifeWise. I'm here to help! 😊";
+  if (!rawNormalized) {
+    return {
+      text: "Please type your question about LifeWise. I'm here to help! 😊",
+      intent: lastIntent ?? "greeting",
+      quickReplies: QUICK_REPLIES
+    };
+  }
 
-  // Check greetings
-  const firstWord = q.split(" ")[0];
-  if (GREETINGS[firstWord] || GREETINGS[q]) {
-    return GREETING_RESPONSE;
+  // Check pure greeting
+  const firstWord = rawNormalized.split(" ")[0];
+  if (
+    (GREETINGS[rawNormalized] || GREETINGS[firstWord]) &&
+    rawNormalized.split(" ").length <= 2
+  ) {
+    return {
+      text: GREETING_RESPONSE,
+      intent: "greeting",
+      quickReplies: QUICK_REPLIES
+    };
   }
 
   // Check thanks
-  if (THANKS[q] || THANKS[firstWord]) {
-    return THANKS_RESPONSE;
+  if (THANKS[rawNormalized] || THANKS[firstWord]) {
+    return {
+      text: THANKS_RESPONSE,
+      intent: "thanks",
+      quickReplies: ["Plan pricing ₹", "Download the app", "All 22 features"]
+    };
   }
+
+  // Check polite negative / decline ("no", "nahi", "not now")
+  if (isPureNegative(rawNormalized)) {
+    return {
+      text: NO_RESPONSE,
+      intent: "neutral",
+      quickReplies: QUICK_REPLIES
+    };
+  }
+
+  // Check pure affirmative continuation ("yes", "ha", "haan", "ok", "sure", "batao", etc.)
+  if (isPureAffirmative(rawNormalized)) {
+    const prevEntry = lastIntent
+      ? KNOWLEDGE_BASE.find((e) => e.intent === lastIntent)
+      : undefined;
+    const targetIntent = prevEntry?.nextIntent ?? (lastIntent === "pricing" ? "download" : "pricing");
+    const nextEntry = KNOWLEDGE_BASE.find((e) => e.intent === targetIntent) ?? KNOWLEDGE_BASE[0];
+    return formatEntryReply(nextEntry, "Sure! Here are the details:");
+  }
+
+  const effectiveQuery = stripLeadingAffirmative(rawNormalized);
 
   // Score all knowledge entries
   let bestEntry: KnowledgeEntry | null = null;
   let bestScore = 0;
 
   for (const entry of KNOWLEDGE_BASE) {
-    const s = scoreEntry(userMessage, entry);
+    const s = scoreEntry(effectiveQuery, entry);
     if (s > bestScore) {
       bestScore = s;
       bestEntry = entry;
     }
   }
 
-  // If knowledge base has a good match
+  // If knowledge base has a solid match
   if (bestEntry && bestScore >= 6) {
-    let reply = bestEntry.response;
-    if (bestEntry.followUp) {
-      reply += "\n\n" + bestEntry.followUp;
-    }
-    return reply;
+    return formatEntryReply(bestEntry);
   }
 
   // Fall back to FAQ matching (landing product + support transactional)
@@ -166,7 +251,7 @@ export function getChatbotReply(userMessage: string): string {
   let bestFaqScore = 0;
 
   for (const faq of allFaqs) {
-    const s = scoreFaq(userMessage, faq);
+    const s = scoreFaq(effectiveQuery, faq);
     if (s > bestFaqScore) {
       bestFaqScore = s;
       bestFaq = faq;
@@ -174,8 +259,20 @@ export function getChatbotReply(userMessage: string): string {
   }
 
   if (bestFaqScore >= 3) {
-    return bestFaq.answer;
+    return {
+      text: `${bestFaq.answer}\n\nWould you like to check pricing, features, or download links?`,
+      intent: "pricing_hint",
+      quickReplies: ["Plan pricing ₹", "All 22 features", "Download the app"]
+    };
   }
 
-  return FALLBACK;
+  return {
+    text: FALLBACK,
+    intent: "fallback",
+    quickReplies: QUICK_REPLIES
+  };
+}
+
+export function getChatbotReply(userMessage: string): string {
+  return getChatbotReplyWithContext(userMessage).text;
 }
