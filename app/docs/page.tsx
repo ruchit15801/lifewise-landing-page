@@ -5,8 +5,9 @@ import { docsPageSchemas } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "API & Agent Documentation",
-  description: "Machine-readable discovery protocols, API catalog, OpenAPI specs, and agent documentation for LifeWise.",
+  title: "API, MCP & Agent Discovery Documentation",
+  description:
+    "Explore LifeWise machine-readable API catalog, OpenAPI spec, A2A Agent Card with AP2, MCP Server Card, x402 payment, Auth.md, and AI Search endpoints.",
   alternates: {
     canonical: `${SITE_URL}/docs`
   }
@@ -99,6 +100,7 @@ export default function DocsPage() {
               <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/llms.txt</code>{" "}
               and{" "}
               <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/llms-full.txt</code>.
+              Machine discovery is also published via DNS-AID (<code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">_agents.lifewiseee.com</code>), RFC 8288 <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Link</code> headers, WebMCP tools, and explicit <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Content-Signal</code> directives in <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/robots.txt</code>.
             </p>
           </section>
 

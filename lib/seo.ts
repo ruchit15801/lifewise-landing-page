@@ -261,9 +261,9 @@ export function buildHomeMetadata(): Metadata {
 
 export function buildSupportMetadata(): Metadata {
   return {
-    title: { absolute: "LifeWise Support | Contact India Customer Care" },
+    title: { absolute: "LifeWise Support & Contact Details | Customer Care" },
     description:
-      "Contact LifeWise India: support@lifewiseee.com or WhatsApp +91 63538 91986. Help with Family Hub, bills, and billing.",
+      "Official LifeWise Support & contact details for Indian families. Reach India customer care by email, WhatsApp, or phone for medicine, bill & plan help.",
     keywords: [
       "LifeWise support",
       "LifeWise customer care",
