@@ -163,7 +163,7 @@ export function StoreDownloadButtons({
           centered && "text-center",
           variant === "dark" || variant === "hero"
             ? "font-medium text-white/85"
-            : "text-slate-600 dark:text-slate-400"
+            : "font-medium text-slate-700 dark:text-slate-300"
         )}
       >
         {helperText}

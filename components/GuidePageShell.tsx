@@ -137,7 +137,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <StoreDownloadButtons align="start" variant="hero" />
+                <StoreDownloadButtons align="start" variant="light" />
               </div>
             </div>
           </motion.header>
