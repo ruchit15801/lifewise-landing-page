@@ -20,13 +20,13 @@ export const SITE_LOCALE = "en_IN";
  * ~60 chars ideal for Google title display.
  */
 export const DEFAULT_TITLE =
-  "LifeWise: Your Smart Life Assistant | Medicine & Bill Reminders";
+  "LifeWise: Your Smart Life Assistant | Medicine & Bills";
 
 /**
  * Meta description: 70–160 chars. Brand + intent + CTA.
  */
 export const DEFAULT_DESCRIPTION =
-  "Official LifeWise: Your Smart Life Assistant for Indian families. Family Hub, medicine & bills, Family Ledger, health sync & WiseAI. Free on Play & App Store.";
+  "Official LifeWise: Your Smart Life Assistant for Indian families. Family Hub, medicine & bill reminders, Family Ledger & WiseAI. Free on Play & App Store.";
 
 export const KEYWORDS = [
   ...PLAY_KEYWORDS,

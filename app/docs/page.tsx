@@ -5,8 +5,8 @@ import { docsPageSchemas } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "API & Agent Documentation | LifeWise",
-  description: "Machine-readable discovery protocols, API catalog, and agent documentation for LifeWise.",
+  title: "API & Agent Documentation",
+  description: "Machine-readable discovery protocols, API catalog, OpenAPI specs, and agent documentation for LifeWise.",
   alternates: {
     canonical: `${SITE_URL}/docs`
   }
@@ -95,7 +95,27 @@ export default function DocsPage() {
               <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                 Accept: text/markdown
               </code>{" "}
-              returns an LLM-optimized Markdown representation.
+              returns an LLM-optimized Markdown representation. Full plaintext references are also published at{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/llms.txt</code>{" "}
+              and{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/llms-full.txt</code>.
+            </p>
+          </section>
+
+          <section className="glass p-6">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              Agent Search &amp; Payments (x402 / AP2)
+            </h2>
+            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Query indexed site content directly using Cloudflare Search for Agents via{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                /.well-known/search?q=medicine
+              </code>
+              . Protected API endpoints (<code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/api</code>,{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/api/v1</code>, and{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/api/payment</code>) advertise Base USDC payment requirements via x402 headers and AP2 merchant extensions, with discovery metadata at{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/.well-known/x402</code> and{" "}
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/auth.md</code>.
             </p>
           </section>
         </div>
