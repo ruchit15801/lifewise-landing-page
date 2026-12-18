@@ -261,7 +261,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "autopilot", "safe to spend", "emi", "loan", "loan killer",
       "bounce shield", "salary week", "emi impact", "low balance"
     ],
-    response: "Meet LifeWise Autopilot — your daily Safe to Spend Today shield! 🛡️\n\n💡 How it works:\n• Locks Savings/SIP, Rent, EMIs, Bills, Credit Cards & cash expenses upfront\n• Shows exact Safe to Spend Today divided across remaining days\n\n🚨 Smart Bounce Shield:\n• Salary-Week (1st–10th) Warning if 60%+ EMIs fall early in the month\n• 72h Low-Balance Check compares bank balance SMS against upcoming auto-debits\n\n🧮 Two Smart Decision Tools:\n• New EMI Impact Check: test how a new loan/EMI shrinks your daily safe limit\n• Loan Killer Calculator: see total ₹ interest saved & months shaved off early by paying +₹500/+₹1,000 extra or lump sums!",
+    response: "Meet LifeWise Autopilot, your daily Safe to Spend Today shield! 🛡️\n\n💡 How it works:\n• Locks Savings/SIP, Rent, EMIs, Bills, Credit Cards & cash expenses upfront\n• Shows exact Safe to Spend Today divided across remaining days\n\n🚨 Smart Bounce Shield:\n• Salary-Week (1st–10th) Warning if 60%+ EMIs fall early in the month\n• 72h Low-Balance Check compares bank balance SMS against upcoming auto-debits\n\n🧮 Two Smart Decision Tools:\n• New EMI Impact Check: test how a new loan/EMI shrinks your daily safe limit\n• Loan Killer Calculator: see total ₹ interest saved & months shaved off early by paying +₹500/+₹1,000 extra or lump sums!",
     followUp: "Try the live calculator at /autopilot or check Family Plans!"
   }
 ];

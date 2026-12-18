@@ -80,7 +80,7 @@ export const HERO_SCENARIOS: HeroScenario[] = [
       hi: "हर दिन की Safe to Spend लिमिट जानें।"
     },
     subline: {
-      en: "Autopilot locks savings, rent, EMIs, and bills upfront — showing your true daily limit plus Bounce Shield and 3-day reminders.",
+      en: "Autopilot locks savings, rent, EMIs, and bills upfront, showing your true daily limit plus Bounce Shield and 3-day reminders.",
       gu: "Autopilot બચત, ભાડું, બિલ અને EMIs પહેલેથી અલગ રાખીને આજે તમે કેટલા રૂપિયા બેફિકર વાપરી શકો તે દરરોજ સવારે બતાવે છે.",
       hi: "Autopilot आपकी बचत, किराया, बिल और EMIs पहले ही अलग रखकर हर सुबह बताता है कि आज आप बेफिक्र होकर कितना खर्च कर सकते हैं।"
     },

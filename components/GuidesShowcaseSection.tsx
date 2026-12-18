@@ -25,7 +25,7 @@ export function GuidesShowcaseSection() {
             Test Safe to Spend Today, Bounce Shield &amp; Extra EMI Savings live
           </h3>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Available in English, हिंदी &amp; ગુજરાતી — enter any salary, locked EMIs, or loan balance to preview your exact daily budget and interest saved.
+            Available in English, हिंदी &amp; ગુજરાતી: enter any salary, locked EMIs, or loan balance to preview your exact daily budget and interest saved.
           </p>
         </div>
         <Link
@@ -45,12 +45,12 @@ export function GuidesShowcaseSection() {
               className="group flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/85 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-premium dark:border-white/10 dark:bg-slate-800/75 dark:hover:border-indigo-500/40"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                     <GuideBadgeIcon slug={g.slug} />
                     {g.category}
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     {g.readTime}
                   </span>
                 </div>

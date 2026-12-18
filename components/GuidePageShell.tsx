@@ -43,8 +43,8 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
         className="pointer-events-none fixed inset-0 bg-grid opacity-[0.3] dark:opacity-[0.16]"
       />
 
-      <main id="main-content" className="relative z-10 pb-12 pt-24 sm:pt-28">
-        <div className="section-max space-y-10 sm:space-y-12">
+      <main id="main-content" className="relative z-10 pb-6 pt-24 sm:pb-8 sm:pt-28">
+        <div className="section-max space-y-8 sm:space-y-10">
           {/* Breadcrumb + Language Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -99,13 +99,13 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               aria-hidden
               className={cn("pointer-events-none absolute inset-0 bg-gradient-to-br opacity-60", guide.accentGradient)}
             />
-            <div className="relative z-10 max-w-4xl">
+            <div className="relative z-10 w-full">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/90 bg-white/90 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-slate-900/80 dark:text-indigo-300">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-indigo-200/90 bg-white/90 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-slate-900/80 dark:text-indigo-300">
                   <GuideBadgeIcon slug={guide.slug} />
                   {guide.badge[lang]}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">
                   <Clock className="h-3.5 w-3.5" />
                   {guide.readTime}
                 </span>
@@ -283,11 +283,16 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                   className="group glass flex flex-col justify-between p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-300 dark:hover:border-indigo-500/40"
                 >
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-300">
-                      <GuideBadgeIcon slug={item.slug} />
-                      {item.category}
-                    </span>
-                    <h3 className="mt-2 font-display text-base font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                        <GuideBadgeIcon slug={item.slug} />
+                        {item.category}
+                      </span>
+                      <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        {item.readTime}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 font-display text-base font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
                       {item.definitionTerm}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -299,11 +304,31 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                   </div>
                 </Link>
               ))}
+              <Link
+                href="/guides"
+                className="group glass flex flex-col justify-between border-indigo-200/80 bg-indigo-50/40 p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-400 dark:border-indigo-500/25 dark:bg-indigo-950/25"
+              >
+                <div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white">
+                    <BookOpen className="h-3.5 w-3.5" />
+                    Full Playbook
+                  </span>
+                  <h3 className="mt-2.5 font-display text-base font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
+                    Browse All 6 Feature Guides
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    Compare every LifeWise capability, test live calculators, and switch guides in EN, Hindi, and Gujarati.
+                  </p>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-300">
+                  Open Guides Hub <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
             </div>
           </section>
         </div>
 
-        <DownloadCTA />
+        <DownloadCTA embedded />
       </main>
     </div>
   );

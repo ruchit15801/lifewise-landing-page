@@ -18,7 +18,7 @@ export const PLAY_APP_TITLE = STORE_LISTING_TITLE;
 
 /** Play short description (<=80 chars) - primary SERP / store snippet keywords */
 export const PLAY_SHORT_DESCRIPTION =
-  "LifeWise: Your Smart Life Assistant for India — meds, bills & family.";
+  "LifeWise: Your Smart Life Assistant for India: meds, bills & family.";
 
 /**
  * Play full-description opening (keyword-dense, matches website H1 intent).

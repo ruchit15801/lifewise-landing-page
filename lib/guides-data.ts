@@ -89,14 +89,14 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
         title: "1. Safe to Spend Today",
         points: [
           "Separates your savings target, month-to-date spend, and all unpaid EMIs/bills to compute one exact daily limit.",
-          "Updates live whenever you mark a bill Paid or add a daily UPI/Cash expense — and never deducts the same bill twice."
+          "Updates live whenever you mark a bill Paid or add a daily UPI/Cash expense, and never deducts the same bill twice."
         ]
       },
       {
         title: "2. Fixed Money Shield (Rent, EMIs & Bills)",
         points: [
           "Keeps rent, loan EMIs, electricity-gas-fiber bills, milk/maid/tuition cash expenses, credit cards, and SIPs in one place.",
-          "Detects recurring patterns from SMS or history and asks Yes / Edit / Ignore — wrong entries never auto-save.",
+          "Detects recurring patterns from SMS or history and asks Yes / Edit / Ignore so wrong entries never auto-save.",
           "Pay directly via GPay / UPI apps from inside the bill card and flip Paid / Unpaid with one tap."
         ]
       },
@@ -110,7 +110,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
       {
         title: "4. On-Time Reminders & Morning Daily Brief",
         points: [
-          "Sends scheduled reminders 3 days before, 1 day before, and on the due date — and stops alerts once marked Paid.",
+          "Sends scheduled reminders 3 days before, 1 day before, and on the due date, and stops alerts once marked Paid.",
           "Morning Autopilot Brief lands at your chosen hour so every day starts with exact clarity on safe daily spend."
         ]
       },
@@ -122,7 +122,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
         ]
       }
     ],
-    decisionTitle: "Interactive Autopilot Calculators — Test Your Numbers Live"
+    decisionTitle: "Interactive Autopilot Calculators: Test Your Numbers Live"
   },
   gu: {
     title: "Real-World ઉદાહરણ: મહિનાનું બજેટ ₹50,000",
@@ -139,7 +139,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
         title: "1. Safe to Spend Today (આજની ચોક્કસ ખર્ચ મર્યાદા)",
         points: [
           "તમારી બચત, અત્યાર સુધીનો ખર્ચ અને બાકી Fixed બિલો/EMIs અલગ કાઢીને રોજની exact લિમિટ આપે છે.",
-          "બિલ Paid કરો કે UPI/Cash ખર્ચ ઉમેરો એટલે તરત રિયલ-ટાઇમ અપડેટ થાય — કોઈ બિલ બે વાર બાદ થતું નથી."
+          "બિલ Paid કરો કે UPI/Cash ખર્ચ ઉમેરો એટલે તરત રિયલ-ટાઇમ અપડેટ થાય છે અને કોઈ બિલ બે વાર બાદ થતું નથી."
         ]
       },
       {
@@ -160,7 +160,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
       {
         title: "4. On-Time Reminders & Morning Daily Brief",
         points: [
-          "દરેક બિલ માટે 3 દિવસ પહેલાં, 1 દિવસ પહેલાં અને Due તારીખે રિમાઇન્ડર — Paid થયે એલર્ટ જાતે બંધ.",
+          "દરેક બિલ માટે 3 દિવસ પહેલાં, 1 દિવસ પહેલાં અને Due તારીખે રિમાઇન્ડર આવે છે, અને Paid થયે એલર્ટ જાતે બંધ થાય છે.",
           "રોજ સવારે Morning Autopilot Brief દ્વારા આજની સેફ ખર્ચ લિમિટ તરત મળી જાય."
         ]
       },
@@ -172,7 +172,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
         ]
       }
     ],
-    decisionTitle: "લાઈવ Autopilot સિમ્યુલેટર — તમારા બજેટ સાથે ટેસ્ટ કરો"
+    decisionTitle: "લાઈવ Autopilot સિમ્યુલેટર: તમારા બજેટ સાથે ટેસ્ટ કરો"
   },
   hi: {
     title: "Real-World उदाहरण: महीने का बजट ₹50,000",
@@ -189,7 +189,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
         title: "1. Safe to Spend Today (आज की सटीक खर्च सीमा)",
         points: [
           "बचत, अब तक का खर्च और बचे Fixed बिल/EMIs अलग रखकर रोज़ की सटीक खर्च सीमा दिखाता है।",
-          "बिल Paid करने या UPI/Cash खर्च जोड़ते ही रियल-टाइम अपडेट होता है — कोई बिल दो बार नहीं घटता।"
+          "बिल Paid करने या UPI/Cash खर्च जोड़ते ही रियल-टाइम अपडेट होता है, और कोई बिल दो बार नहीं घटता।"
         ]
       },
       {
@@ -210,7 +210,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
       {
         title: "4. On-Time Reminders & Morning Daily Brief",
         points: [
-          "हर बिल के लिए 3 दिन पहले, 1 दिन पहले और Due डेट पर रिमाइंडर — Paid होते ही अलर्ट अपने आप बंद।",
+          "हर बिल के लिए 3 दिन पहले, 1 दिन पहले और Due डेट पर रिमाइंडर मिलता है, और Paid होते ही अलर्ट अपने आप बंद हो जाते हैं।",
           "हर सुबह Morning Autopilot Brief से पता चलता है कि आज कितना खर्च करना सेफ है।"
         ]
       },
@@ -222,7 +222,7 @@ export const AUTOPILOT_LOCALIZED_EXAMPLE: Record<
         ]
       }
     ],
-    decisionTitle: "लाइव Autopilot कैलकुलेटर — अपने नंबर टेस्ट करें"
+    decisionTitle: "लाइव Autopilot कैलकुलेटर: अपने नंबर टेस्ट करें"
   }
 };
 
@@ -231,7 +231,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     slug: "autopilot",
     path: "/autopilot",
     category: "Money & EMIs",
-    readTime: "6 min guide + live tools",
+    readTime: "6 min read",
     updatedAt: "2026-12-18",
     seoTitle: "LifeWise Autopilot: Safe to Spend & Loan Killer App",
     seoDescription:
@@ -251,7 +251,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       hi: "मनी इंजन · स्मार्ट बजट और EMI सुरक्षा"
     },
     h1: {
-      en: "Autopilot: Know Your Real Safe to Spend Today — Before EMIs Hit",
+      en: "Autopilot: Know Your Real Safe to Spend Today Before EMIs Hit",
       gu: "Autopilot: બચત અને બધા EMI અલગ રાખીને આજની ચોક્કસ Safe to Spend લિમિટ જુઓ",
       hi: "Autopilot: बचत और सभी EMI अलग रखकर आज की असली Safe to Spend लिमिट जानें"
     },
@@ -263,7 +263,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     definitionTitle: "What is LifeWise Autopilot?",
     definitionTerm: "LifeWise Autopilot",
     definitionBody:
-      "LifeWise Autopilot is a proactive cash-flow and commitment engine inside LifeWise: Your Smart Life Assistant. Instead of showing your entire bank balance as spendable money, Autopilot locks your monthly savings target and upcoming fixed bills, rent, EMIs, SIPs, credit cards, and household cash obligations upfront—calculating an exact Safe to Spend Today allowance, guarding against low-balance auto-debit bounces, and simulating loan prepayments.",
+      "LifeWise Autopilot is a proactive cash-flow and commitment engine inside LifeWise: Your Smart Life Assistant. Instead of showing your entire bank balance as spendable money, Autopilot locks your monthly savings target and upcoming fixed bills, rent, EMIs, SIPs, credit cards, and household cash obligations upfront, calculating an exact Safe to Spend Today allowance, guarding against low-balance auto-debit bounces, and simulating loan prepayments.",
     keyStats: [
       { label: "Daily Clarity", value: "Morning 8 AM Brief" },
       { label: "Reminder Window", value: "3d · 1d · Due Date" },
@@ -280,7 +280,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       {
         title: "Review Auto-Detected Recurring Expenses Safely",
         detail:
-          "When recurring bills or EMIs appear in SMS or history, Autopilot prompts Yes, Edit, or Ignore—nothing wrong ever enters automatically."
+          "When recurring bills or EMIs appear in SMS or history, Autopilot prompts Yes, Edit, or Ignore so nothing wrong ever enters automatically."
       },
       {
         title: "Prevent Auto-Debit Penalties with Bounce Shield",
@@ -302,7 +302,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     comparisonRows: [
       {
         criterion: "Daily budget visibility",
-        typical: "Shows gross balance left—causes early-month overspending",
+        typical: "Shows gross balance left and causes early-month overspending",
         lifewise: "Locks savings & EMIs first → true Safe to Spend Today"
       },
       {
@@ -341,7 +341,7 @@ export const GUIDES: readonly GuideDefinition[] = [
         heading: "Inside Smart Bounce Shield & 72-Hour Low Balance Checks",
         body: [
           "One missed NACH or ECS auto-debit bounce in India triggers ₹295–₹750 bank penalties and hurts CIBIL credit health. Autopilot runs two proactive shields continuously:",
-          "First, Salary-Week Clustering Detection flags your month whenever 60% or more of fixed EMIs and bills fall between the 1st and 10th—giving immediate visibility before heavy debit week starts. Second, the 72-hour Low-Balance Check compares your most recent bank balance SMS against upcoming unpaid EMIs so you can move funds before any mandate hits."
+          "First, Salary-Week Clustering Detection flags your month whenever 60% or more of fixed EMIs and bills fall between the 1st and 10th, giving immediate visibility before heavy debit week starts. Second, the 72-hour Low-Balance Check compares your most recent bank balance SMS against upcoming unpaid EMIs so you can move funds before any mandate hits."
         ]
       }
     ],
@@ -356,7 +356,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       },
       {
         q: "How does New EMI Impact Check differ from Loan Killer?",
-        a: "New EMI Impact Check is prospective—showing how taking a new phone, bike, or personal loan EMI lowers your daily Safe to Spend limit right now. Loan Killer is retrospective—showing how paying +₹500/+₹1,000 monthly or a lump-sum bonus cuts total interest and closes an active loan months early."
+        a: "New EMI Impact Check is prospective, showing how taking a new phone, bike, or personal loan EMI lowers your daily Safe to Spend limit right now. Loan Killer is retrospective, showing how paying +₹500/+₹1,000 monthly or a lump-sum bonus cuts total interest and closes an active loan months early."
       }
     ],
     accentGradient: "from-emerald-500/20 via-indigo-500/15 to-teal-500/10",
@@ -367,7 +367,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     slug: "family-hub",
     path: "/family-hub",
     category: "Core Architecture",
-    readTime: "5 min guide + interactive builder",
+    readTime: "5 min read",
     updatedAt: "2026-12-18",
     seoTitle: "LifeWise Family Hub: 22 Member Modules in One Smart App",
     seoDescription:
@@ -386,18 +386,18 @@ export const GUIDES: readonly GuideDefinition[] = [
     },
     h1: {
       en: "Family Hub: Why Organizing by Family Member Beats Dozens of Separate Apps",
-      gu: "Family Hub: દરેક સભ્યનું અલગ કાર્ડ — દવા, બિલ, હેલ્થ અને ડોક્યુમેન્ટ એક જગ્યાએ",
-      hi: "Family Hub: हर सदस्य का अलग कार्ड — दवाई, बिल, हेल्थ और डॉक्यूमेंट एक ही जगह"
+      gu: "Family Hub: દરેક સભ્યનું અલગ કાર્ડ, દવા, બિલ, હેલ્થ અને ડોક્યુમેન્ટ એક જગ્યાએ",
+      hi: "Family Hub: हर सदस्य का अलग कार्ड, दवाई, बिल, हेल्थ और डॉक्यूमेंट एक ही जगह"
     },
     pitch: {
-      en: "Each member of your household gets their own card inside Family Hub—showing only the modules they actually need across Care, Money, Daily Life, and Home.",
-      gu: "Family Hub માં દરેક પરિવારજનનું અલગ કાર્ડ હોય છે—જેમાં ફક્ત તેમના કામના મોડ્યુલ્સ (દવા, બિલ, હેલ્થ, ડોક્યુમેન્ટ, SOS) જ ચાલુ રહે છે.",
-      hi: "Family Hub में परिवार के हर सदस्य का अपना कार्ड होता है—जिसमें सिर्फ़ उनके काम के मॉड्यूल (दवाई, बिल, हेल्थ, डॉक्यूमेंट, SOS) सक्रिय रहते हैं।"
+      en: "Each member of your household gets their own card inside Family Hub, showing only the modules they actually need across Care, Money, Daily Life, and Home.",
+      gu: "Family Hub માં દરેક પરિવારજનનું અલગ કાર્ડ હોય છે, જેમાં ફક્ત તેમના કામના મોડ્યુલ્સ (દવા, બિલ, હેલ્થ, ડોક્યુમેન્ટ, SOS) જ ચાલુ રહે છે.",
+      hi: "Family Hub में परिवार के हर सदस्य का अपना कार्ड होता है, जिसमें सिर्फ़ उनके काम के मॉड्यूल (दवाई, बिल, हेल्थ, डॉक्यूमेंट, SOS) सक्रिय रहते हैं।"
     },
     definitionTitle: "What is LifeWise Family Hub?",
     definitionTerm: "LifeWise Family Hub",
     definitionBody:
-      "LifeWise Family Hub is the flagship member-first workspace inside LifeWise: Your Smart Life Assistant. Instead of lumping everyone's medicines, appointments, insurance policies, bills, and expenses into one chaotic inbox, Family Hub gives each person—parents, spouse, kids, or grandparents—a dedicated profile card powered by 22 modular capabilities synced in real time across authorized caregivers.",
+      "LifeWise Family Hub is the flagship member-first workspace inside LifeWise: Your Smart Life Assistant. Instead of lumping everyone's medicines, appointments, insurance policies, bills, and expenses into one chaotic inbox, Family Hub gives each person (parents, spouse, kids, or grandparents) a dedicated profile card powered by 22 modular capabilities synced in real time across authorized caregivers.",
     keyStats: [
       { label: "Total Modules", value: "22 Member Modules" },
       { label: "Core Families", value: "Care · Money · Daily · Home" },
@@ -409,7 +409,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       {
         title: "Create Cards Only for People You Manage",
         detail:
-          "Add Papa, Mummy, spouse, kids, or keep a personal card—every card stays clean with zero dashboard clutter."
+          "Add Papa, Mummy, spouse, kids, or keep a personal card so every card stays clean with zero dashboard clutter."
       },
       {
         title: "Enable Relevant Modules Per Person",
@@ -422,7 +422,7 @@ export const GUIDES: readonly GuideDefinition[] = [
           "Share medicine or bill access with adult siblings while sensitive Health vitals and Family Location stay governed by each member's explicit consent switch."
       },
       {
-        title: "Act Once—Everyone Syncs Without Refreshing",
+        title: "Act Once and Everyone Syncs Without Refreshing",
         detail:
           "Powered by real-time sync with offline idempotency queues, updates reflect instantly across every caregiver phone."
       }
@@ -467,18 +467,18 @@ export const GUIDES: readonly GuideDefinition[] = [
       },
       {
         q: "Can NRIs abroad manage parents' Family Hub in India?",
-        a: "Yes. Adult children in the US, UK, UAE, Canada, Australia, or Singapore routinely manage parents' cards in India—receiving instant missed-dose escalations, doctor reminders, insurance alerts, and multi-currency displays."
+        a: "Yes. Adult children in the US, UK, UAE, Canada, Australia, or Singapore routinely manage parents' cards in India, receiving instant missed-dose escalations, doctor reminders, insurance alerts, and multi-currency displays."
       }
     ],
     accentGradient: "from-indigo-500/20 via-violet-500/15 to-sky-500/10",
     cardSummary:
-      "Member-first household cards across Care, Money, Daily Life & Home—with scoped caregivers and real-time sync."
+      "Member-first household cards across Care, Money, Daily Life & Home, with scoped caregivers and real-time sync."
   },
   {
     slug: "medicine-reminders",
     path: "/medicine-reminders",
     category: "Family Care & Health",
-    readTime: "5 min guide + escalation sim",
+    readTime: "5 min read",
     updatedAt: "2026-12-18",
     seoTitle: "Medicine Reminder App for Parents & Caregivers India",
     seoDescription:
@@ -496,14 +496,14 @@ export const GUIDES: readonly GuideDefinition[] = [
       hi: "दवाई रिमाइंडर · केयरगिवर अलर्ट और रिफिल"
     },
     h1: {
-      en: "Medicine Reminders That Don't Just Ping Papa — They Alert the Whole Family If Missed",
-      gu: "માત્ર અલાર્મ નહીં — પપ્પા દવા ચૂકી જાય તો તરત આખા પરિવારને એલર્ટ આપતું સ્માર્ટ રિમાઇન્ડર",
-      hi: "सिर्फ़ अलार्म नहीं — पापा दवाई भूल जाएं तो पूरे परिवार को तुरंत अलर्ट देने वाला सिस्टम"
+      en: "Medicine Reminders That Don't Just Ping Papa: They Alert the Whole Family If Missed",
+      gu: "માત્ર અલાર્મ નહીં, પપ્પા દવા ચૂકી જાય તો તરત આખા પરિવારને એલર્ટ આપતું સ્માર્ટ રિમાઇન્ડર",
+      hi: "सिर्फ़ अलार्म नहीं, पापा दवाई भूल जाएं तो पूरे परिवार को तुरंत अलर्ट देने वाला सिस्टम"
     },
     pitch: {
-      en: "Parents don't want complex charts—one large Taken button on Papa's phone syncs live to you and your siblings, with a 30-minute caregiver escalation safety net.",
-      gu: "પપ્પાના ફોનમાં ફક્ત એક મોટું 'Taken' બટન — અને 30 મિનિટમાં ન દબાય તો તમને અને ભાઈ-બહેનને તરત Missed Alert મળી જાય.",
-      hi: "पापा के फोन पर सिर्फ़ एक बड़ा 'Taken' बटन — और 30 मिनट में न दबाने पर आपको व भाई-बहन को तुरंत Missed Alert मिल जाता है।"
+      en: "Parents don't want complex charts. One large Taken button on Papa's phone syncs live to you and your siblings, with a 30-minute caregiver escalation safety net.",
+      gu: "પપ્પાના ફોનમાં ફક્ત એક મોટું 'Taken' બટન, અને 30 મિનિટમાં ન દબાય તો તમને અને ભાઈ-બહેનને તરત Missed Alert મળી જાય.",
+      hi: "पापा के फोन पर सिर्फ़ एक बड़ा 'Taken' बटन, और 30 मिनट में न दबाने पर आपको व भाई-बहन को तुरंत Missed Alert मिल जाता है।"
     },
     definitionTitle: "How LifeWise Medicine Tracking Works for Parents",
     definitionTerm: "LifeWise Medicine Caregiver Loop",
@@ -530,7 +530,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       {
         title: "30-Minute Automated Caregiver Escalation",
         detail:
-          "If not marked Taken within 30 minutes, LifeWise flips the status to Missed in red and notifies every authorized caregiver—eliminating evening WhatsApp guessing."
+          "If not marked Taken within 30 minutes, LifeWise flips the status to Missed in red and notifies every authorized caregiver, eliminating evening WhatsApp guessing."
       },
       {
         title: "Track Pill Stock & Reorder Before Running Out",
@@ -566,7 +566,7 @@ export const GUIDES: readonly GuideDefinition[] = [
         id: "interaction-safety",
         heading: "Medical Safety & Adherence History Without Diagnosing",
         body: [
-          "LifeWise maintains clean historical logs for doctor visits—combining medicine adherence streaks with Blood Pressure, Sugar, and Weight readings synced from manual entries, Apple Health, or Android Health Connect.",
+          "LifeWise maintains clean historical logs for doctor visits by combining medicine adherence streaks with Blood Pressure, Sugar, and Weight readings synced from manual entries, Apple Health, or Android Health Connect.",
           "Following strict medical safety principles, LifeWise highlights trends, refill alerts, and Pro-tier potential medicine interaction warnings without claiming clinical diagnosis."
         ]
       }
@@ -589,7 +589,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     slug: "family-money",
     path: "/family-money",
     category: "Household Finance",
-    readTime: "6 min guide + interactive khata",
+    readTime: "6 min read",
     updatedAt: "2026-12-18",
     seoTitle: "Family Money: Shared Family Khata & Safety Net App",
     seoDescription:
@@ -612,9 +612,9 @@ export const GUIDES: readonly GuideDefinition[] = [
       hi: "Family Money: परिवार के खर्च, साझा हिसाब और सेफ्टी फंड्स का आसान डिजिटल खाता"
     },
     pitch: {
-      en: "Track who paid, for whom, and balances across the household—separate from fixed Autopilot bills—with opt-in UPI capture, Money Leak detection, and Safety Net savings pools.",
-      gu: "કોણે, કોના માટે કેટલા ચૂકવ્યા, Money Leak સબ્સ્ક્રિપ્શન એલર્ટ અને મેડિકલ/એજ્યુકેશન માટે ફેમિલી સેફ્ટી નેટ ફંડ — બધું એક ખાતામાં.",
-      hi: "किसने, किसके लिए कितना खर्च किया, Money Leak सब्सक्रिप्शन अलर्ट और मेडिकल/एजुकेशन के लिए फैमिली सेफ्टी फंड — सब एक साफ खाते में।"
+      en: "Track who paid, for whom, and balances across the household (separate from fixed Autopilot bills), with opt-in UPI capture, Money Leak detection, and Safety Net savings pools.",
+      gu: "કોણે, કોના માટે કેટલા ચૂકવ્યા, Money Leak સબ્સ્ક્રિપ્શન એલર્ટ અને મેડિકલ/એજ્યુકેશન માટે ફેમિલી સેફ્ટી નેટ ફંડ: બધું એક ખાતામાં.",
+      hi: "किसने, किसके लिए कितना खर्च किया, Money Leak सब्सक्रिप्शन अलर्ट और मेडिकल/एजुकेशन के लिए फैमिली सेफ्टी फंड: सब एक साफ खाते में।"
     },
     definitionTitle: "What is LifeWise Family Money?",
     definitionTerm: "LifeWise Family Money",
@@ -636,7 +636,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       {
         title: "Capture UPI Payments Without Dirty Data",
         detail:
-          "On Android, opt-in payment alerts from GPay, PhonePe, Paytm & BHIM (plus clipboard or bank PDF/CSV on iOS & Android) land in a Needs Your OK review queue—never raw text stored on servers."
+          "On Android, opt-in payment alerts from GPay, PhonePe, Paytm & BHIM (plus clipboard or bank PDF/CSV on iOS & Android) land in a Needs Your OK review queue with zero raw text stored on servers."
       },
       {
         title: "Detect Intra-Family Transfers Automatically",
@@ -677,7 +677,7 @@ export const GUIDES: readonly GuideDefinition[] = [
         id: "safety-net-pools",
         heading: "Shared Safety Net Funds with Transparent Approvals",
         body: [
-          "Indian families rarely keep money purely in isolated silos—siblings contribute toward Papa's medical reserve or a family wedding fund. LifeWise Safety Net Funds let members contribute transparently into named family pools where withdrawals follow clear contributor and approver confirmation rules."
+          "Indian families rarely keep money purely in isolated silos. Siblings contribute toward Papa's medical reserve or a family wedding fund. LifeWise Safety Net Funds let members contribute transparently into named family pools where withdrawals follow clear contributor and approver confirmation rules."
         ]
       }
     ],
@@ -699,7 +699,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     slug: "wiseai",
     path: "/wiseai",
     category: "AI & Privacy",
-    readTime: "5 min guide + live voice/AI demo",
+    readTime: "5 min read",
     updatedAt: "2026-12-18",
     seoTitle: "WiseAI: Bilingual Voice & Private Family AI Assistant",
     seoDescription:
@@ -722,9 +722,9 @@ export const GUIDES: readonly GuideDefinition[] = [
       hi: "WiseAI और वॉइस एंट्री: हिंदी-अंग्रेज़ी में बोलें और परिवार के डेटा से तुरंत जवाब पाएं"
     },
     pitch: {
-      en: "Unlike generic chatbots that know nothing about your home, WiseAI answers directly from your family's schedules, bills, and expenses—and opens the exact right app screen in one tap.",
-      gu: "સામાન્ય AI ચેટબોટથી અલગ — WiseAI ફક્ત તમારા પરિવારની દવા, બિલ, ખર્ચ અને મુલાકાતો સમજે છે, અને જવાબ સાથે સીધી Action બટન આપે છે.",
-      hi: "सामान्य AI चैटबॉट से अलग — WiseAI आपके परिवार की दवाई, बिल, खर्च और अपॉइंटमेंट जानता है और जवाब के साथ सीधे सही स्क्रीन के एक्शन बटन देता है।"
+      en: "Unlike generic chatbots that know nothing about your home, WiseAI answers directly from your family's schedules, bills, and expenses, and opens the exact right app screen in one tap.",
+      gu: "સામાન્ય AI ચેટબોટથી અલગ, WiseAI ફક્ત તમારા પરિવારની દવા, બિલ, ખર્ચ અને મુલાકાતો સમજે છે, અને જવાબ સાથે સીધી Action બટન આપે છે.",
+      hi: "सामान्य AI चैटबॉट से अलग, WiseAI आपके परिवार की दवाई, बिल, खर्च और अपॉइंटमेंट जानता है और जवाब के साथ सीधे सही स्क्रीन के एक्शन बटन देता है।"
     },
     definitionTitle: "What Makes WiseAI Different from Generic AI Chatbots?",
     definitionTerm: "WiseAI Assistant",
@@ -741,7 +741,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       {
         title: "Speak Naturally in Hindi, English, or Mixed Voice",
         detail:
-          "Say 'Papa ko kal subah 8 baje BP tablet leni hai' or '₹500 Swiggy dinner for family yesterday'—Whisper extracts family member, amount, category, and schedule into a prefilled card."
+          "Say 'Papa ko kal subah 8 baje BP tablet leni hai' or '₹500 Swiggy dinner for family yesterday', and Whisper extracts family member, amount, category, and schedule into a prefilled card."
       },
       {
         title: "Ask Real Household Questions in Plain Words",
@@ -809,7 +809,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     slug: "family-safety",
     path: "/family-safety",
     category: "Safety & Wearables",
-    readTime: "5 min guide + pulse simulator",
+    readTime: "5 min read",
     updatedAt: "2026-12-18",
     seoTitle: "Family Safety: Live Pulse, Crash SOS & Watch Sync App",
     seoDescription:
@@ -832,9 +832,9 @@ export const GUIDES: readonly GuideDefinition[] = [
       hi: "Family Safety & Health: सहमति वाला लाइव लोकेशन, मुफ्त Crash SOS और स्मार्टवॉच सिंक"
     },
     pitch: {
-      en: "Never covert tracking—a phone can only share its own owner's location, pauses in one tap, keeps SOS/battery/crash alerts always free, and syncs Apple Watch & Galaxy Watch readings separately.",
-      gu: "કોઈ છુપું ટ્રેકિંગ નહીં — ફક્ત સંમતિથી લાઈવ લોકેશન, એક ટેપમાં Pause, મફત SOS અને બેટરી એલર્ટ, અને Apple Watch / Galaxy Watch હેલ્થ સિંક.",
-      hi: "कोई गुप्त ट्रैकिंग नहीं — केवल सहमति से लाइव लोकेशन, एक टैप में Pause, हमेशा मुफ्त SOS व बैटरी अलर्ट, और Apple Watch / Galaxy Watch हेल्थ सिंक।"
+      en: "Never covert tracking. A phone can only share its own owner's location, pauses in one tap, keeps SOS/battery/crash alerts always free, and syncs Apple Watch & Galaxy Watch readings separately.",
+      gu: "કોઈ છુપું ટ્રેકિંગ નહીં: ફક્ત સંમતિથી લાઈવ લોકેશન, એક ટેપમાં Pause, મફત SOS અને બેટરી એલર્ટ, અને Apple Watch / Galaxy Watch હેલ્થ સિંક.",
+      hi: "कोई गुप्त ट्रैकिंग नहीं: केवल सहमति से लाइव लोकेशन, एक टैप में Pause, हमेशा मुफ्त SOS व बैटरी अलर्ट, और Apple Watch / Galaxy Watch हेल्थ सिंक।"
     },
     definitionTitle: "What is LifeWise Family Pulse & Safety Principle?",
     definitionTerm: "LifeWise Family Safety",

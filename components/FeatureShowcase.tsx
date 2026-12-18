@@ -277,10 +277,10 @@ export function FeatureShowcase({
       eyebrow={embedded ? "All features" : "Inside the app"}
       title={
         embedded
-          ? "Every module. Pick one — the phone shows the loop."
+          ? "Every module. Pick one, and the phone shows the loop."
           : "The main features. Then reports, automation, and the full loop."
       }
-      subtitle="Hub, medicines, bills, money, check-in, WiseAI — plus Reports, Automation, Life Score, Conversion, and end-to-end. Pick one. The phone is the product."
+      subtitle="Hub, medicines, bills, money, check-in, WiseAI, plus Reports, Automation, Life Score, Conversion, and end-to-end. Pick one. The phone is the product."
     >
       {/* Feature Selector Pill Bar */}
       <div

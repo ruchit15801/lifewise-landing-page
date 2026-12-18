@@ -98,7 +98,7 @@ export function Features() {
               </h3>
               <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-400">
                 Locks your savings, rent, EMIs, and fixed household bills upfront so you see your
-                true Safe to Spend Today every morning — plus low-balance &amp; 1st–10th salary-week warnings.
+                true Safe to Spend Today every morning, plus low-balance &amp; 1st–10th salary-week warnings.
               </p>
             </div>
 

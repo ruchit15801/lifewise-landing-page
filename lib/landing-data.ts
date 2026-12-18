@@ -18,7 +18,7 @@ export const HOME_QUICK_ACTIONS = [
   {
     icon: "camera" as const,
     title: "Autopilot",
-    desc: "Locks savings, rent, EMIs, and fixed bills first so you see your real Safe to Spend Today every morning — with Bounce Shield and Loan Killer."
+    desc: "Locks savings, rent, EMIs, and fixed bills first so you see your real Safe to Spend Today every morning, with Bounce Shield and Loan Killer."
   },
   {
     icon: "ai" as const,

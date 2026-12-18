@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
@@ -82,7 +82,7 @@ export default function GetPage() {
       </h1>
 
       <p className="text-base text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed mb-10">
-        Your Smart Life Assistant — medicines, bills, health &amp; family in one
+        Your Smart Life Assistant: medicines, bills, health &amp; family in one
         place.
       </p>
 

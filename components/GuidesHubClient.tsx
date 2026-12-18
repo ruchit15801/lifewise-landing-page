@@ -41,8 +41,8 @@ export function GuidesHubClient() {
       <AnimatedBackground />
       <div aria-hidden className="pointer-events-none fixed inset-0 bg-grid opacity-[0.3] dark:opacity-[0.16]" />
 
-      <main id="main-content" className="relative z-10 pb-12 pt-24 sm:pt-28">
-        <div className="section-max space-y-8">
+      <main id="main-content" className="relative z-10 pb-6 pt-24 sm:pb-8 sm:pt-28">
+        <div className="section-max space-y-7 sm:space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-300">Home</Link>
@@ -69,14 +69,14 @@ export function GuidesHubClient() {
           </div>
 
           <header className="glass p-6 sm:p-10">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
               <BookOpen className="h-3.5 w-3.5" />
-              LifeWise Deep-Dive Guides · Interactive Playbook
+              LifeWise Deep-Dive Guides &amp; Interactive Playbook
             </span>
             <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-5xl">
               How LifeWise Runs Your Money, EMIs, Medicines &amp; Family Hub
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+            <p className="mt-4 w-full text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
               Explore every core capability of{" "}
               <strong className="text-slate-900 dark:text-white">LifeWise: Your Smart Life Assistant</strong>{" "}
               with live working calculators (Safe to Spend Today, Bounce Shield &amp; Loan Killer), caregiver simulators,
@@ -126,12 +126,14 @@ export function GuidesHubClient() {
                 className="group glass flex flex-col justify-between overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-500/40"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                       <GuideBadgeIcon slug={guide.slug} />
                       {guide.category}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500">{guide.readTime}</span>
+                    <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      {guide.readTime}
+                    </span>
                   </div>
                   <h2 className="mt-4 font-display text-xl font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
                     {guide.definitionTerm}
@@ -149,7 +151,7 @@ export function GuidesHubClient() {
           </div>
         </div>
 
-        <DownloadCTA />
+        <DownloadCTA embedded />
       </main>
     </div>
   );

@@ -38,11 +38,15 @@ const floatIcons = [
   { icon: ShieldCheck, x: "88%", y: "68%", delay: 1.2 }
 ] as const;
 
-export function DownloadCTA() {
+export function DownloadCTA({ embedded = false }: { embedded?: boolean } = {}) {
   return (
     <section
       id="download"
-      className="relative overflow-hidden bg-white dark:bg-slate-800/90 py-12 sm:py-16 transition-colors duration-500"
+      className={
+        embedded
+          ? "relative overflow-hidden bg-transparent pt-6 pb-2 sm:pt-8 sm:pb-4 transition-colors duration-500"
+          : "relative overflow-hidden bg-white dark:bg-slate-800/90 py-12 sm:py-16 transition-colors duration-500"
+      }
     >
       <div className="section-max relative z-10">
         <motion.div

@@ -396,7 +396,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                           Milk &amp; Maid Household Cash · ₹3,600 / 5th
                         </p>
                         <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
-                          LifeWise never auto-saves wrong entries — confirm Yes, Edit ₹3,000, or Ignore:
+                          LifeWise never auto-saves wrong entries. Confirm Yes, Edit ₹3,000, or Ignore:
                         </p>
                       </div>
                     </div>
@@ -433,7 +433,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                       Fixed Money Shield ({bills.length} commitments)
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Toggle Paid — zero double-deduction
+                      Toggle Paid for zero double-deduction
                     </span>
                   </div>
                   {bills.map((bill) => (
@@ -931,13 +931,13 @@ const ROLE_MODULES: Record<
     label: "Papa / Grandparent (55+)",
     badge: "Senior Mode Active",
     modules: ["Medicine Tracking", "Medication Stock", "Emergency SOS", "I'm OK Check-in", "Doctor Visits", "Medical ID"],
-    note: "Shows only 6 large-touch essentials — hides complex expense or shift clutter."
+    note: "Shows only 6 large-touch essentials and hides complex expense or shift clutter."
   },
   caregiver: {
     label: "Adult Child / NRI Abroad",
     badge: "Scoped Caregiver",
     modules: ["Missed Dose Alerts", "Health Sync (Consent)", "Insurance Quick Card", "Safety Net Funds", "INR/USD View", "Trip Readiness"],
-    note: "Synced live from Surat to New Jersey or Dubai — no manual refreshing needed."
+    note: "Synced live from Surat to New Jersey or Dubai with no manual refreshing needed."
   },
   parent: {
     label: "Working Parent (Home Lead)",
@@ -1126,7 +1126,7 @@ export function MedicineEscalationMotionDemo() {
           </p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             {state === "taken"
-              ? "No WhatsApp calls needed — both siblings updated live."
+              ? "No WhatsApp calls needed; both siblings updated live."
               : state === "missed"
               ? "Instant push sent to every authorized caregiver."
               : "Caregivers aren't disturbed unless 30 minutes pass."}

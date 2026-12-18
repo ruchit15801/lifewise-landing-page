@@ -89,7 +89,7 @@ LifeWise provides standard machine-readable protocols for AI agents:
     markdown = `# LifeWise Feature Guides & Calculators\n\nExplore detailed interactive guides for LifeWise: Your Smart Life Assistant:\n\n${items}\n`;
   } else if (GUIDES.some((g) => targetPath === g.path || targetPath.startsWith(`${g.path}/`))) {
     const guide = GUIDES.find((g) => targetPath === g.path || targetPath.startsWith(`${g.path}/`))!;
-    const stepsMd = guide.steps.map((s, idx) => `${idx + 1}. **${s.title}** — ${s.detail}`).join("\n");
+    const stepsMd = guide.steps.map((s, idx) => `${idx + 1}. **${s.title}**: ${s.detail}`).join("\n");
     const tableMd = [
       `| Capability | Typical Apps | LifeWise |`,
       `|---|---|---|`,

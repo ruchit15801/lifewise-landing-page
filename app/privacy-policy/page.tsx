@@ -160,7 +160,7 @@ export default function PrivacyPolicyPage() {
               requirements.
             </li>
             <li>
-              <strong>SMS (Android, optional &mdash; READ_SMS):</strong> After you tap{" "}
+              <strong>SMS (Android, optional, READ_SMS):</strong> After you tap{" "}
               <em>Settings &rarr; App permissions &rarr; Allow SMS</em>, LifeWise shows a
               full-screen disclosure, then the Android SMS permission. If you agree, we read bank
               and UPI transaction SMS on this phone so those payments can sync as expenses to your
