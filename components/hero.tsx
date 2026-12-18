@@ -172,8 +172,8 @@ export function Hero() {
                   <h1
                     className={`font-display font-semibold tracking-tight text-slate-950 dark:text-white ${
                       isIndic
-                        ? "text-[1.45rem] leading-[1.38] sm:text-[2rem] lg:text-[2.15rem] xl:text-[2.45rem]"
-                        : "text-[1.7rem] leading-[1.14] sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem]"
+                        ? "text-[1.45rem] leading-[1.38] sm:text-[1.95rem] lg:text-[2.1rem] xl:text-[2.38rem]"
+                        : "text-[1.65rem] leading-[1.15] sm:text-[2.2rem] lg:text-[2.2rem] xl:text-[2.58rem]"
                     }`}
                   >
                     <span className="block text-slate-900 dark:text-white">
@@ -199,7 +199,7 @@ export function Hero() {
 
           {/* Dynamic Subline: Grid-Stacked Layout (Zero Layout Shift) */}
           <Reveal eager delay={0.1} blur={false}>
-            <div className="relative mt-1 sm:mt-1.5 grid grid-cols-1 grid-rows-1 min-h-[3.2rem] sm:min-h-[3.1rem] items-start">
+            <div className="relative mt-1 sm:mt-1.5 grid grid-cols-1 grid-rows-1 min-h-[3.6rem] sm:min-h-[3.5rem] items-start">
               <AnimatePresence initial={false}>
                 <motion.p
                   key={`${activeScenario}-${lang}-subline`}
@@ -323,7 +323,7 @@ export function Hero() {
                           </span>
 
                           {/* Stable Fixed-Height Slot: Seamlessly cross-fades Solution and Tap Hint */}
-                          <div className="relative mt-1 min-h-[2.4rem] sm:min-h-[2.1rem] flex items-center">
+                          <div className="relative mt-1 min-h-[2.45rem] flex items-center">
                             <AnimatePresence initial={false} mode="wait">
                               {open ? (
                                 <motion.div
