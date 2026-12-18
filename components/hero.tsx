@@ -219,7 +219,7 @@ export function Hero() {
           {/* Interactive Problem-Solution Showcase: Rock-Solid Fixed Height */}
           <Reveal eager delay={0.15} blur={false}>
             <div
-              className="mt-3.5 sm:mt-4 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-premium backdrop-blur dark:border-white/10 dark:bg-slate-900/80"
+              className="mt-3.5 sm:mt-4 rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-premium dark:border-white/10 dark:bg-slate-900/90"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
@@ -412,14 +412,10 @@ export function Hero() {
         </div>
 
         {/* Right Column: Interactive Phone Mock */}
-        <div className="relative flex flex-col items-center justify-self-center noise lg:justify-self-center">
+        <div className="relative flex flex-col items-center justify-self-center lg:justify-self-center">
           <div
             aria-hidden
-            className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-indigo-300/30 blur-3xl dark:bg-indigo-400/25"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-white/25 blur-2xl dark:bg-slate-200/10"
+            className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-indigo-300/25 blur-3xl dark:bg-indigo-400/20"
           />
           <div className="relative z-10 max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem]">
             <DeferredPhoneMock className="relative z-10 max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem]" />
@@ -431,7 +427,7 @@ export function Hero() {
               type="button"
               onClick={openVideo}
               aria-label="Watch LifeWise demo video"
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white/95 px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-premium ring-1 ring-slate-200/60 backdrop-blur transition hover:scale-[1.03] hover:border-indigo-300 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/10 dark:bg-slate-900/90 dark:text-white dark:ring-white/10 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-premium ring-1 ring-slate-200/60 transition hover:scale-[1.03] hover:border-indigo-300 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/10 dark:bg-slate-900/95 dark:text-white dark:ring-white/10 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
             >
               <Play className="h-4 w-4 fill-current text-indigo-600 dark:text-indigo-400" />
               Watch interactive demo

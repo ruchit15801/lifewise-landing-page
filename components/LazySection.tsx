@@ -18,7 +18,7 @@ type Loader = () => Promise<{ default: ComponentType }>;
 export function LazySection({
   id,
   loader,
-  rootMargin = "900px 0px",
+  rootMargin = "1800px 0px",
   fallback = null,
   minHeight
 }: {

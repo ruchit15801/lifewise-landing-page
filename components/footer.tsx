@@ -69,7 +69,7 @@ export function Footer() {
       </div>
 
       <div className="section-max relative z-10 flex flex-col gap-8 sm:gap-10">
-        <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900/70 p-6 shadow-xl shadow-slate-200/40 dark:shadow-none backdrop-blur-xl sm:rounded-[2.5rem] sm:p-8">
+        <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-800/80 bg-slate-50/95 dark:bg-slate-900/90 p-6 shadow-xl shadow-slate-200/40 dark:shadow-none sm:rounded-[2.5rem] sm:p-8">
           <div
             className="absolute inset-0 opacity-[0.05]"
             style={{
@@ -132,7 +132,7 @@ export function Footer() {
               >
                 <span
                   aria-hidden
-                  className="absolute -inset-1 animate-[spin_6s_linear_infinite] rounded-full opacity-90 blur-[8px] dark:opacity-100"
+                  className="absolute -inset-1 rounded-full opacity-90 blur-[8px] dark:opacity-100"
                   style={{
                     background:
                       "conic-gradient(from 0deg, #ff0080, #ff8c00, #40e0d0, #8a2be2, #ff0080)"

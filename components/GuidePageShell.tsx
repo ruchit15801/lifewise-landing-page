@@ -40,7 +40,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
       <AnimatedBackground />
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 bg-grid opacity-[0.3] dark:opacity-[0.16]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[760px] bg-grid opacity-[0.3] dark:opacity-[0.16]"
       />
 
       <main id="main-content" className="relative z-10 pb-6 pt-24 sm:pb-8 sm:pt-28">

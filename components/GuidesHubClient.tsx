@@ -51,7 +51,7 @@ export function GuidesHubClient() {
   return (
     <div className="relative min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-900 dark:text-slate-50">
       <AnimatedBackground />
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-grid opacity-[0.3] dark:opacity-[0.16]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px] bg-grid opacity-[0.3] dark:opacity-[0.16]" />
 
       <main id="main-content" className="relative z-10 pb-6 pt-24 sm:pb-8 sm:pt-28">
         <div className="section-max space-y-7 sm:space-y-8">

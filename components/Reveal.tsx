@@ -38,7 +38,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
+      { rootMargin: "100px 0px 100px 0px", threshold: 0.01 }
     );
 
     io.observe(el);
@@ -53,13 +53,13 @@ export function Reveal({
     <div
       ref={ref}
       className={cn(
-        "transition-[opacity,transform] duration-500 ease-out",
-        visible ? "translate-y-0 opacity-100" : "opacity-0",
+        "transition-[opacity,transform] duration-300 ease-out",
+        visible ? "opacity-100" : "opacity-0",
         className
       )}
       style={{
-        transitionDelay: visible ? `${Math.round(delay * 1000)}ms` : "0ms",
-        transform: visible ? "none" : `translateY(${y}px)`
+        transitionDelay: visible ? `${Math.round(Math.min(delay, 0.08) * 1000)}ms` : "0ms",
+        transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${y}px, 0)`
       }}
     >
       {children}

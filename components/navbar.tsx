@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/components/cn";
 import { resolveSectionHash, scrollToSection } from "@/lib/section-nav";
 
@@ -22,6 +22,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#problems");
   const [isScrolled, setIsScrolled] = useState(false);
+  const scrolledRef = useRef(false);
+  const activeRef = useRef("#problems");
 
   const sectionIds = useMemo(
     () => navItems.map((i) => i.href).filter((h) => h.startsWith("#")),
@@ -29,48 +31,80 @@ export function Navbar() {
   );
 
   useEffect(() => {
-    let ticking = false;
+    let rafId = 0;
+    let cachedOffsets: { id: string; top: number }[] = [];
+    let maxScrollMarker = 0;
 
-    const update = () => {
-      setIsScrolled(window.scrollY > 12);
-
-      const marker = window.innerHeight * 0.32;
-      let crossed = sectionIds[0] ?? "#problems";
-
-      for (const id of sectionIds) {
+    const measure = () => {
+      if (window.location.pathname !== "/") {
+        cachedOffsets = [];
+        maxScrollMarker = 0;
+        return;
+      }
+      const sy = window.scrollY;
+      cachedOffsets = sectionIds.reduce<{ id: string; top: number }[]>((acc, id) => {
         const el = document.querySelector(id) as HTMLElement | null;
-        if (!el) continue;
-        if (el.getBoundingClientRect().top - marker <= 12) crossed = id;
+        if (el) acc.push({ id, top: el.getBoundingClientRect().top + sy });
+        return acc;
+      }, []);
+      maxScrollMarker = document.documentElement.scrollHeight - window.innerHeight - 120;
+    };
+
+    const syncOnFrame = () => {
+      rafId = 0;
+      const sy = window.scrollY;
+      const nextScrolled = sy > 12;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setIsScrolled(nextScrolled);
       }
 
-      const doc = document.documentElement;
-      const nearBottom =
-        window.innerHeight + window.scrollY >= doc.scrollHeight - 120;
-      if (nearBottom && sectionIds.includes("#support")) {
+      if (cachedOffsets.length === 0) return;
+
+      const marker = sy + window.innerHeight * 0.32;
+      let crossed = cachedOffsets[0].id;
+      for (let i = 0; i < cachedOffsets.length; i += 1) {
+        if (cachedOffsets[i].top <= marker + 12) crossed = cachedOffsets[i].id;
+      }
+      if (maxScrollMarker > 0 && sy >= maxScrollMarker && sectionIds.includes("#support")) {
         crossed = "#support";
       }
 
-      setActive(crossed);
-      ticking = false;
+      if (crossed !== activeRef.current) {
+        activeRef.current = crossed;
+        setActive(crossed);
+      }
     };
 
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(syncOnFrame);
     };
 
-    update();
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    measure();
+    syncOnFrame();
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    const timers = [200, 600, 1200, 2500].map((ms) =>
-      window.setTimeout(update, ms)
-    );
+    window.addEventListener("resize", onResize, { passive: true });
+
+    let ro: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => {
+        measure();
+      });
+      ro.observe(document.body);
+    }
 
     return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      timers.forEach(clearTimeout);
+      window.removeEventListener("resize", onResize);
+      ro?.disconnect();
     };
   }, [sectionIds]);
 
@@ -133,10 +167,10 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[100] transition-all duration-500",
+          "fixed inset-x-0 top-0 z-[100] py-1.5 transition-colors duration-200",
           isScrolled
-            ? "border-b border-white/50 bg-white/55 py-1 shadow-[0_8px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl"
-            : "border-b border-transparent bg-transparent py-2"
+            ? "border-b border-slate-200/70 bg-white/95 shadow-sm backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
         )}
       >
         <div className="relative mx-auto flex h-16 w-full max-w-[98rem] items-center px-4 sm:px-6 lg:px-8 xl:px-12">
@@ -174,10 +208,10 @@ export function Navbar() {
           >
             <ul
               className={cn(
-                "pointer-events-auto flex items-center gap-1 rounded-full border p-1.5 shadow-sm backdrop-blur-xl transition-colors",
+                "pointer-events-auto flex items-center gap-1 rounded-full border p-1.5 shadow-sm transition-colors",
                 isScrolled
-                  ? "border-slate-200/70 bg-white/55"
-                  : "border-slate-200/80 bg-white/75"
+                  ? "border-slate-200/70 bg-white/90"
+                  : "border-slate-200/80 bg-white/95"
               )}
             >
               {navItems.map((item) => (
@@ -217,7 +251,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpen((p) => !p)}
-              className="relative grid h-11 w-11 place-items-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 shadow-sm backdrop-blur-md lg:hidden"
+              className="relative grid h-11 w-11 place-items-center rounded-xl border border-slate-200/80 bg-white/95 text-slate-700 shadow-sm lg:hidden"
               aria-label="Toggle menu"
               aria-expanded={open}
             >
@@ -230,11 +264,11 @@ export function Navbar() {
       {open ? (
         <>
           <div
-            className="fixed inset-0 z-[80] bg-slate-900/35 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[80] bg-slate-900/35 lg:hidden"
             onClick={() => setOpen(false)}
             aria-hidden
           />
-          <div className="fixed inset-x-3 top-[4.75rem] z-[90] overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/85 p-5 shadow-2xl backdrop-blur-2xl sm:inset-x-4 sm:p-6 lg:hidden">
+          <div className="fixed inset-x-3 top-[4.75rem] z-[90] overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-white/95 p-5 shadow-2xl sm:inset-x-4 sm:p-6 lg:hidden">
             <nav className="flex flex-col gap-2">
               {navItems.map((item) => (
                 <NavLink

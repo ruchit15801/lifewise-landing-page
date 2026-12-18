@@ -35,7 +35,7 @@ export function StickyInstallBar() {
     <>
       <div className="h-[76px] md:hidden" aria-hidden />
       <div
-        className="fixed inset-x-0 bottom-0 z-[70] border-t border-slate-200/80 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_30px_rgba(15,23,42,0.12)] backdrop-blur-md dark:border-white/10 dark:bg-slate-950/95 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[70] border-t border-slate-200/80 bg-white/[0.97] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_30px_rgba(15,23,42,0.12)] dark:border-white/10 dark:bg-slate-950/[0.97] md:hidden"
         role="region"
         aria-label="Install LifeWise"
       >

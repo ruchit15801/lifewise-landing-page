@@ -252,7 +252,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
       </div>
 
       {/* Interactive Simulator Card */}
-      <div className="rounded-[2rem] border border-slate-200/90 bg-white/90 p-5 shadow-premium backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80 sm:p-7">
+      <div className="rounded-[2rem] border border-slate-200/90 bg-white/95 p-5 shadow-premium dark:border-white/10 dark:bg-slate-900/90 sm:p-7">
         <div className="flex flex-col gap-4 border-b border-slate-200/80 pb-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">

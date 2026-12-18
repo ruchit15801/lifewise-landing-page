@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, Pill, Receipt, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -67,18 +66,9 @@ export function BeforeAfter() {
                     aria-hidden
                     className="flex items-center justify-center bg-slate-50 px-3 py-2 md:px-2 dark:bg-slate-800/60"
                   >
-                    <motion.span
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200 bg-white text-emerald-600 shadow-sm dark:border-emerald-400/30 dark:bg-slate-900 dark:text-emerald-300"
-                      animate={{ x: [0, 5, 0], scale: [1, 1.06, 1] }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: i * 0.15
-                      }}
-                    >
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200 bg-white text-emerald-600 shadow-sm dark:border-emerald-400/30 dark:bg-slate-900 dark:text-emerald-300 motion-safe:animate-[beforeAfterPulse_1.6s_ease-in-out_infinite]">
                       <ArrowRight className="h-4 w-4 max-md:rotate-90" />
-                    </motion.span>
+                    </span>
                   </div>
 
                   <div className="bg-emerald-50/90 p-4 sm:p-5 dark:bg-emerald-500/10">
