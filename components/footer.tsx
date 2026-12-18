@@ -240,6 +240,11 @@ export function Footer() {
                   Help Center
                 </a>
               </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/docs">
+                  API &amp; Agent Docs
+                </Link>
+              </li>
             </ul>
           </nav>
 
