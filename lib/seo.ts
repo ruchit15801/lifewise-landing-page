@@ -364,7 +364,7 @@ export function buildTermsMetadata(): Metadata {
   return {
     title: { absolute: "Terms of Service & Trader Disclosure | LifeWise App" },
     description:
-      "Official Terms of Service & Trader Disclosure for LifeWise by Axoryte Infosoft: Family Hub subscriptions, EU consumer rights, acceptable use & dispute resolution.",
+      "Official Terms of Service & Trader Disclosure for LifeWise by Axoryte Infosoft: Family Hub plans, EU consumer rights, acceptable use & dispute resolution.",
     alternates: { canonical: `${SITE_URL}/terms-and-conditions` },
     openGraph: {
       title: "LifeWise Terms of Service & Trader Disclosure",
