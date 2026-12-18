@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/components/cn";
-import { scrollToSection } from "@/lib/section-nav";
+import { resolveSectionHash, scrollToSection } from "@/lib/section-nav";
 
 const navItems = [
   { href: "#problems", label: "The problem" },
@@ -105,11 +105,16 @@ export function Navbar() {
       <a
         href={`/${item.href}`}
         onClick={(e) => {
-          e.preventDefault();
-          void scrollToSection(item.href).then(() => {
-            setActive(item.href);
+          const targetId = resolveSectionHash(item.href);
+          if (typeof window !== "undefined" && window.location.pathname === "/" && document.querySelector(targetId)) {
+            e.preventDefault();
+            void scrollToSection(item.href).then(() => {
+              setActive(item.href);
+              onClick?.();
+            });
+          } else {
             onClick?.();
-          });
+          }
         }}
         className={className}
       >
@@ -197,10 +202,12 @@ export function Navbar() {
               className="pointer-events-none absolute -inset-x-2 -inset-y-1 rounded-full bg-indigo-400/15 blur-2xl"
             />
             <a
-              href="#download"
+              href="/#download"
               onClick={(e) => {
-                e.preventDefault();
-                void scrollToSection("#download");
+                if (typeof window !== "undefined" && document.querySelector("#download")) {
+                  e.preventDefault();
+                  void scrollToSection("#download");
+                }
               }}
               className="relative hidden items-center justify-center rounded-full bg-indigo-600 px-5 py-2.5 font-display text-[13px] font-bold text-white shadow-lg shadow-indigo-500/30 ring-1 ring-white/30 transition-all hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-indigo-500/45 lg:inline-flex"
             >
@@ -243,11 +250,13 @@ export function Navbar() {
                 />
               ))}
               <a
-                href="#download"
+                href="/#download"
                 onClick={(e) => {
-                  e.preventDefault();
                   setOpen(false);
-                  void scrollToSection("#download");
+                  if (typeof window !== "undefined" && document.querySelector("#download")) {
+                    e.preventDefault();
+                    void scrollToSection("#download");
+                  }
                 }}
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-3 font-display text-sm font-bold text-white"
               >

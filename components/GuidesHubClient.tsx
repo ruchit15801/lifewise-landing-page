@@ -13,7 +13,19 @@ import { HERO_LANG_LABELS } from "@/lib/hero-scenarios";
 
 const LANGS: HeroLang[] = ["en", "hi", "gu"];
 
-const CATEGORIES = ["All", "Money & EMIs", "Core Architecture", "Family Care & Health", "Household Finance", "AI & Privacy", "Safety & Wearables"] as const;
+const CATEGORIES = [
+  "All",
+  "Money & EMIs",
+  "Core Architecture",
+  "Family Care & Health",
+  "Household Finance",
+  "AI & Privacy",
+  "Safety & Wearables",
+  "Vault & Assets",
+  "Insights & Automation",
+  "Travel & Visits",
+  "NRI & Elder Care"
+] as const;
 
 export function GuidesHubClient() {
   const [lang, setLang] = useState<HeroLang>("en");
@@ -79,8 +91,8 @@ export function GuidesHubClient() {
             <p className="mt-4 w-full text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
               Explore every core capability of{" "}
               <strong className="text-slate-900 dark:text-white">LifeWise: Your Smart Life Assistant</strong>{" "}
-              with live working calculators (Safe to Spend Today, Bounce Shield &amp; Loan Killer), caregiver simulators,
-              privacy architecture, and multilingual EN / हिंदी / ગુજરાતી walkthroughs.
+              with live working calculators (Safe to Spend Today, Bounce Shield, Loan Killer, 0-100 Life Score),
+              insurance &amp; DigiLocker vault tools, flight/IRCTC countdowns, NRI parent care, and EN / हिंदी / ગુજરાતી walkthroughs.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
@@ -119,11 +131,14 @@ export function GuidesHubClient() {
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((guide) => (
+            {filtered.map((guide, index) => (
               <Link
                 key={guide.slug}
                 href={guide.path}
-                className="group glass flex flex-col justify-between overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-500/40"
+                className={cn(
+                  "group glass flex flex-col justify-between overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-500/40",
+                  cat === "All" && (index === 0 || index === filtered.length - 1) && "lg:col-span-2"
+                )}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">

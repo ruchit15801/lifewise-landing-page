@@ -87,6 +87,16 @@ export const KEYWORDS = [
   "voice reminder app Hindi",
   "Hindi medicine reminder app",
   "Gujarati family app",
+  "family document vault app India",
+  "health insurance renewal reminder app India",
+  "DigiLocker family document manager",
+  "vehicle RC PUC expiry tracker India",
+  "Emergency Insurance Quick Card app",
+  "Life Score family app India",
+  "25 custom notification sounds app",
+  "family trip planner IRCTC countdown",
+  "NRI parent care app India",
+  "manage parents medicine India USA UK UAE",
   // Support / trust
   "LifeWise support",
   "LifeWise contact number",
@@ -296,9 +306,9 @@ export function buildSupportMetadata(): Metadata {
 
 export function buildPrivacyMetadata(): Metadata {
   return {
-    title: { absolute: "Privacy Policy | LifeWise India (DPDP Act)" },
+    title: { absolute: "Privacy Policy | LifeWise India App (DPDP Act Compliant)" },
     description:
-      "LifeWise privacy policy: how we protect family health, bills & WiseAI data under India's DPDP Act 2023.",
+      "Official LifeWise privacy policy explaining how your family health, medicines, bills, vault files, and WiseAI data stay protected under India's DPDP Act 2023.",
     alternates: { canonical: `${SITE_URL}/privacy-policy` },
     openGraph: {
       title: "LifeWise Privacy Policy - India",
@@ -352,9 +362,9 @@ export function buildNotFoundMetadata(): Metadata {
 
 export function buildTermsMetadata(): Metadata {
   return {
-    title: { absolute: "Terms of Service & Trader Disclosure | LifeWise" },
+    title: { absolute: "Terms of Service & Trader Disclosure | LifeWise App" },
     description:
-      "Official Terms of Service and Trader Disclosure for LifeWise Family Operating System by Axoryte Infosoft. Subscriptions, acceptable use, disclaimers, and consumer rights.",
+      "Official Terms of Service & Trader Disclosure for LifeWise by Axoryte Infosoft: Family Hub subscriptions, EU consumer rights, acceptable use & dispute resolution.",
     alternates: { canonical: `${SITE_URL}/terms-and-conditions` },
     openGraph: {
       title: "LifeWise Terms of Service & Trader Disclosure",

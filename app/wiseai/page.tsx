@@ -19,7 +19,10 @@ export default function WiseAIPage() {
           aboutName: guide.definitionTerm,
           aboutDescription: guide.definitionBody,
           datePublished: guide.updatedAt,
-          dateModified: guide.updatedAt
+          dateModified: guide.updatedAt,
+          stepsTitle: guide.stepsTitle,
+          steps: guide.steps,
+          qas: guide.qas
         })}
       />
       <GuidePageShell guide={guide} />

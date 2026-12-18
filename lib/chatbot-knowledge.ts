@@ -263,6 +263,28 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     ],
     response: "Meet LifeWise Autopilot, your daily Safe to Spend Today shield! 🛡️\n\n💡 How it works:\n• Locks Savings/SIP, Rent, EMIs, Bills, Credit Cards & cash expenses upfront\n• Shows exact Safe to Spend Today divided across remaining days\n\n🚨 Smart Bounce Shield:\n• Salary-Week (1st–10th) Warning if 60%+ EMIs fall early in the month\n• 72h Low-Balance Check compares bank balance SMS against upcoming auto-debits\n\n🧮 Two Smart Decision Tools:\n• New EMI Impact Check: test how a new loan/EMI shrinks your daily safe limit\n• Loan Killer Calculator: see total ₹ interest saved & months shaved off early by paying +₹500/+₹1,000 extra or lump sums!",
     followUp: "Try the live calculator at /autopilot or check Family Plans!"
+  },
+
+  // ── Insurance Vault & DigiLocker / RC-PUC ──
+  {
+    intent: "vault_insurance",
+    triggers: [
+      "vault", "digilocker", "aadhaar", "pan card", "passport", "rc",
+      "puc", "vehicle", "car", "bike", "amc", "digital keys", "wifi password", "quick card"
+    ],
+    response: "Keep every family document & vehicle paper safe in LifeWise Vault! 🔐\n\n📄 Encrypted S3 Document Vault (0 photos sent to AI):\n• Health/Life Insurance Coverage At A Glance & Gap Checker\n• Offline Hospital Insurance Quick Card + TPA helpline\n• DigiLocker & Parivahan import + Indian RC/PUC OCR\n• 30-day, 7-day & 1-day renewal reminders + Home AMC\n• Biometric Digital Keys for Wi-Fi & gate PINs\n\nExplore the interactive preview at /insurance-vault!",
+    followUp: "Want to inspect Family Trips or NRI Parent Care?"
+  },
+
+  // ── Family Trips & NRI Parent Care & Life Score ──
+  {
+    intent: "trips_nri_lifescore",
+    triggers: [
+      "trip", "travel", "flight", "train", "irctc", "indigo", "air india",
+      "nri", "abroad", "usa", "uk", "dubai", "uae", "singapore", "usd", "aed", "life score", "sound", "shift", "work"
+    ],
+    response: "LifeWise covers Trips, Life Score & NRI Care end-to-end! ✈️🌍\n\n🚄 Family Trips (/family-trips): Live lock-screen IndiGo/Air India gate & IRCTC platform countdowns, Apple Wallet boarding passes & per-traveler medicine checklists.\n📊 Life Score & Automation (/life-score): Unified 0-100 score, 25 custom module sounds, Work & Shifts CSV, and doctor-ready PDFs.\n🇺🇸🇦🇪 NRI Parent Care (/nri-parents-care): Live INR to USD/GBP/AED/SGD views, biometric Senior Mode, 1-tap 'I'm OK' & 30-min alerts!",
+    followUp: "Browse all 10 interactive guides at /guides!"
   }
 ];
 

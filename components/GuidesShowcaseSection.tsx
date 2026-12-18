@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionShell } from "@/components/SectionShell";
 import { GuideBadgeIcon } from "@/components/GuideAnimations";
 import { GUIDES } from "@/lib/guides-data";
+import { cn } from "@/components/cn";
 
 export function GuidesShowcaseSection() {
   return (
@@ -39,7 +40,11 @@ export function GuidesShowcaseSection() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {GUIDES.map((g, i) => (
-          <Reveal key={g.slug} delay={Math.min(i * 0.04, 0.2)}>
+          <Reveal
+            key={g.slug}
+            delay={Math.min(i * 0.04, 0.2)}
+            className={cn((i === 0 || i === GUIDES.length - 1) && "lg:col-span-2")}
+          >
             <Link
               href={g.path}
               className="group flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/85 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-premium dark:border-white/10 dark:bg-slate-800/75 dark:hover:border-indigo-500/40"
@@ -76,7 +81,7 @@ export function GuidesShowcaseSection() {
           className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 shadow-sm transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-100"
         >
           <BookOpen className="h-4 w-4 text-indigo-500" />
-          Browse All Feature Guides
+          Browse All 10 Feature Guides &amp; Tools
         </Link>
       </div>
     </SectionShell>

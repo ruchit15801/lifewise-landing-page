@@ -185,6 +185,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/#in-the-app">
+                  All Features
+                </a>
+              </li>
+              <li>
                 <a className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/#who-its-for">
                   Who it&apos;s for
                 </a>
@@ -195,9 +200,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/#download">
-                  Get App
-                </a>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/get">
+                  Download App
+                </Link>
               </li>
               <li>
                 <a
@@ -222,12 +227,12 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Feature guides" className="space-y-3 lg:col-span-2">
-            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Guides</div>
+          <nav aria-label="Money & Hub guides" className="space-y-3 lg:col-span-2">
+            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Hub &amp; Money</div>
             <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/guides">
-                  All Guides
+                  All 10 Guides
                 </Link>
               </li>
               <li>
@@ -237,17 +242,33 @@ export function Footer() {
               </li>
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/family-hub">
-                  Family Hub
-                </Link>
-              </li>
-              <li>
-                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/medicine-reminders">
-                  Medicine Reminders
+                  Family Hub (22 Modules)
                 </Link>
               </li>
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/family-money">
-                  Family Money
+                  Family Money Khata
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/insurance-vault">
+                  Insurance &amp; RC Vault
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/life-score">
+                  Life Score &amp; Reports
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Care & Safety guides" className="space-y-3 lg:col-span-2">
+            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Care &amp; Travel</div>
+            <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/medicine-reminders">
+                  Medicine Reminders
                 </Link>
               </li>
               <li>
@@ -260,15 +281,25 @@ export function Footer() {
                   Safety &amp; Watch Sync
                 </Link>
               </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/family-trips">
+                  Trips &amp; IRCTC Tracker
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/nri-parents-care">
+                  NRI Parent Care (India)
+                </Link>
+              </li>
             </ul>
           </nav>
 
-          <nav aria-label="Support links" className="space-y-3 lg:col-span-2">
-            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Support</div>
+          <nav aria-label="Support & Legal links" className="col-span-2 space-y-3 sm:col-span-1 lg:col-span-2">
+            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Support &amp; Legal</div>
             <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/support">
-                  Contact Us
+                  India Support &amp; Help
                 </Link>
               </li>
               <li>
@@ -277,21 +308,15 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/support">
-                  Help Center
-                </a>
-              </li>
-              <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/docs">
                   API &amp; Agent Docs
                 </Link>
               </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Legal links" className="col-span-2 space-y-3 sm:col-span-1 lg:col-span-2">
-            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Legal</div>
-            <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
+              <li>
+                <a className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/llms-full.txt">
+                  AI / LLM Reference
+                </a>
+              </li>
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/privacy-policy">
                   Privacy Policy
@@ -299,7 +324,7 @@ export function Footer() {
               </li>
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/terms-and-conditions">
-                  Terms & Conditions
+                  Terms &amp; Conditions
                 </Link>
               </li>
             </ul>

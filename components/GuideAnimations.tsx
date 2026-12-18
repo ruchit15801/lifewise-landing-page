@@ -9,24 +9,32 @@ import {
   Bot,
   Calculator,
   CalendarClock,
+  Car,
   CheckCircle2,
+  Clock,
   CreditCard,
+  FileText,
   Flame,
   Gauge,
+  Globe,
   HeartPulse,
   Home,
+  Key,
   Lock,
   MapPin,
   Mic,
   Navigation,
   Pill,
+  Plane,
   Plus,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Train,
   TrendingDown,
   Users,
+  Volume2,
   Wallet
 } from "lucide-react";
 import { cn } from "@/components/cn";
@@ -1457,6 +1465,486 @@ export function FamilySafetyMotionDemo() {
   );
 }
 
+const VAULT_MEMBERS = [
+  {
+    id: "papa",
+    name: "Papa (64)",
+    policy: "Star Senior Citizen Red Carpet · ₹10L Individual",
+    policyNo: "SC-9048-112",
+    helpline: "1800-102-4477",
+    expiryDays: 28,
+    status: "Renew in 28d (30d Nudge Active)",
+    vehicle: "GJ-05-KP-4412 Honda City · PUC ends in 19d",
+    digiLockerDocs: ["Aadhaar Card", "PAN Card", "Senior Medical ID", "Honda City RC + PUC"]
+  },
+  {
+    id: "mummy",
+    name: "Mummy (59)",
+    policy: "Family Floater Protect · ₹15L Shared Cover",
+    policyNo: "FF-3381-770",
+    helpline: "1800-209-5858",
+    expiryDays: 142,
+    status: "Covered & Active",
+    vehicle: "TVS Jupiter SCV · Motor Policy Active",
+    digiLockerDocs: ["Aadhaar Card", "PAN Card", "Passport (2031)", "Thyroid Prescription Vault"]
+  },
+  {
+    id: "arjun",
+    name: "Arjun & Kavya",
+    policy: "No Critical Illness Add-On Detected",
+    policyNo: "GAP-ALERT",
+    helpline: "Add Cover Reminder",
+    expiryDays: 7,
+    status: "Coverage Gap Flagged · 7d Window",
+    vehicle: "Home Water Purifier + Split AC AMC Due",
+    digiLockerDocs: ["Passport + US Visa", "DigiLocker Driving License", "Wi-Fi & Society Gate Key"]
+  }
+] as const;
+
+export function InsuranceVaultMotionDemo() {
+  const [selected, setSelected] = useState<string>("papa");
+  const [showQuickCard, setShowQuickCard] = useState(true);
+  const [keyRevealed, setKeyRevealed] = useState(false);
+
+  const member = VAULT_MEMBERS.find((m) => m.id === selected) ?? VAULT_MEMBERS[0];
+
+  return (
+    <div className="glass overflow-hidden p-5 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+            Interactive Coverage Gap &amp; Insurance Vault Preview
+          </span>
+          <h3 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white">
+            Click a member to inspect Coverage Status, DigiLocker IDs &amp; Emergency Quick Card
+          </h3>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowQuickCard((v) => !v)}
+          className={cn(
+            "rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors",
+            showQuickCard
+              ? "bg-emerald-600 text-white"
+              : "border border-slate-300 bg-white text-slate-700 dark:border-white/15 dark:bg-slate-800 dark:text-slate-200"
+          )}
+        >
+          {showQuickCard ? "Hospital Quick Card: READY" : "Show Hospital Quick Card"}
+        </button>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {VAULT_MEMBERS.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setSelected(m.id)}
+            className={cn(
+              "rounded-xl border px-3.5 py-2 text-xs font-bold transition-all",
+              selected === m.id
+                ? "border-indigo-500 bg-indigo-600 text-white shadow-md"
+                : "border-slate-200 bg-white/80 text-slate-700 hover:border-indigo-300 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
+            )}
+          >
+            {m.name}
+          </button>
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={member.id}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2 }}
+          className="mt-5 grid gap-4 md:grid-cols-2"
+        >
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                <FileText className="h-4 w-4 text-indigo-500" />
+                Coverage At A Glance
+              </span>
+              <span
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-[11px] font-bold",
+                  member.expiryDays <= 30
+                    ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
+                    : "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                )}
+              >
+                {member.status}
+              </span>
+            </div>
+            <p className="mt-2.5 text-sm font-bold text-slate-950 dark:text-white">{member.policy}</p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <Car className="h-3.5 w-3.5 text-amber-500" />
+              {member.vehicle}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {member.digiLockerDocs.map((doc) => (
+                <span
+                  key={doc}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  {doc}
+                </span>
+              ))}
+            </div>
+            <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <Lock className="h-3.5 w-3.5" />
+              Encrypted AWS S3 · Vault IDs never exposed to WiseAI prompts
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {showQuickCard && (
+              <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-500/25 dark:bg-indigo-950/30">
+                <div className="flex items-center justify-between text-xs font-bold text-indigo-800 dark:text-indigo-200">
+                  <span>Offline Hospital Insurance Quick Card</span>
+                  <span className="font-mono">{member.policyNo}</span>
+                </div>
+                <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-200">
+                  TPA Helpline: <strong>{member.helpline}</strong> · Blood Group O+ · Allergies listed on Medical ID
+                </p>
+              </div>
+            )}
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <Key className="h-4 w-4 text-indigo-500" />
+                  Digital Keys Vault (Wi-Fi &amp; Gate Code)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setKeyRevealed((k) => !k)}
+                  className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-300"
+                >
+                  {keyRevealed ? "Hide" : "Reveal via Biometric"}
+                </button>
+              </div>
+              <p className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-300">
+                {keyRevealed ? "Home JioFiber: WiseFamily@2026 · Society Gate: #4829" : "Locked (Fingerprint / Face ID required)"}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+const SOUND_MODULES = [
+  { id: "medicine", name: "Medicine Pill Alarm", sound: "Chime + Voice Prompt (7 Languages)" },
+  { id: "sos", name: "Emergency Crash SOS", sound: "High-Priority Persistent Siren" },
+  { id: "bill", name: "Autopilot 3d / Due Alert", sound: "Crisp Brass Notification Tone" },
+  { id: "travel", name: "Flight / IRCTC Countdown", sound: "Airport Chime Alert" }
+] as const;
+
+export function LifeScoreAutomationMotionDemo() {
+  const [medScore, setMedScore] = useState(92);
+  const [billScore, setBillScore] = useState(96);
+  const [routineScore, setRoutineScore] = useState(84);
+  const [activeSound, setActiveSound] = useState<string>("medicine");
+
+  const lifeScore = useMemo(() => {
+    return Math.round(medScore * 0.4 + billScore * 0.35 + routineScore * 0.25);
+  }, [medScore, billScore, routineScore]);
+
+  const soundItem = SOUND_MODULES.find((s) => s.id === activeSound) ?? SOUND_MODULES[0];
+
+  return (
+    <div className="glass overflow-hidden p-5 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
+            Interactive 0–100 Life Score &amp; Automation Simulator
+          </span>
+          <h3 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white">
+            Adjust adherence sliders to watch Home &amp; Reports Life Score sync live
+          </h3>
+        </div>
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-center dark:border-indigo-500/30 dark:bg-indigo-950/40">
+          <div className="text-[11px] font-bold uppercase text-indigo-700 dark:text-indigo-300">Unified Life Score</div>
+          <div className="font-display text-2xl font-extrabold text-indigo-700 dark:text-indigo-200">{lifeScore}/100</div>
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+          <div>
+            <div className="flex justify-between text-xs font-bold">
+              <span>Medicine Compliance (40%)</span>
+              <span className="text-emerald-600">{medScore}%</span>
+            </div>
+            <input type="range" min={30} max={100} value={medScore} onChange={(e) => setMedScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
+          </div>
+          <div>
+            <div className="flex justify-between text-xs font-bold">
+              <span>On-Time Bills &amp; Autopilot (35%)</span>
+              <span className="text-indigo-600">{billScore}%</span>
+            </div>
+            <input type="range" min={40} max={100} value={billScore} onChange={(e) => setBillScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
+          </div>
+          <div>
+            <div className="flex justify-between text-xs font-bold">
+              <span>Health Vitals &amp; Routines (25%)</span>
+              <span className="text-amber-600">{routineScore}%</span>
+            </div>
+            <input type="range" min={30} max={100} value={routineScore} onChange={(e) => setRoutineScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <motion.div
+              animate={{ width: `${lifeScore}%` }}
+              transition={{ type: "spring", stiffness: 200, damping: 24 }}
+              className={cn(
+                "h-full rounded-full",
+                lifeScore >= 85 ? "bg-emerald-500" : lifeScore >= 65 ? "bg-indigo-500" : "bg-rose-500"
+              )}
+            />
+          </div>
+        </div>
+
+        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <Volume2 className="h-4 w-4 text-indigo-500" />
+            25-Sound Feature Kit (Pick Category)
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {SOUND_MODULES.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setActiveSound(s.id)}
+                className={cn(
+                  "rounded-lg px-2.5 py-1 text-xs font-bold transition-colors",
+                  activeSound === s.id
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                )}
+              >
+                {s.name}
+              </button>
+            ))}
+          </div>
+          <p className="rounded-xl border border-indigo-200/80 bg-indigo-50/70 p-3 text-xs font-medium text-indigo-900 dark:border-indigo-500/25 dark:bg-indigo-950/30 dark:text-indigo-200">
+            Active sound profile: <strong>{soundItem.sound}</strong> (Quiet hours supported; PDF &amp; Work Shift CSV ready).
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const TRIP_MODES = {
+  flight: {
+    label: "IndiGo 6E-214 (BOM → DEL)",
+    badge: "Gate 42 · Terminal 2 · On Time",
+    countdown: "03h 18m to Boarding",
+    subline: "Web Check-in Ready · Apple Wallet Pass Synced",
+    items: ["Passports & DigiLocker IDs", "Papa's 7-day BP & Sugar strips", "Travel Insurance Quick Card"]
+  },
+  train: {
+    label: "IRCTC 12951 Mumbai Rajdhani",
+    badge: "Platform 3 · Coach B4 · On Schedule",
+    countdown: "05h 42m to Departure",
+    subline: "PNR Verified via Auto-Fetch · Live Delay Alerts ON",
+    items: ["E-Ticket + Seniors Lower Berth Check", "Insulin Cooler & Night Meds", "Station Pickup ETA Share"]
+  },
+  road: {
+    label: "Highway Drive (Surat → Udaipur)",
+    badge: "Vehicle RC + PUC Valid · FASTag Ready",
+    countdown: "Depart Tomorrow 6:30 AM",
+    subline: "Crash Auto-SOS & 25%/15%/10% Battery Alerts Active Free",
+    items: ["RC + Motor Policy in Vault", "Spare Meds + Medical Quick Card", "Safe Places Geofence On"]
+  }
+} as const;
+
+export function FamilyTripsMotionDemo() {
+  const [mode, setMode] = useState<"flight" | "train" | "road">("flight");
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  const trip = TRIP_MODES[mode];
+  const toggleItem = (item: string) => setChecked((prev) => ({ ...prev, [item]: !prev[item] }));
+  const readyCount = trip.items.filter((i) => checked[i]).length;
+
+  return (
+    <div className="glass overflow-hidden p-5 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">
+            Interactive Live Countdown &amp; Trip Readiness Preview
+          </span>
+          <h3 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white">
+            Switch Flight, IRCTC Train &amp; Road Trip to preview Live Countdown Cards
+          </h3>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setMode("flight")}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
+              mode === "flight" ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
+            )}
+          >
+            <Plane className="h-3.5 w-3.5" /> Flight
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("train")}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
+              mode === "train" ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
+            )}
+          >
+            <Train className="h-3.5 w-3.5" /> IRCTC Train
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("road")}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold",
+              mode === "road" ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
+            )}
+          >
+            <Car className="h-3.5 w-3.5" /> Highway Drive
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-600 to-violet-700 p-5 text-white shadow-md">
+          <div className="flex items-center justify-between text-xs font-semibold text-indigo-100">
+            <span>LOCK SCREEN COUNTDOWN CARD</span>
+            <Clock className="h-4 w-4" />
+          </div>
+          <p className="mt-2 font-display text-xl font-extrabold">{trip.label}</p>
+          <p className="mt-1 text-2xl font-black tracking-tight text-amber-300">{trip.countdown}</p>
+          <p className="mt-2 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold">{trip.badge}</p>
+          <p className="mt-2 text-xs text-indigo-100">{trip.subline}</p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+            <span>Per-Traveler Trip Readiness ({readyCount}/{trip.items.length})</span>
+            <span className="text-emerald-600">Synced to Family Hub</span>
+          </div>
+          <div className="mt-3 space-y-2">
+            {trip.items.map((item) => {
+              const done = Boolean(checked[item]);
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => toggleItem(item)}
+                  className={cn(
+                    "flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    done
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-200"
+                      : "border-slate-200 bg-slate-50 text-slate-800 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
+                  )}
+                >
+                  <span>{item}</span>
+                  <CheckCircle2 className={cn("h-4 w-4", done ? "text-emerald-600" : "text-slate-300")} />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const NRI_CITIES = {
+  usa: { label: "New Jersey (EST)", time: "9:30 PM Prev Day", fxRate: 84.5, symbol: "$", code: "USD" },
+  uae: { label: "Dubai (GST)", time: "6:30 AM GST", fxRate: 23.0, symbol: "AED ", code: "AED" },
+  uk: { label: "London (GMT)", time: "2:30 AM GMT", fxRate: 107.0, symbol: "£", code: "GBP" },
+  sg: { label: "Singapore (SGT)", time: "10:30 AM SGT", fxRate: 63.0, symbol: "S$", code: "SGD" }
+} as const;
+
+export function NriParentsCareMotionDemo() {
+  const [city, setCity] = useState<keyof typeof NRI_CITIES>("usa");
+  const [okConfirmed, setOkConfirmed] = useState(true);
+
+  const info = NRI_CITIES[city];
+  const medicalReserveInr = 50000;
+  const converted = (medicalReserveInr / info.fxRate).toFixed(0);
+
+  return (
+    <div className="glass overflow-hidden p-5 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-300">
+            Interactive NRI Time-Zone &amp; Multi-Currency Care Simulator
+          </span>
+          <h3 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white">
+            Select where you live abroad while Papa &amp; Mummy tap once in Surat / Delhi (IST)
+          </h3>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {(Object.keys(NRI_CITIES) as Array<keyof typeof NRI_CITIES>).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setCity(key)}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors",
+                city === key
+                  ? "bg-indigo-600 text-white"
+                  : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
+              )}
+            >
+              <Globe className="h-3.5 w-3.5" />
+              {NRI_CITIES[key].label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-500/25 dark:bg-emerald-950/25">
+          <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300">8:00 AM IST (India Parents)</div>
+          <p className="mt-2 text-sm font-bold text-slate-950 dark:text-white">
+            {okConfirmed ? "Papa tapped 'I'm OK' & Taken ✓" : "Waiting for Papa's Morning Tap..."}
+          </p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Synced live at <strong>{info.time}</strong> in {info.label} without a phone call.
+          </p>
+          <button
+            type="button"
+            onClick={() => setOkConfirmed((v) => !v)}
+            className="mt-3 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+          >
+            Toggle Parent Check-In
+          </button>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+          <div className="text-xs font-bold text-slate-500 dark:text-slate-400">Safety Net Medical Reserve (ECB FX)</div>
+          <p className="mt-2 font-display text-2xl font-extrabold text-indigo-600 dark:text-indigo-300">
+            ₹50,000 <span className="text-sm font-bold text-slate-500">({info.symbol}{converted} {info.code})</span>
+          </p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Stored cleanly in INR in India while siblings abroad view real-time {info.code} equivalents.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
+          <div className="text-xs font-bold text-slate-500 dark:text-slate-400">Zero-Password Senior Mode</div>
+          <p className="mt-2 text-sm font-bold text-slate-950 dark:text-white">Fingerprint / Face ID App Lock</p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            Elderly parents never deal with OTPs or settings; you update medicines and bills remotely.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function GuideInteractiveSlot({ slug, lang }: { slug: GuideSlug; lang: HeroLang }) {
   switch (slug) {
     case "autopilot":
@@ -1471,6 +1959,14 @@ export function GuideInteractiveSlot({ slug, lang }: { slug: GuideSlug; lang: He
       return <WiseAIMotionDemo />;
     case "family-safety":
       return <FamilySafetyMotionDemo />;
+    case "insurance-vault":
+      return <InsuranceVaultMotionDemo />;
+    case "life-score":
+      return <LifeScoreAutomationMotionDemo />;
+    case "family-trips":
+      return <FamilyTripsMotionDemo />;
+    case "nri-parents-care":
+      return <NriParentsCareMotionDemo />;
     default:
       return null;
   }
@@ -1491,6 +1987,14 @@ export function GuideBadgeIcon({ slug }: { slug: GuideSlug }) {
       return <Bot {...props} />;
     case "family-safety":
       return <ShieldCheck {...props} />;
+    case "insurance-vault":
+      return <FileText {...props} />;
+    case "life-score":
+      return <Sparkles {...props} />;
+    case "family-trips":
+      return <Plane {...props} />;
+    case "nri-parents-care":
+      return <Globe {...props} />;
     default:
       return <Plus {...props} />;
   }

@@ -64,6 +64,30 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.9
   },
   {
+    path: "/insurance-vault",
+    label: "Family Document Vault, Insurance Coverage & RC/PUC Tracker",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/life-score",
+    label: "Life Score, Smart Automation, 25 Custom Sounds & PDF Reports",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/family-trips",
+    label: "Family Trips, IndiGo/Air India & IRCTC Live Countdown App",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/nri-parents-care",
+    label: "NRI Remote Parent Care in India from USA, UK, UAE & Singapore",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
     path: "/support",
     label: "LifeWise Support & Contact India | Customer Care WhatsApp",
     changeFrequency: "weekly",

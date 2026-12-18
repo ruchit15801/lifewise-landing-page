@@ -187,7 +187,13 @@ export function organizationSchema() {
       "Apple Health",
       "Health Connect",
       "WiseAI",
-      "Family Hub",
+      "LifeWise Autopilot Safe to Spend Today",
+      "Loan Killer EMI calculator",
+      "Insurance Quick Card and DigiLocker vault",
+      "Vehicle RC PUC expiry tracker India",
+      "Life Score 0-100 family automation",
+      "Family Trips live IRCTC and flight countdown",
+      "NRI remote parent care India",
       "AI life assistant",
       "DPDP Act compliant family apps"
     ],
@@ -291,6 +297,11 @@ export function softwareApplicationSchema() {
       "Autopilot Safe to Spend Today & Bounce Shield",
       "New EMI Impact & Loan Killer Calculator",
       "Medicine and bill reminders with caregiver escalation",
+      "Insurance Quick Card, Coverage Gap & DigiLocker Vault",
+      "Vehicle RC, PUC & Home AMC Reminders",
+      "Unified 0-100 Life Score & 25 Custom Sounds",
+      "Family Trips & Live IndiGo/IRCTC Countdown Cards",
+      "NRI Remote Parent Care with Live USD/GBP/AED Views",
       "Caregiver real-time sync",
       "Smart Automation workflows",
       "Money Leak detection",
@@ -426,7 +437,19 @@ export function webPageSchema() {
     significantLink: [
       PLAY_STORE_URL,
       APP_STORE_URL,
+      `${SITE_URL}/guides`,
+      `${SITE_URL}/autopilot`,
+      `${SITE_URL}/family-hub`,
+      `${SITE_URL}/medicine-reminders`,
+      `${SITE_URL}/family-money`,
+      `${SITE_URL}/wiseai`,
+      `${SITE_URL}/family-safety`,
+      `${SITE_URL}/insurance-vault`,
+      `${SITE_URL}/life-score`,
+      `${SITE_URL}/family-trips`,
+      `${SITE_URL}/nri-parents-care`,
       `${SITE_URL}/support`,
+      `${SITE_URL}/docs`,
       `${SITE_URL}/privacy-policy`,
       `${SITE_URL}/terms-and-conditions`,
       `${SITE_URL}/llms.txt`,
@@ -723,9 +746,12 @@ export function guidePageSchemas(opts: {
   aboutDescription: string;
   datePublished?: string;
   dateModified?: string;
+  stepsTitle?: string;
+  steps?: readonly { title: string; detail: string }[];
+  qas?: readonly { q: string; a: string }[];
 }) {
   const url = `${SITE_URL}${opts.path}`;
-  return [
+  const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -743,6 +769,10 @@ export function guidePageSchemas(opts: {
       mainEntityOfPage: url,
       image: `${SITE_URL}/og-image.png`,
       inLanguage: ["en-IN", "en", "hi", "gu"],
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["#definition-heading", "#steps-heading", "#qa-heading"]
+      },
       about: {
         "@type": "Thing",
         name: opts.aboutName,
@@ -755,4 +785,40 @@ export function guidePageSchemas(opts: {
       { name: opts.aboutName, path: opts.path }
     ])
   ];
+
+  if (opts.steps && opts.steps.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: opts.stepsTitle ?? opts.headline,
+      description: opts.description,
+      inLanguage: "en-IN",
+      step: opts.steps.map((s, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        name: s.title,
+        text: s.detail
+      }))
+    });
+  }
+
+  if (opts.qas && opts.qas.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      inLanguage: "en-IN",
+      mainEntity: opts.qas.map((qa) => ({
+        "@type": "Question",
+        name: qa.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: qa.a
+        }
+      }))
+    });
+  }
+
+  return schemas;
 }

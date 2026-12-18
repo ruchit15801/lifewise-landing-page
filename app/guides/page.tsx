@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const HUB_TITLE = "LifeWise Guides: Autopilot, Family Hub & Feature Deep-Dives";
 const HUB_DESC =
-  "Explore interactive guides for LifeWise Autopilot Safe-to-Spend, Loan Killer, Family Hub 22 modules, Medicine Escalation, Family Money, WiseAI & Safety.";
+  "Explore 10 LifeWise guides: Autopilot Loan Killer, Family Hub, Vault, Life Score, Medicine Alerts, Trips & NRI Care with calculators in EN, Hindi & Gujarati.";
 
 export const metadata: Metadata = {
   title: { absolute: HUB_TITLE },

@@ -306,22 +306,22 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               ))}
               <Link
                 href="/guides"
-                className="group glass flex flex-col justify-between border-indigo-200/80 bg-indigo-50/40 p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-400 dark:border-indigo-500/25 dark:bg-indigo-950/25"
+                className="group glass flex flex-col justify-between border-indigo-200/80 bg-indigo-50/40 p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-400 dark:border-indigo-500/25 dark:bg-indigo-950/25 sm:col-span-2 lg:col-span-3 sm:flex-row sm:items-center"
               >
                 <div>
                   <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white">
                     <BookOpen className="h-3.5 w-3.5" />
-                    Full Playbook
+                    Complete 10-Module Playbook
                   </span>
-                  <h3 className="mt-2.5 font-display text-base font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
-                    Browse All 6 Feature Guides
+                  <h3 className="mt-2 font-display text-base font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300 sm:text-lg">
+                    Browse All 10 LifeWise Interactive Guides &amp; Calculators
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    Compare every LifeWise capability, test live calculators, and switch guides in EN, Hindi, and Gujarati.
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
+                    Compare every LifeWise capability (Autopilot, Hub, Vault, Life Score, Trips, NRI Care), test live tools, and switch guides in EN, Hindi, and Gujarati.
                   </p>
                 </div>
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-300">
-                  Open Guides Hub <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <div className="mt-4 inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-300 sm:mt-0 sm:text-sm">
+                  Open Guides Hub <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
             </div>

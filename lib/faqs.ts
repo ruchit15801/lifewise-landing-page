@@ -253,6 +253,28 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
+    question: "How do Insurance Vault, DigiLocker import, and Vehicle RC/PUC reminders work?",
+    answer:
+      "LifeWise stores policies, Aadhaar, PAN, passports, and vehicle RC/PUC papers in an encrypted AWS S3 vault separated from WiseAI. It shows a Family Coverage At A Glance view, an offline hospital Insurance Quick Card with TPA helpline, and sends 30-day, 7-day, and 1-day renewal alerts plus DigiLocker and Parivahan import support.",
+    keywords: [
+      "family document vault app india",
+      "health insurance renewal reminder india",
+      "digilocker family document app",
+      "vehicle rc puc tracker india"
+    ]
+  },
+  {
+    question: "What is Life Score, Family Trips Countdown, and NRI Parent Care?",
+    answer:
+      "Life Score (0 to 100) combines medicine compliance, Autopilot on-time bills, health vitals, and routines across Home and Reports with 25 custom notification sounds. Family Trips adds IndiGo, Air India, and IRCTC live countdown cards plus per-traveler medicine checklists. NRIs in the US, UK, UAE, or Singapore use NRI Parent Care to view balances in USD/GBP/AED alongside INR and receive 30-minute missed-dose and one-tap 'I'm OK' updates.",
+    keywords: [
+      "lifewise life score",
+      "irctc flight countdown app",
+      "nri parent care app india",
+      "25 custom sounds lifewise"
+    ]
+  },
+  {
     question: "Who is LifeWise actually built for  only parents, or everyone in the family?",
     answer:
       "LifeWise is built for four kinds of users in one family: the adult child (25–45) who manages Papa and Mummy's medicines and bills; the senior parent (55+) who just receives and taps reminders; the caregiver spouse or sibling who shares the responsibility; and young adults or students who use it for their own expenses and study schedules. It's one app the whole family uses together, each person using only what's relevant to them.",

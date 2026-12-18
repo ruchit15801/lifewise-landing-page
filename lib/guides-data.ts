@@ -8,7 +8,11 @@ export type GuideSlug =
   | "medicine-reminders"
   | "family-money"
   | "wiseai"
-  | "family-safety";
+  | "family-safety"
+  | "insurance-vault"
+  | "life-score"
+  | "family-trips"
+  | "nri-parents-care";
 
 export interface GuideSectionBlock {
   id: string;
@@ -914,6 +918,457 @@ export const GUIDES: readonly GuideDefinition[] = [
     accentGradient: "from-teal-500/20 via-emerald-500/15 to-blue-500/10",
     cardSummary:
       "Owner-consent Family Pulse map, Safe Places, free Crash & Battery SOS, Senior 'I'm OK', and Apple Watch / Galaxy Watch sync."
+  },
+  {
+    slug: "insurance-vault",
+    path: "/insurance-vault",
+    category: "Vault & Assets",
+    readTime: "5 min read",
+    updatedAt: "2026-12-18",
+    seoTitle: "Family Document Vault, Insurance & RC/PUC Tracker App",
+    seoDescription:
+      "Store health insurance, DigiLocker IDs, vehicle RC/PUC & Wi-Fi Digital Keys safely. Get 30/7/1-day renewal alerts, spot coverage gaps & show Quick Cards.",
+    keywords: [
+      "family document vault app India",
+      "health insurance renewal reminder app India",
+      "DigiLocker family document manager",
+      "vehicle RC PUC expiry tracker India",
+      "Emergency Insurance Quick Card app",
+      "home AMC maintenance tracker",
+      "family coverage gap checker"
+    ],
+    badge: {
+      en: "Vault & Assets · Coverage Gap + 30/7/1d Alerts",
+      gu: "ડોક્યુમેન્ટ વૉલ્ટ · ઈન્શ્યોરન્સ, DigiLocker અને RC/PUC",
+      hi: "डॉक्यूमेंट वॉल्ट · इंश्योरेंस, DigiLocker और RC/PUC"
+    },
+    h1: {
+      en: "Family Insurance Vault, DigiLocker IDs & Vehicle RC/PUC: Zero Lapsed Policies",
+      gu: "ફેમિલી ઈન્શ્યોરન્સ વૉલ્ટ, DigiLocker અને વાહન RC/PUC: હવે એક પણ પોલિસી લેપ્સ નહીં થાય",
+      hi: "फैमिली इंश्योरेंस वॉल्ट, DigiLocker और वाहन RC/PUC: अब कोई पॉलिसी लैप्स नहीं होगी"
+    },
+    pitch: {
+      en: "Never hunt for Papa's health policy at a hospital desk or pay expired insurance penalties. Spot who is uncovered, keep DigiLocker IDs & RC/PUC synced on AWS S3, and get 30, 7, and 1-day renewal nudges.",
+      gu: "હોસ્પિટલમાં પોલિસી શોધવાની દોડધામ બંધ. આખા પરિવારનું કવરેજ જુઓ, DigiLocker, RC/PUC અને Digital Keys સુરક્ષિત રાખો, અને 30, 7 અને 1 દિવસ પહેલાં રિન્યૂઅલ એલર્ટ મેળવો.",
+      hi: "अस्पताल में पॉलिसी ढूंढने की भागदौड़ खत्म। पूरे परिवार का कवरेज देखें, DigiLocker, RC/PUC और Digital Keys सुरक्षित रखें, और 30, 7 व 1 दिन पहले रिन्यूअल अलर्ट पाएं।"
+    },
+    definitionTitle: "What is LifeWise Family Insurance & Asset Vault?",
+    definitionTerm: "LifeWise Insurance & Document Vault",
+    definitionBody:
+      "LifeWise Insurance & Document Vault inside LifeWise: Your Smart Life Assistant combines an encrypted AWS S3 family document wallet (health, term life, motor, passport, Aadhaar, PAN) with an Insurance Coverage At A Glance radar, hospital-ready Emergency Quick Cards, DigiLocker and Parivahan imports, automated 30/7/1-day renewal alerts, Indian vehicle RC/PUC OCR scanning, Home AMC schedules, and household Digital Keys.",
+    keyStats: [
+      { label: "Renewal Windows", value: "30d · 7d · 1d Nudges" },
+      { label: "Emergency Ready", value: "Offline Insurance Card" },
+      { label: "India Imports", value: "DigiLocker & Parivahan" },
+      { label: "AI Isolation", value: "0 Vault Photos to AI" }
+    ],
+    stepsTitle: "How LifeWise Protects Policies, Papers & Vehicles",
+    steps: [
+      {
+        title: "Import from DigiLocker, Parivahan or Scan OCR",
+        detail:
+          "Upload PDFs, snap Indian RC cards/PUC certificates/policies, or import directly from DigiLocker. Smart OCR prefills policy number, insurer, expiry date, and coverage amount."
+      },
+      {
+        title: "Check Family Coverage At A Glance",
+        detail:
+          "See instantly which family member is on a floater plan, who has individual cover, whose policy expires next month, and any uncovered family gaps."
+      },
+      {
+        title: "Get 30-Day, 7-Day & 1-Day Renewal Reminders",
+        detail:
+          "Automatic alerts notify both the owner and caregivers before grace periods lapse or no-claim bonuses vanish."
+      },
+      {
+        title: "Share Insurance Quick Card & Digital Keys Safely",
+        detail:
+          "Hospital admissions get a one-tap Quick Card with insurer helpline, policy ID, and Medical ID, while Digital Keys keep Wi-Fi and gate codes handy at home."
+      }
+    ],
+    comparisonTitle: "Cloud Drives & Paper Files vs LifeWise Vault",
+    comparisonRows: [
+      {
+        criterion: "Hospital emergency speed",
+        typical: "Scrolling WhatsApp chats or Drive folders for 15 minutes",
+        lifewise: "Dedicated Insurance Quick Card with instant helpline dialer"
+      },
+      {
+        criterion: "Expiry & grace-period protection",
+        typical: "Silent lapse; discovered after policy expires or fine hits",
+        lifewise: "Escalating 30d, 7d, and 1d alerts to family + caregivers"
+      },
+      {
+        criterion: "Coverage gap visibility",
+        typical: "No clear view of parents vs kids vs floater limits",
+        lifewise: "Family Coverage matrix highlights uncovered or expiring members"
+      },
+      {
+        criterion: "Vehicle & Home AMC records",
+        typical: "Separate notes or missed PUCC/servicing dates",
+        lifewise: "Indian RC/PUC OCR extraction + AC/RO/appliance AMC tracker"
+      }
+    ],
+    sections: [
+      {
+        id: "zero-ai-leak-vault",
+        heading: "Privacy Architecture: Why Encrypted Vault IDs Never Touch WiseAI",
+        body: [
+          "Indian households routinely store sensitive Aadhaar, PAN, passport, visa, medical reports, and vehicle insurance copies in one app. LifeWise stores uploaded files in encrypted AWS S3 buckets restricted exclusively to your connected member permissions.",
+          "Unlike generic assistants that forward uploaded images directly into conversational LLMs, LifeWise maintains hard architectural separation: document images and raw vault files are strictly isolated from WiseAI chat prompts."
+        ],
+        tip: "Pro plan tip: Unlock unlimited vault documents plus the Insurance Claim Assistant Wizard alongside 5 joint-family sub-accounts."
+      }
+    ],
+    qas: [
+      {
+        q: "Can I import Aadhaar, PAN, and driving licenses from DigiLocker or Parivahan?",
+        a: "Yes. LifeWise supports DigiLocker and Parivahan import paths plus smart camera OCR that automatically extracts Indian RC, insurance policy, and PUC renewal dates."
+      },
+      {
+        q: "What happens if an elderly parent is admitted to hospital when siblings live abroad?",
+        a: "Any authorized caregiver can pull up the Insurance Quick Card offline or online in one tap, revealing policy number, TPA helpline, blood group, allergies, and current medications immediately."
+      }
+    ],
+    accentGradient: "from-amber-500/20 via-indigo-500/15 to-emerald-500/10",
+    cardSummary:
+      "Family coverage gap checker, 30/7/1d policy & PUC renewal alerts, DigiLocker/RC vault, Digital Keys & Emergency Quick Cards."
+  },
+  {
+    slug: "life-score",
+    path: "/life-score",
+    category: "Insights & Automation",
+    readTime: "6 min read",
+    updatedAt: "2026-12-18",
+    seoTitle: "Life Score, Smart Automation & Family PDF Reports App",
+    seoDescription:
+      "Track your 0-100 Family Life Score, automate missed-dose & bill alerts, pick 25 custom sounds, view Work Shifts & export doctor-ready family PDF reports.",
+    keywords: [
+      "LifeWise Life Score 0 100",
+      "family automation reminder engine",
+      "monthly health compliance PDF report",
+      "custom notification sound reminder app",
+      "Work and Shifts geofence tracker India",
+      "Life Memory monthly spending insights",
+      "family calendar week month year view"
+    ],
+    badge: {
+      en: "Insights & Automation · Score · 25 Sounds · PDFs",
+      gu: "લાઈફ સ્કોર (0–100) · સ્માર્ટ ઓટોમેશન અને PDF રિપોર્ટ્સ",
+      hi: "लाइफ स्कोर (0–100) · स्मार्ट ऑटोमेशन और PDF रिपोर्ट्स"
+    },
+    h1: {
+      en: "Life Score (0-100), Smart Automation, 25 Custom Sounds & Doctor-Ready PDF Reports",
+      gu: "Life Score (0-100), સ્માર્ટ ઓટોમેશન, 25 ખાસ રિંગટોન અને ડૉક્ટર-રેડી PDF રિપોર્ટ્સ",
+      hi: "Life Score (0-100), स्मार्ट ऑटोमेशन, 25 खास साउंड और डॉक्टर-रेडी PDF रिपोर्ट्स"
+    },
+    pitch: {
+      en: "One unified Life Score across Home and Reports shows how well health, bills, and routines are running, backed by background automation, 25 module ringtones, and one-tap PDF exports.",
+      gu: "હોમ અને રિપોર્ટ્સમાં એક જ Life Score (0-100) બતાવે છે કે પરિવારનું સ્વાસ્થ્ય અને બજેટ કેટલું સ્થિર છે, સાથે 25 અલગ સાઉન્ડ, ઓટોમેશન અને PDF એક્સપોર્ટ.",
+      hi: "होम और रिपोर्ट्स में एक जैसा Life Score (0-100) दिखाता है कि परिवार की सेहत, बिल और रूटीन कितने ट्रैक पर हैं, साथ ही 25 कस्टम साउंड और PDF रिपोर्ट।"
+    },
+    definitionTitle: "How Life Score & Family Automation Work Together",
+    definitionTerm: "LifeWise Life Score & Automation",
+    definitionBody:
+      "LifeWise Life Score & Smart Automation inside LifeWise: Your Smart Life Assistant turn daily medicine adherence, on-time Autopilot bill payments, health readings, and routine completions into a single transparent 0-100 score synced between Home and Reports, supported by a 25-sound notification kit, a Week/Month/Quarter/Year family calendar, monthly Life Memory insight cards, Work & Shifts hour logging, and downloadable doctor or finance PDFs.",
+    keyStats: [
+      { label: "Unified Metric", value: "0–100 Life Score" },
+      { label: "Alert Clarity", value: "25 Distinct Module Sounds" },
+      { label: "Export Format", value: "Doctor & Finance PDF" },
+      { label: "Calendar Horizon", value: "Week / Month / Year" }
+    ],
+    stepsTitle: "From Daily Taps to Calm Household Visibility",
+    steps: [
+      {
+        title: "Track One Consistent Life Score (0-100)",
+        detail:
+          "Combines medicine adherence, zero late bills, logged health metrics, and daily routines into one honest number matching across Home and Reports."
+      },
+      {
+        title: "Let Smart Automation Escalate & Nudge Automatically",
+        detail:
+          "Background rules catch missed tablets at 30 minutes, upcoming EMI crunches, fitness streaks stalling, sudden spending spikes, and weekly work digests."
+      },
+      {
+        title: "Hear Which Alert Is Ringing Without Looking",
+        detail:
+          "Assign any of 25 distinct sounds across Medicine, SOS, Bill, Payment, Arrival, Battery, and Travel with granular vibration and quiet-hours schedules."
+      },
+      {
+        title: "Export Clean Monthly & Annual PDFs or Life Memory",
+        detail:
+          "Generate doctor-ready BP/Sugar/Adherence history PDFs in English, Hindi, or Gujarati, view monthly Life Memory spending cards, or export Work & Shifts CSV logs."
+      }
+    ],
+    comparisonTitle: "Passive Apps vs LifeWise Automation & Insights",
+    comparisonRows: [
+      {
+        criterion: "Notification clarity",
+        typical: "Same generic chime for spam, chats, and Papa's medicine",
+        lifewise: "25 distinct feature sounds + custom quiet hours per category"
+      },
+      {
+        criterion: "Doctor visit preparation",
+        typical: "Scattering paper prescriptions and guessing missed doses",
+        lifewise: "1-tap Health Compliance & Vitals PDF across 12+ months"
+      },
+      {
+        criterion: "Work & Shift tracking",
+        typical: "Separate clock-in apps missing break or outside prompts",
+        lifewise: "Job-site geofence clock-in/out prompts, weekly totals & CSV"
+      },
+      {
+        criterion: "Calendar unified horizon",
+        typical: "Bills in finance app, tasks in notes, trips in email",
+        lifewise: "Single Week/Month/Quarter/Year timeline across every module"
+      }
+    ],
+    sections: [
+      {
+        id: "proactive-engine-and-life-memory",
+        heading: "Proactive Automation + Monthly Life Memory Cards",
+        body: [
+          "LifeWise never waits for you to open every sub-screen manually. Its automation layer monitors upcoming unpaid bills, sudden spending anomalies, fitness stalls, missing blood pressure readings, and weekly Work & Shifts totals to deliver one clean weekly digest.",
+          "At month-end, bite-sized Life Memory insight cards highlight your top category shifts, savings buffer progress, and compliance wins in an intuitive recap you can share across the household."
+        ]
+      }
+    ],
+    qas: [
+      {
+        q: "Are PDF reports and multi-language health summaries available on Starter or Family?",
+        a: "Starter includes monthly in-app summaries, Family unlocks unlimited monthly & annual Finance + Health PDF exports, and Pro adds doctor-ready annual health PDFs in Hindi and Gujarati plus full JSON family backup."
+      },
+      {
+        q: "How does Work & Shifts inside Daily Life help working adults?",
+        a: "Working adults can pin a workplace location from current GPS coordinates, log shifts with smart 'Are you still at work?' check-ins (Break / Working outside / Shift over), and export CSV timesheets cleanly."
+      }
+    ],
+    accentGradient: "from-indigo-500/20 via-purple-500/15 to-cyan-500/10",
+    cardSummary:
+      "Unified 0-100 Life Score, proactive automation, 25 distinct module ringtones, Week-to-Year calendar, Work Shifts & PDF reports."
+  },
+  {
+    slug: "family-trips",
+    path: "/family-trips",
+    category: "Travel & Visits",
+    readTime: "5 min read",
+    updatedAt: "2026-12-18",
+    seoTitle: "Family Trip Planner, IRCTC & Flight Countdown App India",
+    seoDescription:
+      "Ready every family trip with per-traveler medicine & visa checklists, live IndiGo/Air India & IRCTC countdown lock-screen cards, and Wallet boarding passes.",
+    keywords: [
+      "family trip checklist app India",
+      "live IRCTC train countdown notification",
+      "IndiGo Air India lock screen countdown",
+      "travel medicine checklist seniors",
+      "Apple Wallet boarding pass India",
+      "vehicle RC PUC road trip readiness"
+    ],
+    badge: {
+      en: "Travel & Visits · Flights, IRCTC & Road Readiness",
+      gu: "ફેમિલી ટ્રિપ્સ · ફ્લાઈટ, ટ્રેન કાઉન્ટડાઉન અને ટ્રાવેલ ચેકલિસ્ટ",
+      hi: "फैमिली ट्रिप्स · फ्लाइट, IRCTC ट्रेन काउंटडाउन और तैयारी"
+    },
+    h1: {
+      en: "Family Trips & Live Countdown Cards: Flights, IRCTC Trains & Senior Travel Readiness",
+      gu: "ફેમિલી ટ્રિપ્સ અને લાઈવ કાઉન્ટડાઉન: ફ્લાઈટ ગેટ, IRCTC પ્લેટફોર્મ અને દવાની તૈયારી",
+      hi: "फैमिली ट्रिप्स और लाइव काउंटडाउन: फ्लाइट गेट, IRCTC प्लेटफ़ॉर्म और दवाई की तैयारी"
+    },
+    pitch: {
+      en: "Make sure Papa's 7-day BP medicine pack, passports, and travel insurance are packed before leaving home, while lock-screen countdown cards track IndiGo, Air India, and IRCTC gate/platform updates live.",
+      gu: "પ્રવાસ પહેલાં પપ્પાની દવા, પાસપોર્ટ, વિઝા અને ઈન્શ્યોરન્સ તૈયાર રાખો, અને લોક-સ્ક્રીન પર ફ્લાઈટ ગેટ કે ટ્રેન પ્લેટફોર્મનું લાઈવ કાઉન્ટડાઉન જુઓ.",
+      hi: "सफ़र से पहले पापा की दवाई, पासपोर्ट, वीज़ा और इंश्योरेंस की जांच करें और लॉक-स्क्रीन पर फ्लाइट गेट व IRCTC ट्रेन प्लेटफ़ॉर्म लाइव देखें।"
+    },
+    definitionTitle: "What is LifeWise Travel & Live Journey Countdown?",
+    definitionTerm: "LifeWise Family Trips",
+    definitionBody:
+      "LifeWise Family Trips connects Auto-Fetch Gmail ticket parsing, Apple Wallet boarding-pass imports, per-traveler medicine/passport/visa/insurance Trip Readiness checklists, Indian airline web check-in links (IndiGo, Air India, Akasa, SpiceJet), live lock-screen countdown notifications with gate, platform, and delay tracking, plus highway Vehicle RC/PUC checks inside Family Hub.",
+    keyStats: [
+      { label: "Indian Airlines", value: "IndiGo · Air India · Akasa" },
+      { label: "Rail Tracking", value: "IRCTC Platform & Delays" },
+      { label: "Senior Safety", value: "Per-Traveler Med Pack" },
+      { label: "Lock Screen", value: "Live Sticky Countdown" }
+    ],
+    stepsTitle: "Stress-Free Family Travel from Ticket to Arrival",
+    steps: [
+      {
+        title: "Auto-Fetch Tickets or Import Apple Wallet Passes",
+        detail:
+          "Allow-listed Gmail scan, Share Sheet, or Apple Wallet boarding-pass import turns booking confirmations into structured trip cards in one tap."
+      },
+      {
+        title: "Verify Per-Traveler Passport, Visa, Insurance & Meds",
+        detail:
+          "LifeWise checks each traveler's Family Hub profile to confirm Passport validity, Travel Insurance Quick Card, and extra strips in Papa's Medicine Stock."
+      },
+      {
+        title: "Pin Live Gate & IRCTC Platform Countdowns to Lock Screen",
+        detail:
+          "Get sticky countdown notifications showing departure hours left, airline web check-in links, boarding gate, or railway platform/delay shifts automatically."
+      },
+      {
+        title: "Coordinate Arrival & Safe Places Across the Household",
+        detail:
+          "Combined with optional Family Pulse, relatives waiting at home or pickup points see clean arrival ETAs without nonstop phone calls."
+      }
+    ],
+    comparisonTitle: "Spreadsheets & SMS Searches vs LifeWise Trips",
+    comparisonRows: [
+      {
+        criterion: "Forgotten senior medicine on trips",
+        typical: "Realized mid-flight or at hotel without prescription copy",
+        lifewise: "Trip Readiness pairs directly with Member Medicine Stock & Medical ID"
+      },
+      {
+        criterion: "Flight/Train status checks",
+        typical: "Digging through email PDFs for PNR or web check-in links",
+        lifewise: "Live countdown card with airline check-in, gate, platform & delay badge"
+      },
+      {
+        criterion: "Road trip compliance",
+        typical: "Stopped at toll because PUC or insurance quietly lapsed",
+        lifewise: "Linked Vehicle module surfaces RC, PUC, and motor policy status upfront"
+      },
+      {
+        criterion: "Destination visa & docs",
+        typical: "Scattered screenshots across siblings' phones",
+        lifewise: "All travelers' visas, passports & tickets shared per permission in Family Hub"
+      }
+    ],
+    sections: [
+      {
+        id: "india-first-travel-integrations",
+        heading: "Built for Indian Skies, Railways & Highways",
+        body: [
+          "From festival family train journeys via IRCTC to domestic IndiGo/Air India/Akasa hops and international NRI visits, LifeWise brings flight, rail, destination visa context, airline web check-in shortcuts, and boarding passes into the exact same Family Hub that tracks parents' daily routines.",
+          "Whenever a parent visits an adult child abroad or travels across India, every connected caregiver sees departure countdowns, arrival status, and emergency medical backups effortlessly."
+        ]
+      }
+    ],
+    qas: [
+      {
+        q: "Which Indian airlines and rail trips work with LifeWise Countdown Cards?",
+        a: "Countdown Cards support major Indian carriers including IndiGo, Air India, Akasa Air, and SpiceJet with direct web check-in shortcuts, plus Indian Railways IRCTC platform, PNR summary, and live delay updates."
+      },
+      {
+        q: "Does Travel Readiness check medicine strips before multi-day family trips?",
+        a: "Yes. Because Family Trips lives inside Family Hub, it reads each traveling member's Medicine Stock count and prompts if refills are needed before departure."
+      }
+    ],
+    accentGradient: "from-sky-500/20 via-indigo-500/15 to-amber-500/10",
+    cardSummary:
+      "Per-traveler passport, visa & medicine checklists, live IndiGo/Air India/IRCTC countdown cards, Wallet passes & road PUC checks."
+  },
+  {
+    slug: "nri-parents-care",
+    path: "/nri-parents-care",
+    category: "NRI & Elder Care",
+    readTime: "6 min read",
+    updatedAt: "2026-12-18",
+    seoTitle: "Manage Parents in India from USA, UK & UAE | LifeWise App",
+    seoDescription:
+      "Care for parents in India from USA, UK, UAE, or Singapore. Track meds with 30m alerts, view INR/USD/AED balances, get 'I'm OK' pings & pay Indian bills.",
+    keywords: [
+      "NRI care for elderly parents in India app",
+      "manage parents medicine from USA UK UAE",
+      "Indian parents health app for NRI children",
+      "multi currency family expense app INR USD AED",
+      "Senior Mode zero password app parents India",
+      "remote bill reminder parents India app"
+    ],
+    badge: {
+      en: "NRI Care · USA, UK, UAE & Singapore → India",
+      gu: "NRI પેરેન્ટ કેર · વિદેશથી ભારતમાં માતા-પિતાની સંભાળ",
+      hi: "NRI पेरेंट केयर · विदेश से भारत में माता-पिता की देखभाल"
+    },
+    h1: {
+      en: "NRI Remote Parent Care: Stay Close to Papa & Mummy in India Across Every Time Zone",
+      gu: "NRI પેરેન્ટ કેર: અમેરિકા, યુકે કે દુબઈથી ભારતમાં માતા-પિતાની દવા, બિલ અને સેફ્ટી સાચવો",
+      hi: "NRI पेरेंट केयर: अमेरिका, UK, UAE या सिंगापुर से भारत में माता-पिता की पूरी देखभाल"
+    },
+    pitch: {
+      en: "Stop relying on delayed evening WhatsApp calls across 9.5 to 12.5-hour time differences. Set Papa's medicines and Indian utility bills remotely, view expenses in USD/GBP/AED alongside INR, and get instant alerts if anything needs attention.",
+      gu: "ટાઈમ-ઝોનના તફાવત વચ્ચે માત્ર WhatsApp કોલ પર આધાર રાખવો બંધ કરો. દવા, બિલ અને ખર્ચ USD/AED માં જુઓ અને 30 મિનિટમાં મિસ્ડ ડોઝ કે 'I'm OK' અપડેટ મેળવો.",
+      hi: "टाइम-ज़ोन के अंतर में सिर्फ़ शाम के WhatsApp कॉल पर निर्भर न रहें। विदेश से दवाई, बिल और खर्च USD/GBP/AED में देखें और तुरंत अलर्ट पाएं।"
+    },
+    definitionTitle: "How LifeWise Helps NRIs Manage Parents Back Home in India",
+    definitionTerm: "LifeWise NRI Parent Care",
+    definitionBody:
+      "LifeWise NRI Parent Care is purpose-built for Indian diaspora households in the US, UK, UAE, Canada, Australia, and Singapore caring for aging parents in India. Adult children configure Senior Mode (fingerprint/Face ID login, oversized Taken & 'I'm OK' buttons, 7 Indian languages) from abroad, track 30-minute missed-dose escalations, share Insurance Quick Cards & doctor vitals, contribute to Safety Net INR pools, and view all household balances live in USD, GBP, EUR, or AED via ECB rates.",
+    keyStats: [
+      { label: "Live FX Display", value: "INR ↔ USD · GBP · AED" },
+      { label: "Senior Setup", value: "Zero-Typing Biometrics" },
+      { label: "Daily Reassurance", value: "1-Tap 'I'm OK' + Alerts" },
+      { label: "Caregiver Network", value: "India + Abroad Siblings" }
+    ],
+    stepsTitle: "Set Up Remote Parent Care Across Borders in 4 Steps",
+    steps: [
+      {
+        title: "Configure Papa & Mummy's Hub Cards Remotely",
+        detail:
+          "Install LifeWise with fingerprint/Face ID App Lock on parents' phones once, or have a sibling scan once in India. You edit dosages, utility bills, and doctor appointments from anywhere."
+      },
+      {
+        title: "Switch Senior Mode On in Hindi, Gujarati or Regional Language",
+        detail:
+          "Parents see only big-button medicine prompts, loud ringtones from the 25-sound kit, 1-tap 'I'm OK' morning check-ins, and free SOS without complex expense menus."
+      },
+      {
+        title: "Monitor Sibling & Household Costs in Your Own Currency",
+        detail:
+          "View Family Money contributions, Safety Net medical reserves, and Autopilot bill statuses stored accurately in INR while displaying cleanly in USD, GBP, EUR, or AED."
+      },
+      {
+        title: "Keep Hospital Quick Cards & Travel Docs Synced Across Continents",
+        detail:
+          "Keep local emergency numbers, TPA insurance cards, doctor PDF compliance summaries, and urgent India visit flight/IRCTC countdowns accessible for every sibling."
+      }
+    ],
+    comparisonTitle: "Evening Phone Guessing vs LifeWise NRI Parent Loop",
+    comparisonRows: [
+      {
+        criterion: "Time-zone gap management",
+        typical: "Waking up to 10 missed family texts when EST meets IST morning",
+        lifewise: "Instant Taken timestamps, Missed escalations & quiet-hours control"
+      },
+      {
+        criterion: "Currency & NRI sibling splits",
+        typical: "Manual WhatsApp spreadsheets converting dollars and rupees",
+        lifewise: "INR base ledger with live ECB USD/GBP/EUR/AED conversion"
+      },
+      {
+        criterion: "Indian utility & insurance continuity",
+        typical: "Dad's electricity or health policy lapses unnoticed",
+        lifewise: "30/7/1-day insurance nudges + Autopilot bill tracking for family"
+      },
+      {
+        criterion: "Medical emergencies from abroad",
+        typical: "Scrambling for hospital policy PDFs or doctor prescriptions at 3 AM",
+        lifewise: "Instant offline/online Insurance Quick Card + Doctor Vitals PDF"
+      }
+    ],
+    sections: [
+      {
+        id: "built-for-joint-indian-diaspora",
+        heading: "One Shared Hub Connecting Siblings in Mumbai, Dubai & New Jersey",
+        body: [
+          "Care rarely falls on one person: one sibling may live in Pune, another in New Jersey, and parents in Surat or Ahmedabad. With scoped multi-caregiver invites, every sibling sees real-time confirmation the second Papa marks his morning BP tablet Taken or pays an electricity bill.",
+          "With Pro's 5 joint-family sub-accounts, doctor-ready bilingual PDFs, and shared Safety Net medical funds requiring contributor approvals, cross-border family care stays organized, transparent, and deeply respectful of parents' independence."
+        ]
+      }
+    ],
+    qas: [
+      {
+        q: "Can parents in India log in without remembering passwords or OTPs every week?",
+        a: "Yes. After initial setup, Senior Mode uses native Android fingerprint or iOS Face ID App Lock, letting parents tap 'Taken', 'I'm OK', or SOS in one screen without typing passwords."
+      },
+      {
+        q: "Does LifeWise show expenses and Safety Net reserves in USD, AED, or GBP?",
+        a: "Yes. Every Family Money and Autopilot figure is stored accurately in Indian Rupees (INR) and automatically supports live ECB currency conversion views for USD, EUR, and GBP alongside multi-currency display across international households."
+      }
+    ],
+    accentGradient: "from-indigo-500/20 via-rose-500/15 to-amber-500/10",
+    cardSummary:
+      "Manage parents in India from USA, UK, UAE or Singapore with live INR/USD/AED views, 30m dose alerts, 'I'm OK' & Quick Cards."
   }
 ] as const;
 
