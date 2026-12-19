@@ -19,7 +19,7 @@ const rows: {
     {
       before: "Late fee on the electricity bill",
       after:
-        "Scan the bill, LifeWise reads amount + due date and reminds you.",
+        "Autopilot locks EMIs and bijli bills upfront, warns 3d/1d before due dates, and prevents late penalties." ,
       icon: Receipt
     },
     {
@@ -35,7 +35,7 @@ export function BeforeAfter() {
       id="problems"
       eyebrow="Before vs With LifeWise"
       title="The same day, without the WhatsApp guessing."
-      subtitle="Three problems Indian families hit every week  and what changes when LifeWise is on."
+      subtitle="Three problems Indian families hit every week, and what changes when LifeWise is on."
       className="py-5 sm:py-7"
     >
       <div className="space-y-3">

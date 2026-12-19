@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import { LazySection } from "@/components/LazySection";
 import { FAQSection } from "@/components/FAQSection";
+import { GuidesShowcaseSection } from "@/components/GuidesShowcaseSection";
+import { Pricing } from "@/components/pricing";
+import { RankingSection } from "@/components/RankingSection";
 import { StickyInstallBar } from "@/components/StickyInstallBar";
 import { scrollToSection } from "@/lib/section-nav";
 import { HAS_APP_REVIEWS } from "@/lib/reviews";
@@ -57,22 +60,12 @@ export function HomeSections() {
           }))
         }
       />
-      <LazySection
-        id="pricing"
-        minHeight={900}
-        loader={() =>
-          import("@/components/pricing").then((m) => ({ default: m.Pricing }))
-        }
-      />
-      <LazySection
-        id="why-lifewise"
-        minHeight={480}
-        loader={() =>
-          import("@/components/RankingSection").then((m) => ({
-            default: m.RankingSection
-          }))
-        }
-      />
+      <div className="content-auto">
+        <Pricing />
+      </div>
+      <div className="content-auto">
+        <RankingSection />
+      </div>
       {HAS_APP_REVIEWS ? (
         <LazySection
           id="reviews"
@@ -84,15 +77,9 @@ export function HomeSections() {
           }
         />
       ) : null}
-      <LazySection
-        id="guides"
-        minHeight={480}
-        loader={() =>
-          import("@/components/GuidesShowcaseSection").then((m) => ({
-            default: m.GuidesShowcaseSection
-          }))
-        }
-      />
+      <div className="content-auto">
+        <GuidesShowcaseSection />
+      </div>
       <FAQSection />
       <LazySection
         id="support"

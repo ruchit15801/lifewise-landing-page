@@ -9,10 +9,10 @@ const PhoneMock = dynamic(
   { ssr: false, loading: () => <PhoneMockSkeleton /> }
 );
 
-function PhoneMockSkeleton() {
+function PhoneMockSkeleton({ className }: { className?: string }) {
   return (
     <div
-      className="mx-auto aspect-[78/163.4] w-full max-w-[22rem] rounded-[3rem] bg-slate-200/40 dark:bg-slate-700/40"
+      className={`mx-auto aspect-[78/163.4] w-full max-w-[320px] xl:max-w-[340px] rounded-[3rem] bg-slate-200/40 dark:bg-slate-700/40 ${className ?? ""}`}
       aria-hidden
     />
   );
@@ -26,13 +26,13 @@ function MobileHeroShot({ className }: { className?: string }) {
       width={390}
       height={844}
       priority
-      sizes="(max-width: 1024px) 88vw, 420px"
+      sizes="(max-width: 1024px) 82vw, 340px"
       className={`mx-auto h-auto w-full max-w-[20rem] rounded-[1.75rem] border border-slate-200/80 shadow-xl dark:border-slate-700 ${className ?? ""}`}
     />
   );
 }
 
-/** Phone mock is heavy. Phones get the screenshot immediately; desktops load the live mock after first paint. */
+/** Phones show the lightweight screenshot cleanly without CLS; desktop loads interactive mock after idle. */
 export function DeferredPhoneMock({ className }: { className?: string }) {
   const [wide, setWide] = useState(false);
   const [ready, setReady] = useState(false);
@@ -53,15 +53,26 @@ export function DeferredPhoneMock({ className }: { className?: string }) {
       done = true;
       setReady(true);
     };
-    const idle = window.requestIdleCallback?.(enable, { timeout: 1800 });
-    const timer = window.setTimeout(enable, 900);
+    const idle = window.requestIdleCallback?.(enable, { timeout: 1400 });
+    const timer = window.setTimeout(enable, 650);
     return () => {
       window.clearTimeout(timer);
       if (idle != null && window.cancelIdleCallback) window.cancelIdleCallback(idle);
     };
   }, [wide]);
 
-  if (!wide) return <MobileHeroShot className={className} />;
-  if (!ready) return <PhoneMockSkeleton />;
-  return <PhoneMock className={className} />;
+  return (
+    <>
+      <div className="lg:hidden">
+        <MobileHeroShot className={className} />
+      </div>
+      <div className="hidden lg:flex lg:min-h-[710px] lg:items-center lg:justify-center">
+        {wide && ready ? (
+          <PhoneMock className={className} />
+        ) : (
+          <PhoneMockSkeleton className={className} />
+        )}
+      </div>
+    </>
+  );
 }

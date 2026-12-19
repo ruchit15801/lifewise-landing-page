@@ -232,23 +232,23 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
 
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
           <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-3.5 dark:border-white/10 dark:bg-slate-900/60">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Step 1</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Step 1</p>
             <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{copy.budgetLabel}</p>
           </div>
           <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/60 p-3.5 dark:border-indigo-500/25 dark:bg-indigo-950/30">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-500">Locked</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Locked</p>
             <p className="mt-1 text-sm font-bold text-indigo-900 dark:text-indigo-200">{copy.savingsLabel}</p>
           </div>
           <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-3.5 dark:border-amber-500/25 dark:bg-amber-950/30">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-600">Locked</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">Locked</p>
             <p className="mt-1 text-sm font-bold text-amber-900 dark:text-amber-200">{copy.emiLabel}</p>
           </div>
           <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-3.5 dark:border-emerald-500/25 dark:bg-emerald-950/30">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">Free ÷ 30 Days</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Free ÷ 30 Days</p>
             <p className="mt-1 text-sm font-bold text-emerald-800 dark:text-emerald-200">₹30,000 → ₹1,000/day</p>
           </div>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{copy.normalTrap}</p>
+        <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{copy.normalTrap}</p>
       </div>
 
       {/* Interactive Simulator Card */}
@@ -329,7 +329,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                   <label className="block rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-white/10 dark:bg-slate-800/50">
                     <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
                       <span>Locked Savings / SIP</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-bold text-emerald-700 dark:text-emerald-300">
                         {formatInr(savingsLock)}
                       </span>
                     </div>
@@ -571,7 +571,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                       <AlertTriangle
                         className={cn(
                           "h-4 w-4",
-                          shieldMetrics.salaryWeekWarning ? "text-amber-600" : "text-emerald-600"
+                          shieldMetrics.salaryWeekWarning ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300"
                         )}
                       />
                       <span>Salary-Week (1st–10th)</span>
@@ -620,7 +620,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                 <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/10 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                      <CalendarClock className="h-3.5 w-3.5 text-indigo-500" />
+                      <CalendarClock className="h-3.5 w-3.5 text-indigo-700 dark:text-indigo-300" />
                       On-Time Reminder Cadence (Click to preview)
                     </span>
                   </div>
@@ -1677,23 +1677,23 @@ export function LifeScoreAutomationMotionDemo() {
           <div>
             <div className="flex justify-between text-xs font-bold">
               <span>Medicine Compliance (40%)</span>
-              <span className="text-emerald-600">{medScore}%</span>
+              <span className="text-emerald-700 dark:text-emerald-300">{medScore}%</span>
             </div>
-            <input type="range" min={30} max={100} value={medScore} onChange={(e) => setMedScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
+            <input type="range" aria-label="Medicine compliance percentage" min={30} max={100} value={medScore} onChange={(e) => setMedScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
           </div>
           <div>
             <div className="flex justify-between text-xs font-bold">
               <span>On-Time Bills &amp; Autopilot (35%)</span>
-              <span className="text-indigo-600">{billScore}%</span>
+              <span className="text-indigo-700 dark:text-indigo-300">{billScore}%</span>
             </div>
-            <input type="range" min={40} max={100} value={billScore} onChange={(e) => setBillScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
+            <input type="range" aria-label="On-time bills and Autopilot percentage" min={40} max={100} value={billScore} onChange={(e) => setBillScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
           </div>
           <div>
             <div className="flex justify-between text-xs font-bold">
               <span>Health Vitals &amp; Routines (25%)</span>
-              <span className="text-amber-600">{routineScore}%</span>
+              <span className="text-amber-800 dark:text-amber-300">{routineScore}%</span>
             </div>
-            <input type="range" min={30} max={100} value={routineScore} onChange={(e) => setRoutineScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
+            <input type="range" aria-label="Health vitals and routines percentage" min={30} max={100} value={routineScore} onChange={(e) => setRoutineScore(Number(e.target.value))} className="mt-1.5 w-full accent-indigo-600" />
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <motion.div
@@ -1924,9 +1924,9 @@ export function NriParentsCareMotionDemo() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
-          <div className="text-xs font-bold text-slate-500 dark:text-slate-400">Safety Net Medical Reserve (ECB FX)</div>
-          <p className="mt-2 font-display text-2xl font-extrabold text-indigo-600 dark:text-indigo-300">
-            ₹50,000 <span className="text-sm font-bold text-slate-500">({info.symbol}{converted} {info.code})</span>
+          <div className="text-xs font-bold text-slate-600 dark:text-slate-300">Safety Net Medical Reserve (ECB FX)</div>
+          <p className="mt-2 font-display text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">
+            ₹50,000 <span className="text-sm font-bold text-slate-600 dark:text-slate-300">({info.symbol}{converted} {info.code})</span>
           </p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             Stored cleanly in INR in India while siblings abroad view real-time {info.code} equivalents.
@@ -1934,7 +1934,7 @@ export function NriParentsCareMotionDemo() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900/70">
-          <div className="text-xs font-bold text-slate-500 dark:text-slate-400">Zero-Password Senior Mode</div>
+          <div className="text-xs font-bold text-slate-600 dark:text-slate-300">Zero-Password Senior Mode</div>
           <p className="mt-2 text-sm font-bold text-slate-950 dark:text-white">Fingerprint / Face ID App Lock</p>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             Elderly parents never deal with OTPs or settings; you update medicines and bills remotely.

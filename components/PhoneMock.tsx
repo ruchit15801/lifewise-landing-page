@@ -691,7 +691,7 @@ export function PhoneMock({ className }: { className?: string }) {
                     <div
                       className={cn(
                         "text-[10px] font-bold uppercase tracking-wider",
-                        widget.isDynamic ? "text-indigo-500" : "text-slate-400"
+                        widget.isDynamic ? "text-indigo-700" : "text-slate-600"
                       )}
                     >
                       {widget.title}
@@ -832,7 +832,7 @@ export function PhoneMock({ className }: { className?: string }) {
                     <Icon className="h-3.5 w-3.5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                    <div className="truncate text-[9px] font-bold uppercase tracking-wide text-slate-600">
                       {widget.title}
                     </div>
                     <div className="truncate text-[11px] font-bold text-slate-800">

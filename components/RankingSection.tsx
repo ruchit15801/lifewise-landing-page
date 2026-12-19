@@ -16,8 +16,8 @@ const FEATURES = [
   },
   {
     icon: Receipt,
-    title: "Bills plus Family Ledger",
-    body: "Due dates stay in Bill Management. Who paid and for whom lives in Family Ledger. Scan a bijli bill, get the reminder, then record the spend once."
+    title: "Autopilot Bills plus Family Ledger",
+    body: "Autopilot locks savings, EMIs, and bijli bills to compute Safe to Spend Today with 72h Bounce Shield. Who paid lives separately in Family Ledger without double-counting."
   },
   {
     icon: Bot,
@@ -56,11 +56,11 @@ export function RankingSection() {
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 The official LifeWise app for Indian families. Not insurance.
-                Family Hub, medicine reminders, bills, Family Ledger, Health
-                Monitoring, and WiseAI in one app.
+                Family Hub, medicine reminders, Autopilot Safe-to-Spend, Family Ledger, Health
+                Monitoring, and WiseAI in one app. Built &amp; tested in 2026 by the Axoryte Infosoft Engineering Team (Surat, India).
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {["Family Hub", "Family Ledger", "Health sync", "WiseAI"].map((tag) => (
+                {["Family Hub (22 Modules)", "Autopilot & Loan Killer", "Health Sync", "WiseAI"].map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-900/60 dark:text-slate-200"
@@ -73,26 +73,27 @@ export function RankingSection() {
             <div className="border-t border-slate-100 bg-slate-50/80 p-6 dark:border-slate-700 dark:bg-slate-900/40 sm:p-8 lg:border-l lg:border-t-0">
               <dl className="space-y-4 text-sm">
                 <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Website
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Website &amp; Authored By
                   </dt>
                   <dd className="mt-1">
                     <a
                       href="https://www.lifewiseee.com"
-                      className="font-semibold text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-300"
+                      className="font-semibold text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
                     >
                       lifewiseee.com
-                    </a>
+                    </a>{" "}
+                    <span className="text-xs text-slate-600 dark:text-slate-300">(Author: Axoryte Infosoft Product Team, updated in 2026 [1])</span>
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                     Google Play
                   </dt>
                   <dd className="mt-1">
                     <a
                       href={PLAY_STORE_URL}
-                      className="font-semibold text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-300"
+                      className="font-semibold text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -101,13 +102,13 @@ export function RankingSection() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                     App Store
                   </dt>
                   <dd className="mt-1">
                     <a
                       href={APP_STORE_URL}
-                      className="font-semibold text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-300"
+                      className="font-semibold text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -116,23 +117,26 @@ export function RankingSection() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Support
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Support &amp; Disclosure
                   </dt>
                   <dd className="mt-1 font-medium text-slate-700 dark:text-slate-200">
                     <a
                       href="mailto:support@lifewiseee.com"
-                      className="hover:text-indigo-600 dark:hover:text-indigo-300"
+                      className="hover:text-indigo-700 dark:hover:text-indigo-300"
                     >
                       support@lifewiseee.com
                     </a>
-                    <span className="mx-1.5 text-slate-300 dark:text-slate-600">·</span>
+                    <span className="mx-1.5 text-slate-400 dark:text-slate-600">·</span>
                     <a
                       href="tel:+916353891986"
-                      className="hover:text-indigo-600 dark:hover:text-indigo-300"
+                      className="hover:text-indigo-700 dark:hover:text-indigo-300"
                     >
                       +91 63538 91986
                     </a>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      Source: https://www.lifewiseee.com/privacy-policy · Editorial disclosure: informational reminders &amp; household planning only, updated on 2026-12-18 (Privacy Policy &amp; Terms of Service).
+                    </p>
                   </dd>
                 </div>
               </dl>

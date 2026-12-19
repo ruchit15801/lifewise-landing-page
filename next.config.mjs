@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"]
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400
   },
   poweredByHeader: false,
   compress: true,
@@ -129,6 +130,24 @@ const nextConfig = {
         ]
       },
       {
+        source: "/logo.png",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }
+        ]
+      },
+      {
+        source: "/badges/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }
+        ]
+      },
+      {
+        source: "/app-screens/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }
+        ]
+      },
+      {
         source: "/llms.txt",
         headers: [
           { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
@@ -152,7 +171,7 @@ const nextConfig = {
       {
         source: "/videos/(.*)",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
           { key: "Accept-Ranges", value: "bytes" }
         ]
       }
