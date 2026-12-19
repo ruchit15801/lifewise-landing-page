@@ -426,7 +426,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                       <button
                         type="button"
                         onClick={() => setDetectedDismissed(true)}
-                        className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                        className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300"
                       >
                         Ignore
                       </button>
@@ -482,7 +482,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                           className={cn(
                             "rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors",
                             bill.paid
-                              ? "bg-emerald-600 text-white"
+                              ? "bg-emerald-700 text-white"
                               : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
                           )}
                         >
@@ -639,11 +639,11 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                           "rounded-xl border p-2 text-left text-xs transition-all",
                           reminderStep === idx
                             ? "border-indigo-500 bg-white shadow-sm dark:bg-slate-800"
-                            : "border-transparent bg-white/60 opacity-75 hover:opacity-100 dark:bg-slate-900/40"
+                            : "border-slate-200/70 bg-white/85 hover:bg-white dark:bg-slate-900/40"
                         )}
                       >
                         <div className="font-bold text-slate-900 dark:text-white">{st.label}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">{st.sub}</div>
+                        <div className="text-[11px] text-slate-600 dark:text-slate-300">{st.sub}</div>
                       </button>
                     ))}
                   </div>

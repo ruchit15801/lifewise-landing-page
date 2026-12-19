@@ -12,9 +12,11 @@ const PhoneMock = dynamic(
 function PhoneMockSkeleton({ className }: { className?: string }) {
   return (
     <div
-      className={`mx-auto aspect-[78/163.4] w-full max-w-[320px] xl:max-w-[340px] rounded-[3rem] bg-slate-200/40 dark:bg-slate-700/40 ${className ?? ""}`}
+      className={`relative mx-auto w-full max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem] pt-4 pb-2 sm:pt-6 sm:pb-6 ${className ?? ""}`}
       aria-hidden
-    />
+    >
+      <div className="aspect-[78/163.4] w-full rounded-[3.05rem] bg-slate-200/40 dark:bg-slate-700/40" />
+    </div>
   );
 }
 
@@ -23,8 +25,8 @@ function MobileHeroShot({ className }: { className?: string }) {
     <Image
       src="/app-screens/home.png"
       alt="LifeWise home: Voice Reminder, Autopilot, and WiseAI"
-      width={390}
-      height={844}
+      width={640}
+      height={640}
       priority
       sizes="(max-width: 1024px) 82vw, 340px"
       className={`mx-auto h-auto w-full max-w-[20rem] rounded-[1.75rem] border border-slate-200/80 shadow-xl dark:border-slate-700 ${className ?? ""}`}
@@ -66,7 +68,7 @@ export function DeferredPhoneMock({ className }: { className?: string }) {
       <div className="lg:hidden">
         <MobileHeroShot className={className} />
       </div>
-      <div className="hidden lg:flex lg:min-h-[710px] lg:items-center lg:justify-center">
+      <div className="hidden lg:flex lg:w-full lg:min-h-[710px] lg:items-center lg:justify-center">
         {wide && ready ? (
           <PhoneMock className={className} />
         ) : (

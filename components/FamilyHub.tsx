@@ -103,9 +103,9 @@ export function FamilyHub() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
                             <span className="text-[13px] font-bold text-slate-900 dark:text-white">Papa</span>
-                            <span className="text-[10px] text-slate-500 font-medium">67y</span>
+                            <span className="text-[10px] text-slate-600 font-medium dark:text-slate-300">67y</span>
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Medicine due • 8 PM</div>
+                          <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Medicine due • 8 PM</div>
                         </div>
                         <div className="h-1.5 w-1.5 rounded-full bg-blue-500" />
                       </div>
@@ -116,9 +116,9 @@ export function FamilyHub() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
                             <span className="text-[13px] font-bold text-slate-900 dark:text-white">Mummy</span>
-                            <span className="text-[10px] text-slate-500 font-medium">62y</span>
+                            <span className="text-[10px] text-slate-600 font-medium dark:text-slate-300">62y</span>
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Appointment • Friday</div>
+                          <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Appointment • Friday</div>
                         </div>
                         <div className="h-1.5 w-1.5 rounded-full bg-rose-500" />
                       </div>
@@ -129,9 +129,9 @@ export function FamilyHub() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
                             <span className="text-[13px] font-bold text-slate-900 dark:text-white">Rahul</span>
-                            <span className="text-[10px] text-slate-500 font-medium">28y</span>
+                            <span className="text-[10px] text-slate-600 font-medium dark:text-slate-300">28y</span>
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">School fee • 15th</div>
+                          <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">School fee • 15th</div>
                         </div>
                         <div className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                       </div>

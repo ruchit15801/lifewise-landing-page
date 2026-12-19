@@ -25,6 +25,26 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Agent
+Allow: /
+Disallow: /api/
+
+User-agent: Google-GeminiNotebook
+Allow: /
+Disallow: /api/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
 User-agent: Googlebot
 Allow: /
 Disallow: /api/

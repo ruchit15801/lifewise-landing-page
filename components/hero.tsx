@@ -74,13 +74,13 @@ export function Hero() {
     };
   }, [isPaused]);
 
-  // Initial language detection
+  // Initial language preference from saved choice or browser UI (zero network waterfall)
   useEffect(() => {
     trackHeroView();
     let cancelled = false;
     void detectHeroLang().then((detected) => {
       if (cancelled) return;
-      setLang(detected);
+      if (detected !== "en") setLang(detected);
       setLangReady(true);
     });
     return () => {
@@ -197,22 +197,15 @@ export function Hero() {
             </div>
           </Reveal>
 
-          {/* Dynamic Subline: Grid-Stacked Layout (Zero Layout Shift) */}
+          {/* Dynamic Subline: Single stable LCP node (no remount flash) */}
           <Reveal eager delay={0.1} blur={false}>
-            <div className="relative mt-1 sm:mt-1.5 grid grid-cols-1 grid-rows-1 min-h-[3.6rem] sm:min-h-[3.5rem] items-start">
-              <AnimatePresence initial={false}>
-                <motion.p
-                  key={`${activeScenario}-${lang}-subline`}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.24, ease: "easeOut" }}
-                  id="lifewise-definition"
-                  className="col-start-1 row-start-1 text-base leading-[1.55] text-slate-700 sm:text-[17px] dark:text-slate-200"
-                >
-                  {currentScenario.subline[lang]}
-                </motion.p>
-              </AnimatePresence>
+            <div className="relative mt-1 sm:mt-1.5 min-h-[3.6rem] sm:min-h-[3.5rem]">
+              <p
+                id="lifewise-definition"
+                className="text-base leading-[1.55] text-slate-700 transition-opacity duration-200 sm:text-[17px] dark:text-slate-200"
+              >
+                {currentScenario.subline[lang]}
+              </p>
             </div>
           </Reveal>
 
@@ -421,8 +414,8 @@ export function Hero() {
             aria-hidden
             className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-indigo-300/25 blur-3xl dark:bg-indigo-400/20"
           />
-          <div className="relative z-10 max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem]">
-            <DeferredPhoneMock className="relative z-10 max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem]" />
+          <div className="relative z-10 w-full max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem]">
+            <DeferredPhoneMock className="relative z-10 w-full max-w-[min(92vw,24rem)] sm:max-w-[28rem] lg:max-w-[30rem]" />
           </div>
 
           {/* Cleanly spaced Watch Demo CTA below phone mockup */}
