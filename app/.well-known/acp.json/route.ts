@@ -6,7 +6,7 @@ export function GET() {
   const data = {
     protocol: {
       name: "acp",
-      version: "1.0.0"
+      version: "2026-01-30"
     },
     api_base_url: "https://www.lifewiseee.com/api",
     transports: ["https", "http"],

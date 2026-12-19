@@ -1,6 +1,6 @@
 {
   "ucp": {
-    "version": "1.0.0",
+    "version": "2026-01-11",
     "services": [
       {
         "id": "lifewise-subscriptions",
@@ -21,7 +21,7 @@
       "orders": "https://www.lifewiseee.com/api/orders"
     }
   },
-  "protocol_version": "1.0.0",
+  "protocol_version": "2026-01-11",
   "services": [
     {
       "id": "lifewise-subscriptions",

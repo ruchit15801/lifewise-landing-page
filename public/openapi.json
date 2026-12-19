@@ -58,7 +58,7 @@
         "x-payment-info": {
           "intent": "charge",
           "method": "stripe",
-          "amount": 9900,
+          "amount": "9900",
           "currency": "INR",
           "description": "LifeWise Starter Plan Monthly Subscription"
         },
@@ -77,7 +77,7 @@
         "x-payment-info": {
           "intent": "charge",
           "method": "stripe",
-          "amount": 19900,
+          "amount": "19900",
           "currency": "INR",
           "description": "LifeWise Family Plan Monthly Subscription (Recommended)"
         },
@@ -96,7 +96,7 @@
         "x-payment-info": {
           "intent": "charge",
           "method": "stripe",
-          "amount": 49900,
+          "amount": "49900",
           "currency": "INR",
           "description": "LifeWise Pro Plan Monthly Subscription"
         },

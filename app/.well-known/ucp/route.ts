@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export function GET() {
   const data = {
     ucp: {
-      version: "1.0.0",
+      version: "2026-01-11",
       services: [
         {
           id: "lifewise-subscriptions",
@@ -22,7 +22,7 @@ export function GET() {
         orders: "https://www.lifewiseee.com/api/orders"
       }
     },
-    protocol_version: "1.0.0",
+    protocol_version: "2026-01-11",
     services: [
       {
         id: "lifewise-subscriptions",
