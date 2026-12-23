@@ -125,9 +125,9 @@ export default function AboutPage() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
               LifeWise at{" "}
-              <a href={SITE_URL} className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
-                {SITE_URL}
-              </a>{" "}
+              <Link href="/" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                lifewiseee.com (Official Website)
+              </Link>{" "}
               (<a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">Google Play com.lifewise</a> and{" "}
               <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">Apple App Store id6803865970</a>) is an independent software product operated by{" "}
               <strong className="font-semibold text-slate-950 dark:text-white">Axoryte Infosoft</strong>. LifeWise is not affiliated with LifeWise Student Insurance or LifeWise Assurance Company.
@@ -138,7 +138,7 @@ export default function AboutPage() {
                   <Mail className="h-4 w-4 text-indigo-600" />
                   Official Email
                 </div>
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-1 block text-indigo-700 hover:underline dark:text-indigo-300">
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-1 inline-flex min-h-[28px] items-center text-indigo-700 hover:underline dark:text-indigo-300">
                   {SUPPORT_EMAIL}
                 </a>
               </div>
@@ -147,10 +147,10 @@ export default function AboutPage() {
                   <Phone className="h-4 w-4 text-emerald-600" />
                   Phone &amp; WhatsApp
                 </div>
-                <a href={TEL_URL} className="mt-1 block text-slate-800 hover:underline dark:text-slate-200">
+                <a href={TEL_URL} className="mt-1 inline-flex min-h-[28px] items-center text-slate-800 hover:underline dark:text-slate-200">
                   {SUPPORT_PHONE_DISPLAY}
                 </a>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-0.5 block text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-300">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-1 flex min-h-[28px] items-center text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-300">
                   Chat on WhatsApp
                 </a>
               </div>
