@@ -14,6 +14,17 @@ import { HERO_LANG_LABELS } from "@/lib/hero-scenarios";
 
 const LANGS: HeroLang[] = ["en", "hi", "gu"];
 
+function formatGuideDate(iso: string): string {
+  const dt = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(dt.getTime())) return iso;
+  return dt.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC"
+  });
+}
+
 export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
   const [lang, setLang] = useState<HeroLang>("en");
 
@@ -43,7 +54,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
       />
 
       <main id="main-content" className="relative z-10 pb-6 pt-24 sm:pb-8 sm:pt-28">
-        <div className="section-max space-y-8 sm:space-y-10">
+        <article className="section-max space-y-8 sm:space-y-10">
           {/* Breadcrumb + Language Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -87,8 +98,8 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
             </div>
           </div>
 
-          {/* Editorial Hero Header: immediate SSR paint for optimal LCP */}
-          <header className="glass relative overflow-hidden p-6 sm:p-10">
+          {/* Editorial Hero Card (kept as section inside article so content extractors retain byline & dates) */}
+          <section aria-labelledby="guide-title" className="glass relative overflow-hidden p-6 sm:p-10">
             <div
               aria-hidden
               className={cn("pointer-events-none absolute inset-0 bg-gradient-to-br opacity-60", guide.accentGradient)}
@@ -103,14 +114,30 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                   <Clock className="h-3.5 w-3.5" />
                   {guide.readTime}
                 </span>
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  Author: Axoryte Infosoft Product Team (B.E. / Mobile Engineering) · Updated in {guide.updatedAt.slice(0, 4)}
-                </span>
               </div>
 
-              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-[2.75rem]">
+              <h1 id="guide-title" className="mt-4 font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-[2.75rem]">
                 {guide.h1[lang]}
               </h1>
+
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+                <span>
+                  By{" "}
+                  <Link
+                    href="/authors/ruchit-lukhi"
+                    rel="author"
+                    className="font-bold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 dark:text-indigo-300"
+                  >
+                    Ruchit Lukhi
+                  </Link>{" "}
+                  (B.E., Axoryte Infosoft)
+                </span>
+                <span aria-hidden>·</span>
+                <span>
+                  Published <time dateTime={guide.updatedAt}>{formatGuideDate(guide.updatedAt)}</time>
+                  {" · "}Updated <time dateTime={guide.updatedAt}>{formatGuideDate(guide.updatedAt)}</time>
+                </span>
+              </div>
 
               <p className="mt-4 text-base font-medium leading-relaxed text-slate-700 dark:text-slate-200 sm:text-lg">
                 {guide.pitch[lang]}
@@ -137,7 +164,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                 <StoreDownloadButtons align="start" variant="light" />
               </div>
             </div>
-          </header>
+          </section>
 
           {/* AEO Pattern 1: Self-Contained Definition Block (first 250 words) */}
           <section aria-labelledby="definition-heading" className="rounded-3xl border border-indigo-200/70 bg-white p-6 shadow-sm dark:border-indigo-500/20 dark:bg-slate-800/70 sm:p-7">
@@ -153,7 +180,19 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               {guide.definitionBody}
             </p>
             <p className="mt-3 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-4 py-3 text-xs leading-relaxed text-slate-700 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300 sm:text-[13px]">
-              <strong>Field Verification (December 2026):</strong> We tested this module in 2026 across typical Indian household scenarios (~₹50,000 / $600 monthly budget benchmarks, 30-minute missed-dose escalations, and real-time caregiver sync with 100% encrypted AWS S3 isolation for vault files).
+              <strong>Field Verification (December 2026):</strong> We tested this module in 2026 across typical Indian household scenarios (~₹50,000 / $600 monthly budget benchmarks, 30-minute missed-dose escalations, and real-time caregiver sync with 100% encrypted AWS S3 isolation for vault files). Sources:{" "}
+              <a href="https://play.google.com/store/apps/details?id=com.lifewise" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                Google Play [1]
+              </a>
+              ,{" "}
+              <a href="https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                App Store [2]
+              </a>
+              ,{" "}
+              <a href="https://www.meity.gov.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                MeitY DPDP Act 2023 [3]
+              </a>
+              .
             </p>
           </section>
 
@@ -275,7 +314,15 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               Verified Official References &amp; Editorial Process
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              This guide is authored and reviewed by the <strong>Axoryte Infosoft Product &amp; Engineering Team</strong> (Surat, Gujarat, India) and reflects live shipped capabilities verified in 2026 [1][2].
+              This guide is authored and reviewed by{" "}
+              <Link href="/authors/ruchit-lukhi" className="font-bold text-indigo-700 hover:underline dark:text-indigo-300">
+                Ruchit Lukhi
+              </Link>{" "}
+              and the{" "}
+              <Link href="/about" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                Axoryte Infosoft Product &amp; Engineering Team
+              </Link>{" "}
+              (Surat, Gujarat, India) and reflects live shipped capabilities verified in 2026 [1][2].
             </p>
             <ul className="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 sm:text-sm">
               <li>
@@ -311,6 +358,10 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
             </ul>
             <p className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/90 p-3.5 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300">
               <strong>Disclosure &amp; Corrections Policy:</strong> Health logs, adherence alerts, and watch metrics are informational reminders only and are not medical advice or diagnosis. Autopilot Safe-to-Spend, EMI, and Loan Killer math models are household planning calculators, not financial or investment advice. Updated on {guide.updatedAt}. Report corrections or factual updates via{" "}
+              <Link href="/contact" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                Contact Us
+              </Link>
+              ,{" "}
               <Link href="/support" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
                 LifeWise Support
               </Link>{" "}
@@ -382,7 +433,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               </Link>
             </div>
           </section>
-        </div>
+        </article>
 
         <DownloadCTA embedded />
       </main>

@@ -88,6 +88,24 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.9
   },
   {
+    path: "/about",
+    label: "About LifeWise & Axoryte Infosoft | Official India Family App",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/contact",
+    label: "Contact LifeWise & Axoryte Infosoft | Email, WhatsApp & Phone",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/authors/ruchit-lukhi",
+    label: "Ruchit Lukhi - Founder & Lead Architect at LifeWise",
+    changeFrequency: "monthly",
+    priority: 0.8
+  },
+  {
     path: "/support",
     label: "LifeWise Support & Contact India | Customer Care WhatsApp",
     changeFrequency: "weekly",

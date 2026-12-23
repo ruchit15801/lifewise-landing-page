@@ -295,8 +295,23 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Support & Legal links" className="col-span-2 space-y-3 sm:col-span-1 lg:col-span-2">
-            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Support &amp; Legal</div>
+            <div className="font-display text-[15px] font-bold text-slate-900 dark:text-white">Company &amp; Support</div>
             <ul className="space-y-2.5 text-[14px] font-medium sm:text-[15px]">
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/about">
+                  About LifeWise
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/contact">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/authors/ruchit-lukhi">
+                  Editorial Author
+                </Link>
+              </li>
               <li>
                 <Link className="text-slate-600 dark:text-slate-400 transition-colors hover:text-indigo-600" href="/support">
                   India Support &amp; Help
@@ -336,6 +351,12 @@ export function Footer() {
             © {yearRange} {SITE_NAME}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/about" className="transition-colors hover:text-slate-900 dark:hover:text-white">
+              About
+            </Link>
+            <Link href="/contact" className="transition-colors hover:text-slate-900 dark:hover:text-white">
+              Contact
+            </Link>
             <Link href="/privacy-policy" className="transition-colors hover:text-slate-900 dark:hover:text-white">
               Privacy
             </Link>

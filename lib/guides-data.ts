@@ -389,7 +389,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       hi: "फ्लैगशिप फीचर · फैमिली हब (22 मॉड्यूल)"
     },
     h1: {
-      en: "Family Hub: Why Organizing by Family Member Beats Dozens of Separate Apps",
+      en: "Family Hub: How Organizing Around Each Family Member Replaces Separate Apps",
       gu: "Family Hub: દરેક સભ્યનું અલગ કાર્ડ, દવા, બિલ, હેલ્થ અને ડોક્યુમેન્ટ એક જગ્યાએ",
       hi: "Family Hub: हर सदस्य का अलग कार्ड, दवाई, बिल, हेल्थ और डॉक्यूमेंट एक ही जगह"
     },
@@ -1387,6 +1387,7 @@ export function buildGuideMetadata(slug: GuideSlug): Metadata {
     title: { absolute: g.seoTitle },
     description: g.seoDescription,
     keywords: [...g.keywords],
+    authors: [{ name: "Ruchit Lukhi", url: `${SITE_URL}/authors/ruchit-lukhi` }],
     alternates: {
       canonical: url
     },
@@ -1401,6 +1402,9 @@ export function buildGuideMetadata(slug: GuideSlug): Metadata {
       title: g.seoTitle,
       description: g.seoDescription,
       locale: "en_IN",
+      publishedTime: g.updatedAt,
+      modifiedTime: g.updatedAt,
+      authors: [`${SITE_URL}/authors/ruchit-lukhi`],
       images: [
         {
           url: `${SITE_URL}/og-image.png`,

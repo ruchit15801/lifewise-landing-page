@@ -107,8 +107,24 @@ function subscriptionOffers() {
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const AUTHOR_ID = `${SITE_URL}/authors/ruchit-lukhi#person`;
 const APP_ID = `${SITE_URL}/#software`;
 const LOCAL_ID = `${SITE_URL}/#localbusiness`;
+
+export function authorPersonSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": AUTHOR_ID,
+    name: "Ruchit Lukhi",
+    url: `${SITE_URL}/authors/ruchit-lukhi`,
+    jobTitle: "Founder & Lead Architect",
+    description:
+      "B.E. Software & Mobile Systems Engineer at Axoryte Infosoft, creator of LifeWise: Your Smart Life Assistant (com.lifewise) for Indian families.",
+    worksFor: { "@id": ORG_ID },
+    sameAs: [`${SITE_URL}/about`, `${SITE_URL}/authors/ruchit-lukhi`]
+  };
+}
 
 export function organizationSchema() {
   return {
@@ -205,6 +221,8 @@ export function organizationSchema() {
     sameAs: [
       PLAY_STORE_URL,
       APP_STORE_URL,
+      `${SITE_URL}/about`,
+      `${SITE_URL}/contact`,
       "https://x.com/lifewiseeapp",
       "https://discord.gg/XFzhXWBan",
       "https://www.instagram.com/lifewiseapp/",
@@ -219,18 +237,32 @@ export function localBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": LOCAL_ID,
-    name: `${SITE_NAME} India Support`,
-    url: `${SITE_URL}/support`,
+    name: SITE_NAME,
+    legalName: "Axoryte Infosoft",
+    url: `${SITE_URL}/contact`,
     image: `${SITE_URL}/logo.png`,
     telephone: SUPPORT_PHONE,
     email: CONTACT_EMAIL,
     priceRange: "INR 0-1999",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Surat",
+      addressRegion: "Gujarat",
+      addressCountry: "IN"
+    },
     areaServed: {
       "@type": "Country",
       name: "India"
     },
     parentOrganization: { "@id": ORG_ID },
-    availableLanguage: ["English", "Hindi", "Gujarati"]
+    availableLanguage: ["English", "Hindi", "Gujarati"],
+    sameAs: [
+      PLAY_STORE_URL,
+      APP_STORE_URL,
+      "https://x.com/lifewiseeapp",
+      "https://www.instagram.com/lifewiseapp/",
+      "https://www.youtube.com/@LifeWiseApp"
+    ].filter(Boolean)
   };
 }
 
@@ -628,13 +660,17 @@ export function featureItemListSchema() {
   };
 }
 
-export function contactPageSchema() {
+export function contactPageSchema(path: "/contact" | "/support" = "/contact") {
+  const url = `${SITE_URL}${path}`;
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "@id": `${SITE_URL}/support#webpage`,
-    url: `${SITE_URL}/support`,
-    name: "LifeWise Support & Contact - India",
+    "@id": `${url}#webpage`,
+    url,
+    name:
+      path === "/contact"
+        ? "Contact LifeWise & Axoryte Infosoft - India Support"
+        : "LifeWise Support & Contact - India",
     description:
       "Contact LifeWise India customer care by email, WhatsApp, or phone for Family Hub, medicine reminders, bills, and billing help.",
     isPartOf: { "@id": WEBSITE_ID },
@@ -642,6 +678,54 @@ export function contactPageSchema() {
     inLanguage: "en-IN",
     mainEntity: { "@id": LOCAL_ID }
   };
+}
+
+export function aboutPageSchemas() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "@id": `${SITE_URL}/about#webpage`,
+      url: `${SITE_URL}/about`,
+      name: "About LifeWise & Axoryte Infosoft Team",
+      description:
+        "Learn about LifeWise: Your Smart Life Assistant, built by Axoryte Infosoft in Surat, India, our editorial and engineering team, and our DPDP privacy architecture.",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORG_ID },
+      mainEntity: { "@id": ORG_ID },
+      inLanguage: "en-IN"
+    },
+    authorPersonSchema(),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" }
+    ])
+  ];
+}
+
+export function authorPageSchemas() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/authors/ruchit-lukhi#webpage`,
+      url: `${SITE_URL}/authors/ruchit-lukhi`,
+      name: "Ruchit Lukhi - Founder & Lead Architect at LifeWise",
+      description:
+        "Author profile, engineering credentials, and editorial methodology for Ruchit Lukhi (Axoryte Infosoft, LifeWise).",
+      dateCreated: "2026-12-18",
+      dateModified: "2026-12-23",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": AUTHOR_ID },
+      inLanguage: "en-IN"
+    },
+    authorPersonSchema(),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" },
+      { name: "Ruchit Lukhi", path: "/authors/ruchit-lukhi" }
+    ])
+  ];
 }
 
 export function breadcrumbSchema(
@@ -679,12 +763,23 @@ export function homePageSchemas() {
 
 export function supportPageSchemas() {
   return [
-    contactPageSchema(),
+    contactPageSchema("/support"),
     localBusinessSchema(),
     faqPageSchema(`${SITE_URL}/support#faq`, SUPPORT_FAQ_ITEMS),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Support", path: "/support" }
+    ])
+  ];
+}
+
+export function contactRouteSchemas() {
+  return [
+    contactPageSchema("/contact"),
+    localBusinessSchema(),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Contact", path: "/contact" }
     ])
   ];
 }
@@ -723,12 +818,22 @@ export function docsPageSchemas() {
       headline: "LifeWise API & Agent Discovery Documentation",
       description:
         "Machine-readable discovery protocols, API catalog, OAuth metadata, AP2, and agent documentation for LifeWise.",
-      author: { "@id": ORG_ID },
+      datePublished: "2026-12-18",
+      dateModified: "2026-12-23",
+      author: {
+        "@type": "Person",
+        "@id": AUTHOR_ID,
+        name: "Ruchit Lukhi",
+        url: `${SITE_URL}/authors/ruchit-lukhi`,
+        jobTitle: "Founder & Lead Architect, Axoryte Infosoft"
+      },
       publisher: { "@id": ORG_ID },
       isPartOf: { "@id": WEBSITE_ID },
       mainEntityOfPage: `${SITE_URL}/docs`,
+      image: `${SITE_URL}/og-image.png`,
       inLanguage: "en-IN"
     },
+    authorPersonSchema(),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "API & Agent Documentation", path: "/docs" }
@@ -763,7 +868,13 @@ export function guidePageSchemas(opts: {
       keywords: opts.keywords.join(", "),
       datePublished: opts.datePublished ?? "2026-12-18",
       dateModified: opts.dateModified ?? "2026-12-18",
-      author: { "@id": ORG_ID },
+      author: {
+        "@type": "Person",
+        "@id": AUTHOR_ID,
+        name: "Ruchit Lukhi",
+        url: `${SITE_URL}/authors/ruchit-lukhi`,
+        jobTitle: "Founder & Lead Architect, Axoryte Infosoft"
+      },
       publisher: { "@id": ORG_ID },
       isPartOf: { "@id": WEBSITE_ID },
       mainEntityOfPage: url,

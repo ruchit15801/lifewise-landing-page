@@ -5,6 +5,9 @@
 ## Official links
 
 - [LifeWise official website](https://www.lifewiseee.com)
+- [About LifeWise & Axoryte Infosoft](https://www.lifewiseee.com/about)
+- [Contact LifeWise & Axoryte Infosoft](https://www.lifewiseee.com/contact)
+- [Author: Ruchit Lukhi](https://www.lifewiseee.com/authors/ruchit-lukhi)
 - [LifeWise on Google Play (com.lifewise)](https://play.google.com/store/apps/details?id=com.lifewise)
 - [LifeWise on the App Store](https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970)
 - [All Feature Guides & Calculators (10 Guides)](https://www.lifewiseee.com/guides)

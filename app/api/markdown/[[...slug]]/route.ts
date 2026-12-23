@@ -18,7 +18,39 @@ export function GET(
 
   let markdown = "";
 
-  if (targetPath.includes("terms")) {
+  if (targetPath.includes("about")) {
+    markdown = `# About LifeWise & Axoryte Infosoft
+
+**Official Website:** https://www.lifewiseee.com
+**Developer:** Axoryte Infosoft (Surat, Gujarat, India)
+**Author / Lead Architect:** Ruchit Lukhi (https://www.lifewiseee.com/authors/ruchit-lukhi)
+**Contact Page:** https://www.lifewiseee.com/contact
+**Google Play:** https://play.google.com/store/apps/details?id=com.lifewise
+**Apple App Store:** https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970
+
+LifeWise: Your Smart Life Assistant is an AI-powered family operating system built in India for Indian and NRI households to manage parents' medicine reminders, utility bills, Autopilot EMIs, Family Ledger khata, insurance vaults, and safety location sharing under DPDP Act 2023 safeguards.
+`;
+  } else if (targetPath.includes("contact")) {
+    markdown = `# Contact LifeWise & Axoryte Infosoft
+
+**Contact URL:** https://www.lifewiseee.com/contact
+**Support URL:** https://www.lifewiseee.com/support
+**Email:** support@lifewiseee.com
+**WhatsApp & Phone (India):** +91 63538 91986 (Mon - Sat, 10 AM - 7 PM IST)
+**Operating Entity:** Axoryte Infosoft, Surat, Gujarat, India
+
+Reach our team for Family Hub invitations, Autopilot EMI and billing questions, DPDP data requests, or editorial corrections.
+`;
+  } else if (targetPath.includes("authors/ruchit-lukhi")) {
+    markdown = `# Ruchit Lukhi - Founder & Lead Architect at LifeWise
+
+**Profile URL:** https://www.lifewiseee.com/authors/ruchit-lukhi
+**Organization:** Axoryte Infosoft (Surat, Gujarat, India)
+**Education:** B.E. Computer Engineering
+
+Ruchit Lukhi is the founder and principal architect behind LifeWise (com.lifewise / id6803865970) and the primary author of LifeWise feature guides and technical API documentation on lifewiseee.com.
+`;
+  } else if (targetPath.includes("terms")) {
     markdown = `# LifeWise Terms of Service & Trader Disclosure
 
 **Effective Date:** November 5, 2026
