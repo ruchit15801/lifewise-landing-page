@@ -20,28 +20,24 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
-
   useEffect(() => {
-    const stored =
-      (window.localStorage.getItem("lifewise-theme") as Theme | null) ?? "light";
-    setThemeState(stored);
-    document.documentElement.classList.toggle("dark", stored === "dark");
+    document.documentElement.classList.remove("dark");
+    try {
+      window.localStorage.setItem("lifewise-theme", "light");
+    } catch {}
   }, []);
 
-  const setTheme = (t: Theme) => {
-    setThemeState(t);
-    document.documentElement.classList.toggle("dark", t === "dark");
-    window.localStorage.setItem("lifewise-theme", t);
-  };
-
-  const value = useMemo(
+  const value = useMemo<ThemeContextValue>(
     () => ({
-      theme,
-      setTheme,
-      toggleTheme: () => setTheme(theme === "dark" ? "light" : "dark")
+      theme: "light",
+      setTheme: () => {
+        document.documentElement.classList.remove("dark");
+      },
+      toggleTheme: () => {
+        document.documentElement.classList.remove("dark");
+      }
     }),
-    [theme]
+    []
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

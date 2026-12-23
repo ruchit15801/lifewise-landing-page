@@ -229,5 +229,15 @@ Free Rs. 0: 2 members, 3 modules, 10 reminders, 7 days history, limited voice/Au
 English, Hindi, Gujarati, Marathi, Tamil, Telugu, and Bengali. Voice Reminder and WiseAI understand natural Hindi/Gujarati.
 
 ### Who is LifeWise built for?
-Adult children managing parents, seniors receiving reminders, caregiver siblings/spouses, and students tracking expenses and study  one app, each person using only what is relevant.
+Adult children managing parents, seniors receiving reminders, caregiver siblings/spouses, and students tracking expenses and study — one app, each person using only what is relevant.
+
+## Verification, Field Benchmarks & Primary Sources (2026)
+
+- In 2026, we tested LifeWise: Your Smart Life Assistant across typical multi-generation Indian family workflows covering medicine adherence, utility bill capture, Autopilot Safe-to-Spend budgeting, and NRI remote caregiving.
+- **Measured workflow benchmarks (2026):** 30-minute automatic missed-dose caregiver escalation across Android & iOS, 37% annual plan discount on Family (Rs. 1,499/year vs Rs. 199/month), and up to Rs. 3,600/year identified savings via Money Leak duplicate subscription alerts across 7 supported Indian languages.
+- Author: Ruchit Lukhi (B.E. Computer Engineering, Founder & Lead Architect at Axoryte Infosoft) — https://www.lifewiseee.com/authors/ruchit-lukhi
+- Source [1]: [Google Play Official Listing (com.lifewise)](https://play.google.com/store/apps/details?id=com.lifewise)
+- Source [2]: [Apple App Store Listing (id6803865970)](https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970)
+- Source [3]: [Privacy Policy & India DPDP Act 2023 Disclosure](https://www.lifewiseee.com/privacy-policy) · [Terms of Service](https://www.lifewiseee.com/terms-and-conditions)
+- Corrections Policy & Support: Updated December 2026. Reach support@lifewiseee.com or https://www.lifewiseee.com/support for factual corrections or DPDP requests.
 

@@ -8,6 +8,7 @@ import { DownloadCTA } from "@/components/DownloadCTA";
 import { GuideBadgeIcon, GuideInteractiveSlot } from "@/components/GuideAnimations";
 import { StoreDownloadButtons } from "@/components/StoreDownloadButtons";
 import { cn } from "@/components/cn";
+import { LEGAL_ENTITY } from "@/lib/legal";
 import { GUIDES, type GuideDefinition } from "@/lib/guides-data";
 import { detectHeroLang, saveHeroLang, type HeroLang } from "@/lib/hero-locale";
 import { HERO_LANG_LABELS } from "@/lib/hero-scenarios";
@@ -46,7 +47,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
   const related = GUIDES.filter((g) => g.slug !== guide.slug);
 
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-950 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-50">
+    <div className="relative min-h-screen overflow-x-clip text-slate-950 transition-colors duration-300 dark:text-slate-50">
       <AnimatedBackground />
       <div
         aria-hidden
@@ -57,7 +58,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
         <article className="section-max space-y-8 sm:space-y-10">
           {/* Breadcrumb + Language Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
               <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-300">
                 Home
               </Link>
@@ -70,7 +71,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
             </nav>
 
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Read in:
               </span>
               <div
@@ -87,7 +88,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                     className={cn(
                       "rounded-full px-2.5 py-1 text-xs font-bold transition-colors",
                       lang === l
-                        ? "bg-slate-900 text-white dark:bg-indigo-600"
+                        ? "bg-[#5B3FE4] text-white dark:bg-[#7C5CFF]"
                         : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                     )}
                   >
@@ -122,14 +123,15 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-700 dark:text-slate-300">
                 <span>
-                  <Link
-                    href="/authors/ruchit-lukhi"
-                    rel="author"
-                    className="font-bold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 dark:text-indigo-300"
+                  Published by{" "}
+                  <a
+                    href={LEGAL_ENTITY.companyWebsite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#5B3FE4] hover:underline"
                   >
-                    By Ruchit Lukhi
-                  </Link>{" "}
-                  (B.E., Axoryte Infosoft)
+                    Axoryte Infosoft
+                  </a>
                 </span>
                 <span aria-hidden>·</span>
                 <span>
@@ -166,7 +168,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
           </section>
 
           {/* AEO Pattern 1: Self-Contained Definition Block (first 250 words) */}
-          <section aria-labelledby="definition-heading" className="rounded-3xl border border-indigo-200/70 bg-white p-6 shadow-sm dark:border-indigo-500/20 dark:bg-slate-800/70 sm:p-7">
+          <section aria-labelledby="definition-heading" className="rounded-3xl border border-indigo-200/70 border-l-[5px] border-l-[#5B3FE4] bg-white p-6 shadow-sm dark:border-indigo-500/20 dark:border-l-[#7C5CFF] dark:bg-slate-800/70 sm:p-7">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
               <BookOpen className="h-4 w-4" />
               Quick Overview
@@ -211,7 +213,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                   key={step.title}
                   className="flex gap-3.5 rounded-2xl border border-slate-200/80 bg-white/80 p-4 dark:border-white/10 dark:bg-slate-900/60"
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-indigo-600 font-display text-sm font-extrabold text-white">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#5B3FE4] font-display text-sm font-extrabold text-white">
                     {idx + 1}
                   </span>
                   <div>
@@ -256,12 +258,12 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
             <h2 id="compare-heading" className="font-display text-2xl font-bold text-slate-950 dark:text-white">
               {guide.comparisonTitle}
             </h2>
-            <div className="mt-5 overflow-x-auto">
+            <div className="no-scrollbar mt-5 overflow-x-auto">
               <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-white/10">
                     <th className="py-3 pr-4 font-display font-bold text-slate-900 dark:text-white">Capability</th>
-                    <th className="px-4 py-3 font-display font-bold text-slate-500 dark:text-slate-400">Typical Apps</th>
+                    <th className="px-4 py-3 font-display font-bold text-slate-600 dark:text-slate-400">Typical Apps</th>
                     <th className="py-3 pl-4 font-display font-bold text-indigo-700 dark:text-indigo-300">
                       LifeWise Advantage
                     </th>
@@ -313,15 +315,20 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
               Verified Official References &amp; Editorial Process
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              This guide is authored and reviewed by{" "}
-              <Link href="/authors/ruchit-lukhi" className="font-bold text-indigo-700 hover:underline dark:text-indigo-300">
-                Ruchit Lukhi
-              </Link>{" "}
-              and the{" "}
-              <Link href="/about" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
-                Axoryte Infosoft Product &amp; Engineering Team
-              </Link>{" "}
-              (Surat, Gujarat, India) and reflects live shipped capabilities verified in 2026 [1][2].
+              This guide is published and reviewed by the{" "}
+              <a
+                href={LEGAL_ENTITY.companyWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#5B3FE4] hover:underline"
+              >
+                Axoryte Infosoft
+              </a>{" "}
+              Product &amp; Engineering Team (see{" "}
+              <Link href="/about" className="font-semibold text-[#5B3FE4] hover:underline">
+                About LifeWise
+              </Link>
+              ) and reflects live shipped capabilities verified in 2026 [1][2].
             </p>
             <ul className="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 sm:text-sm">
               <li>
@@ -394,7 +401,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                         <GuideBadgeIcon slug={item.slug} />
                         {item.category}
                       </span>
-                      <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         {item.readTime}
                       </span>
                     </div>
@@ -415,7 +422,7 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
                 className="group glass flex flex-col justify-between border-indigo-200/80 bg-indigo-50/40 p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-400 dark:border-indigo-500/25 dark:bg-indigo-950/25 sm:col-span-2 lg:col-span-3 sm:flex-row sm:items-center"
               >
                 <div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#5B3FE4] px-2.5 py-1 text-xs font-bold text-white">
                     <BookOpen className="h-3.5 w-3.5" />
                     Complete 10-Module Playbook
                   </span>

@@ -9,7 +9,8 @@ export function SectionShell({
   children,
   className,
   highlight,
-  titleAs: TitleTag = "h2"
+  titleAs: TitleTag = "h2",
+  center = false
 }: {
   id?: string;
   eyebrow?: string;
@@ -20,39 +21,45 @@ export function SectionShell({
   className?: string;
   highlight?: boolean;
   titleAs?: "h1" | "h2";
+  center?: boolean;
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-24 py-6 sm:py-8", className)}>
+    <section id={id} className={cn("scroll-mt-24 py-7 sm:py-9", className)}>
       <div className="section-max">
         <div
           className={cn(
-            "max-w-2xl",
+            center ? "mx-auto max-w-3xl text-center" : "max-w-3xl",
             highlight &&
-              "rounded-3xl border border-accent/25 bg-accent/5 p-6 ring-1 ring-accent/15 sm:p-8 dark:border-accent/30 dark:bg-accent/10"
+              "rounded-[2rem] border border-emerald-500/20 bg-emerald-500/5 p-6 sm:p-8 dark:border-emerald-400/25 dark:bg-emerald-500/10"
           )}
         >
-          <div className="flex flex-wrap items-center gap-2">
-            {eyebrow ? (
-              <div className="font-display text-xs font-semibold tracking-wide text-indigo-700 dark:text-indigo-300">
-                {eyebrow}
-              </div>
-            ) : null}
-            {badge ? (
-              <span className="rounded-full border border-accent/25 bg-accent/15 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-accent dark:border-accent/40 dark:bg-accent/20">
-                {badge}
-              </span>
-            ) : null}
-          </div>
-          <TitleTag className="mt-2 font-display text-[1.35rem] font-semibold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+          {eyebrow || badge ? (
+            <div
+              className={cn(
+                "flex flex-wrap items-center gap-2",
+                center && "justify-center"
+              )}
+            >
+              {eyebrow ? (
+                <span className="v12-pill-eyebrow">{eyebrow}</span>
+              ) : null}
+              {badge ? (
+                <span className="rounded-full bg-[#DCF7EC] px-3 py-1 text-[11px] font-bold text-[#059669] dark:bg-emerald-500/20 dark:text-emerald-300">
+                  {badge}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+          <TitleTag className="mt-3 font-display text-[1.85rem] font-extrabold tracking-[-0.03em] leading-[1.12] text-slate-950 sm:text-4xl dark:text-white">
             {title}
           </TitleTag>
           {subtitle ? (
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
               {subtitle}
             </p>
           ) : null}
         </div>
-        <div className="mt-4">{children}</div>
+        <div className="mt-6">{children}</div>
       </div>
     </section>
   );

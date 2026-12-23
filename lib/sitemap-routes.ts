@@ -88,6 +88,66 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.9
   },
   {
+    path: "/features",
+    label: "All 20 LifeWise Modules & Features Shelf",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/how-it-works",
+    label: "How LifeWise Works: 3-Step Family Setup",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/who-its-for",
+    label: "Who LifeWise Is For: Parents, Seniors & Caregivers",
+    changeFrequency: "weekly",
+    priority: 0.8
+  },
+  {
+    path: "/use-cases",
+    label: "LifeWise Use Cases: NRI Parents, Joint Bills & Trips",
+    changeFrequency: "weekly",
+    priority: 0.8
+  },
+  {
+    path: "/compare",
+    label: "LifeWise vs Reminder App, Expense Tracker & WhatsApp",
+    changeFrequency: "weekly",
+    priority: 0.8
+  },
+  {
+    path: "/pricing",
+    label: "LifeWise Pricing: Free, Starter ₹99, Family ₹199, Pro ₹499",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/faq",
+    label: "LifeWise FAQ: Answers About Family Hub & Plans",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/security",
+    label: "LifeWise Security, Permissions & Data Table",
+    changeFrequency: "weekly",
+    priority: 0.8
+  },
+  {
+    path: "/glossary",
+    label: "LifeWise Plain-Language Glossary",
+    changeFrequency: "monthly",
+    priority: 0.8
+  },
+  {
+    path: "/demo",
+    label: "LifeWise 3:47 Interactive Video Walkthrough",
+    changeFrequency: "weekly",
+    priority: 0.8
+  },
+  {
     path: "/about",
     label: "About LifeWise & Axoryte Infosoft | Official India Family App",
     changeFrequency: "weekly",
@@ -98,12 +158,6 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     label: "Contact LifeWise & Axoryte Infosoft | Email, WhatsApp & Phone",
     changeFrequency: "weekly",
     priority: 0.9
-  },
-  {
-    path: "/authors/ruchit-lukhi",
-    label: "Ruchit Lukhi - Founder & Lead Architect at LifeWise",
-    changeFrequency: "monthly",
-    priority: 0.8
   },
   {
     path: "/support",

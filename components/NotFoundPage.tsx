@@ -1,152 +1,162 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Bot,
-  ExternalLink,
-  Home,
-  LifeBuoy,
-  Pill,
-  Users
-} from "lucide-react";
+import { ArrowRight, ExternalLink, Home, LifeBuoy } from "lucide-react";
+import { LwIcon, type LwIconName, type LwIconTone } from "@/components/v12/LwIcon";
+import { LEGAL_ENTITY } from "@/lib/legal";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 
-const DESTINATIONS = [
+const DESTINATIONS: {
+  href: string;
+  title: string;
+  body: string;
+  icon: LwIconName;
+  tone: LwIconTone;
+}[] = [
   {
-    href: "/#problems",
-    title: "The problem",
-    body: "Family moments LifeWise actually fixes.",
-    icon: Users
+    href: "/features",
+    title: "All 20 Modules",
+    body: "Medicines, bills, Autopilot, vault and routines in Family Hub.",
+    icon: "pill",
+    tone: "v"
   },
   {
-    href: "/#who-its-for",
-    title: "Who it's for",
-    body: "Parents, caregivers, and families living apart.",
-    icon: Pill
+    href: "/guides",
+    title: "Guides & Calculators",
+    body: "Live Safe to Spend, Loan Killer and multi-language playbooks.",
+    icon: "book",
+    tone: "a"
   },
   {
-    href: "/#pricing",
-    title: "Pricing",
-    body: "Start free. Upgrade when the family needs more.",
-    icon: Bot
+    href: "/pricing",
+    title: "Pricing Plans",
+    body: "Start free forever. Upgrade when your family needs more.",
+    icon: "wallet",
+    tone: "g"
   },
   {
     href: "/support",
-    title: "Support",
-    body: "Talk to LifeWise India in English or Hindi.",
-    icon: LifeBuoy
+    title: "India Support",
+    body: "Reach LifeWise India care via WhatsApp, email or phone.",
+    icon: "bell",
+    tone: "b"
   }
-] as const;
+];
 
 export function NotFoundPage() {
   return (
     <main
       id="main-content"
-      className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8"
+      className="relative overflow-x-clip pb-16 pt-28 sm:pb-20 sm:pt-32"
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(246,247,251,0) 72%, #E8E3FF 100%), radial-gradient(60% 60% at 15% 15%, rgba(255,95,162,0.14), transparent 65%), radial-gradient(60% 60% at 85% 20%, rgba(124,92,255,0.16), transparent 65%), linear-gradient(180deg, #F6F7FB, #F6F7FB)"
+      }}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-grid opacity-[0.35] dark:opacity-[0.18]"
-      />
-      <div
-        aria-hidden
-        className="not-found-glow pointer-events-none absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-400/25 blur-3xl dark:bg-indigo-400/20"
-      />
-
-      <div className="relative mx-auto w-full max-w-5xl text-center">
-        <div className="mx-auto mb-7 flex flex-col items-center gap-3">
+      <div className="v12-wrap text-center">
+        <div className="mx-auto mb-5 flex flex-col items-center gap-3">
           <Image
-            src="/logo.png"
+            src="/v12/logo.webp"
             alt="LifeWise"
-            width={72}
-            height={72}
+            width={64}
+            height={64}
             priority
-            className="h-[4.5rem] w-[4.5rem] rounded-full object-contain shadow-lg shadow-indigo-500/25 ring-1 ring-black/5 dark:ring-white/10"
+            className="h-16 w-16 rounded-2xl object-contain shadow-[0_14px_30px_-10px_rgba(91,63,228,0.45)]"
           />
-          <p className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-300">
-            Official LifeWise site
-          </p>
+          <span className="pillb">
+            <span className="h-2 w-2 rounded-full bg-[#5B3FE4]" aria-hidden />
+            404 · Page not found
+          </span>
         </div>
 
         <p
           aria-hidden
-          className="font-display bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-[7.5rem] font-bold leading-none tracking-tighter text-transparent sm:text-[10rem]"
+          className="font-display v12-grad-text text-[clamp(88px,16vw,150px)] font-extrabold leading-none tracking-[-0.06em]"
         >
           404
         </p>
 
-        <h1 className="mt-2 font-display text-[1.75rem] font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-          This page is not in LifeWise
+        <h1 className="mt-2 font-display text-[clamp(28px,4.6vw,48px)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[var(--ink)]">
+          This page is not in LifeWise.
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-          The link is broken or the page never existed. You are still on the
-          official LifeWise: Your Smart Life Assistant website: medicine reminders, bill
-          alerts, Family Hub, and WiseAI for Indian families.
+        <p className="mx-auto mt-3.5 max-w-[580px] text-base leading-relaxed text-[var(--mute)] sm:text-lg">
+          The link may be broken or moved. You are still on the official{" "}
+          <strong className="font-semibold text-[var(--ink)]">
+            LifeWise: Your Smart Life Assistant
+          </strong>{" "}
+          website by{" "}
+          <a
+            href={LEGAL_ENTITY.companyWebsite}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#5B3FE4] hover:underline"
+          >
+            Axoryte Infosoft
+          </a>
+          .
         </p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href="/" className="btn-primary w-full sm:w-auto">
-            <Home className="h-4 w-4" />
-            Back to home
-            <ArrowRight className="h-4 w-4" />
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/" className="btn-primary">
+            <Home className="h-4 w-4" aria-hidden />
+            <span>Back to home</span>
+            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <Link href="/support" className="btn-secondary w-full sm:w-auto">
-            <LifeBuoy className="h-4 w-4" />
-            Contact support
+          <Link href="/support" className="btn-secondary">
+            <LifeBuoy className="h-4 w-4" aria-hidden />
+            <span>Contact support</span>
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-3 text-left sm:grid-cols-2">
-          {DESTINATIONS.map(({ href, title, body, icon: Icon }) => (
+        <div className="mx-auto mt-10 grid max-w-[920px] grid-cols-1 gap-4 text-left sm:grid-cols-2">
+          {DESTINATIONS.map((item) => (
             <Link
-              key={title}
-              href={href}
-              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md dark:border-slate-700 dark:bg-slate-800/90 dark:hover:border-indigo-400/30"
+              key={item.title}
+              href={item.href}
+              className="v12-card group flex items-start gap-4 p-5 transition-transform duration-200 hover:-translate-y-0.5 sm:p-6"
             >
-              <div className="grid h-10 w-10 place-items-center rounded-xl border border-indigo-100 bg-indigo-50 text-indigo-600 dark:border-indigo-400/20 dark:bg-indigo-500/15 dark:text-indigo-300">
-                <Icon className="h-5 w-5" strokeWidth={2.3} />
+              <LwIcon name={item.icon} tone={item.tone} size="md" />
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-base font-extrabold text-[var(--ink)] group-hover:text-[#5B3FE4]">
+                  {item.title}
+                </h2>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--mute)]">
+                  {item.body}
+                </p>
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[#5B3FE4]">
+                  Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </span>
               </div>
-              <h2 className="mt-3 font-display text-[15px] font-bold text-slate-900 dark:text-white">
-                {title}
-              </h2>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {body}
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-300">
-                Open
-                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-              </span>
             </Link>
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white/80 px-5 py-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 sm:px-6">
-          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row sm:text-left">
-            <p>
-              Looking for the app?{" "}
-              <span className="font-semibold text-slate-900 dark:text-white">
-                LifeWise: Your Smart Life Assistant
-              </span>{" "}
-              is free on Google Play and the App Store.
+        <div
+          className="mx-auto mt-8 max-w-[920px] rounded-[28px] border border-[var(--line)] px-6 py-5 text-sm shadow-sm sm:px-8"
+          style={{ background: "linear-gradient(160deg, var(--vsoft), #ffffff 80%)" }}
+        >
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:text-left">
+            <p className="font-medium text-[var(--mute)]">
+              <strong className="font-bold text-[var(--ink)]">Looking for the app?</strong>{" "}
+              LifeWise: Your Smart Life Assistant is free on Android &amp; iPhone.
             </p>
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 sm:justify-end">
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-2.5">
               <a
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-bold text-indigo-600 hover:underline dark:text-indigo-300"
+                className="btn-primary min-h-[42px] px-5 text-xs"
               >
-                Open Play Store
-                <ExternalLink className="h-4 w-4" />
+                <span>Google Play</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
               <a
                 href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-bold text-indigo-600 hover:underline dark:text-indigo-300"
+                className="btn-secondary min-h-[42px] px-5 text-xs"
               >
-                Open App Store
-                <ExternalLink className="h-4 w-4" />
+                <span>App Store</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
             </div>
           </div>

@@ -25,7 +25,7 @@ export function HomeSections() {
   }, []);
 
   return (
-    <div className="relative bg-slate-50 text-slate-950 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-50 [&_section]:scroll-mt-24">
+    <div className="relative text-slate-950 transition-colors duration-300 dark:text-slate-50 [&_section]:scroll-mt-24">
       <LazySection
         id="offer"
         minHeight={360}
@@ -99,7 +99,6 @@ export function HomeSections() {
           }))
         }
       />
-      <StickyInstallBar />
     </div>
   );
 }

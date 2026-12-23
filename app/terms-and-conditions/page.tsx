@@ -26,7 +26,24 @@ export default function TermsAndConditionsPage() {
       />
       <LegalPageShell
         title="Terms of Service"
-        subtitle={`Welcome to LifeWise, an AI-powered Family Operating System developed and operated by ${LEGAL_ENTITY.company} ("Company", "we", "our", or "us"). These Terms of Service ("Terms") govern your access to and use of the LifeWise mobile application, website, and related services (collectively, the "Service"). By creating an account, accessing, or using LifeWise, you agree to these Terms. If you do not agree, please do not use the Service.`}
+        subtitle={
+          <>
+            Welcome to LifeWise, an AI-powered Family Operating System developed and operated by{" "}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B3FE4] hover:underline"
+            >
+              {LEGAL_ENTITY.company}
+            </a>{" "}
+            (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;).
+            These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the
+            LifeWise mobile application, website, and related services (collectively, the
+            &ldquo;Service&rdquo;). By creating an account, accessing, or using LifeWise, you
+            agree to these Terms. If you do not agree, please do not use the Service.
+          </>
+        }
       >
         {/* Trader Status Declaration Box */}
         <div className="glass p-5 sm:p-6 border-l-4 border-primary text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-2">
@@ -35,13 +52,30 @@ export default function TermsAndConditionsPage() {
               Commercial Trader Disclosure (EU Digital Services Act &amp; Consumer Protection):
             </strong>{" "}
             LifeWise is developed and published as a commercial software product by{" "}
-            <strong>{LEGAL_ENTITY.company}</strong>, a registered business entity based in Surat,
-            Gujarat, India. This document serves as our official Terms of Service, public trader
-            disclosure, and consumer rights notice under applicable laws, including the European
-            Union Digital Services Act (DSA - Regulation (EU) 2022/2065).
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#5B3FE4] hover:underline"
+            >
+              {LEGAL_ENTITY.company}
+            </a>
+            , a registered business entity based in Surat, Gujarat, India. This document serves as
+            our official Terms of Service, public trader disclosure, and consumer rights notice
+            under applicable laws, including the European Union Digital Services Act (DSA -
+            Regulation (EU) 2022/2065).
           </p>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Developer / Trader: <strong>{LEGAL_ENTITY.company}</strong> • Support:{" "}
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Developer / Trader:{" "}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B3FE4] hover:underline"
+            >
+              {LEGAL_ENTITY.company}
+            </a>{" "}
+            · Support:{" "}
             <a
               href={`mailto:${LEGAL_CONTACT_EMAIL}`}
               className="font-medium text-primary hover:underline"
@@ -589,7 +623,16 @@ export default function TermsAndConditionsPage() {
           <div className="glass overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 text-sm sm:text-base">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 py-1 border-b border-slate-200 dark:border-slate-800">
               <span className="font-semibold text-slate-900 dark:text-white">Operating Entity / Trader:</span>
-              <span className="sm:col-span-2">{LEGAL_ENTITY.company}</span>
+              <span className="sm:col-span-2">
+                <a
+                  href={LEGAL_ENTITY.companyWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#5B3FE4] hover:underline"
+                >
+                  {LEGAL_ENTITY.company}
+                </a>
+              </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 py-1 border-b border-slate-200 dark:border-slate-800">
               <span className="font-semibold text-slate-900 dark:text-white">Commercial Status:</span>

@@ -4,6 +4,7 @@ import { Building2, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-re
 import { JsonLd } from "@/components/JsonLd";
 import { SupportSection } from "@/components/SupportSection";
 import { contactRouteSchemas } from "@/lib/json-ld";
+import { LEGAL_ENTITY } from "@/lib/legal";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY, TEL_URL, WHATSAPP_URL } from "@/lib/seo";
 
 const CONTACT_TITLE = "Contact LifeWise & Axoryte Infosoft | Email & WhatsApp";
@@ -40,9 +41,19 @@ export default function ContactPage() {
           </nav>
 
           <section className="glass p-6 sm:p-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-950/40 dark:text-indigo-300">
+            <div className="v12-pill-eyebrow">
               <Building2 className="h-3.5 w-3.5" />
-              Axoryte Infosoft · Direct Contact Directory
+              <span>
+                <a
+                  href={LEGAL_ENTITY.companyWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#5B3FE4] hover:underline"
+                >
+                  Axoryte Infosoft
+                </a>{" "}
+                · Direct Contact Directory
+              </span>
             </div>
             <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
               Contact LifeWise India &amp; NRI Support
@@ -95,7 +106,7 @@ export default function ContactPage() {
                   <MapPin className="h-4 w-4 text-rose-600" />
                   Office &amp; SLA
                 </div>
-                <div className="mt-1.5 text-sm font-bold text-slate-950 dark:text-white">Surat, Gujarat, India</div>
+                <div className="mt-1.5 text-sm font-bold text-slate-950 dark:text-white">India</div>
                 <div className="mt-0.5 flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
                   <Clock3 className="h-3.5 w-3.5" /> Replies within 24 hours
                 </div>

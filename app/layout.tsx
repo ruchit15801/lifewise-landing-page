@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Sora } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, Reenie_Beanie, Sora } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeContext";
 import { Navbar } from "@/components/navbar";
@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { DeferredAnalytics } from "@/components/DeferredAnalytics";
 import { DeferredChatbot } from "@/components/DeferredChatbot";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { StickyInstallBar } from "@/components/StickyInstallBar";
 import { WebMcpProvider } from "@/components/WebMcpProvider";
 import { organizationSchema, websiteSchema } from "@/lib/json-ld";
 import { buildRootMetadata, SITE_URL } from "@/lib/seo";
@@ -27,6 +28,21 @@ const sora = Sora({
   variable: "--font-display"
 });
 
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  weight: ["400", "600"],
+  variable: "--font-serif"
+});
+
+const reenieBeanie = Reenie_Beanie({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"],
+  variable: "--font-hand"
+});
+
 export const metadata: Metadata = buildRootMetadata();
 
 export const viewport: Viewport = {
@@ -34,10 +50,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
     { media: "(prefers-color-scheme: dark)", color: "#0F172A" }
   ],
-  colorScheme: "light dark"
+  colorScheme: "light"
 };
 
 export default function RootLayout({
@@ -46,7 +62,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${plusJakarta.variable} ${sora.variable}`} suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      className={`${plusJakarta.variable} ${sora.variable} ${newsreader.variable} ${reenieBeanie.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM reference for LifeWise" />
@@ -69,7 +89,7 @@ export default function RootLayout({
         <script
           id="lifewise-theme-init"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('lifewise-theme');document.documentElement.classList.toggle('dark',(t||'light')==='dark');}catch(e){}})();`
+            __html: `(function(){try{document.documentElement.classList.remove('dark');localStorage.setItem('lifewise-theme','light');}catch(e){}})();`
           }}
         />
         <script
@@ -87,6 +107,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <Footer />
+          <StickyInstallBar />
           <DeferredChatbot />
           <ScrollToTop />
         </ThemeProvider>

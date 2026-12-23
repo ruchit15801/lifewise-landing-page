@@ -5,28 +5,33 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#6D5DF6",
-        accent: "#22C55E",
-        darkBg: "#1E293B",
-        darkSurface: "#334155",
-        lightBg: "#F8FAFC"
+        primary: "#5B3FE4",
+        accent: "#10B981",
+        violetGlow: "#7C5CFF",
+        violetSoft: "#EEEBFF",
+        darkBg: "#0F172A",
+        darkSurface: "#1E293B",
+        lightBg: "#F6F7FB"
       },
       boxShadow: {
         premium:
-          "0 1px 0 rgba(255,255,255,0.25) inset, 0 10px 30px rgba(2,6,23,0.12)",
-        lift: "0 20px 60px rgba(2,6,23,0.18)"
+          "0 24px 60px rgba(15,23,42,0.06), 0 2px 6px rgba(15,23,42,0.03)",
+        lift: "0 32px 72px rgba(91,63,228,0.14)"
       },
       borderRadius: {
-        xl2: "1.25rem"
+        xl2: "1.5rem",
+        card: "2rem"
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"]
+        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        hand: ["var(--font-hand)", "cursive"]
       },
       keyframes: {
         floaty: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" }
+          "50%": { transform: "translateY(-8px)" }
         },
         shimmer: {
           "0%": { backgroundPosition: "0% 50%" },
@@ -35,6 +40,12 @@ module.exports = {
         "shimmer-bg": {
           "0%": { backgroundPosition: "0% 50%" },
           "100%": { backgroundPosition: "100% 50%" }
+        },
+        orbitSpin: {
+          to: { transform: "rotate(360deg)" }
+        },
+        orbitSpinRev: {
+          to: { transform: "rotate(-360deg)" }
         }
       },
       animation: {
@@ -46,4 +57,3 @@ module.exports = {
   },
   plugins: []
 };
-

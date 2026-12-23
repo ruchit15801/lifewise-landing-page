@@ -191,7 +191,7 @@ export function SupportChatbot() {
             className={cn(
               "fixed z-[60] flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white/[0.98] shadow-2xl",
               "dark:border-white/10 dark:bg-slate-950/[0.97]",
-              "bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 left-4 sm:left-auto sm:w-[min(100vw-2rem,26rem)]",
+              "bottom-[calc(8.75rem+env(safe-area-inset-bottom))] right-4 left-4 sm:left-auto sm:w-[min(100vw-2rem,26rem)] md:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]",
               "max-h-[min(75dvh,36rem)]"
             )}
             role="dialog"
@@ -300,7 +300,7 @@ export function SupportChatbot() {
         className={cn(
           "fixed z-[60] grid h-14 w-14 place-items-center rounded-full shadow-2xl",
           "bg-gradient-to-br from-primary to-indigo-600 text-white",
-          "bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4",
+          "bottom-[calc(4.6rem+env(safe-area-inset-bottom))] right-4 md:bottom-[calc(1rem+env(safe-area-inset-bottom))]",
           "ring-2 ring-white/40 dark:ring-white/20",
           "transition-shadow hover:shadow-[0_8px_32px_rgba(109,93,246,0.5)]"
         )}

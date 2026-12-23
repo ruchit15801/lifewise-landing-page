@@ -149,7 +149,7 @@ function ThemedSelect({
             className={cn(
               "grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition",
               open
-                ? "border-indigo-200 bg-indigo-600 text-white"
+                ? "border-[#5B3FE4]/30 bg-[#5B3FE4] text-white"
                 : "border-indigo-100 bg-indigo-50 text-indigo-600"
             )}
           >
@@ -185,7 +185,7 @@ function ThemedSelect({
                       className={cn(
                         "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition",
                         active
-                          ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/25"
+                          ? "bg-[#5B3FE4] text-white shadow-md shadow-[#5B3FE4]/25"
                           : "text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 dark:text-slate-300 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-200"
                       )}
                     >
@@ -506,7 +506,7 @@ export function SupportSection({
                           className={cn(
                             "flex h-full min-h-[4.75rem] w-full flex-col items-center justify-center gap-1 rounded-2xl border px-1.5 py-2.5 text-center transition sm:min-h-[6rem] sm:gap-1 sm:px-3 sm:py-3",
                             active
-                              ? "border-indigo-500 bg-indigo-600 text-white shadow-md shadow-indigo-500/25 ring-2 ring-indigo-500/30"
+                              ? "border-[#5B3FE4] bg-[#5B3FE4] text-white shadow-md shadow-[#5B3FE4]/25 ring-2 ring-[#5B3FE4]/30"
                               : "border-slate-200 bg-slate-50/80 text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:bg-indigo-500/10"
                           )}
                         >
@@ -560,7 +560,7 @@ export function SupportSection({
                 <button
                   type="submit"
                   disabled={status === "submitting" || status === "success"}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-display text-[15px] font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-indigo-500/40 disabled:translate-y-0 disabled:opacity-70"
+                  className="btn-primary w-full rounded-2xl py-3.5 text-[15px] disabled:translate-y-0 disabled:opacity-70"
                 >
                   {status === "submitting"
                     ? "Sending..."

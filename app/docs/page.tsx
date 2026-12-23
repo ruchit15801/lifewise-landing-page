@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { LEGAL_ENTITY } from "@/lib/legal";
 import { docsPageSchemas } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ export default function DocsPage() {
   return (
     <>
       <JsonLd data={docsPageSchemas()} />
-      <main id="main-content" className="section-max py-16 sm:py-20">
+      <main id="main-content" className="section-max pb-12 pt-24 sm:pb-16 sm:pt-28">
       <article className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">
           LifeWise Developer &amp; Agent Documentation
@@ -38,14 +39,15 @@ export default function DocsPage() {
         </h1>
         <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
           <span>
-            <Link
-              href="/authors/ruchit-lukhi"
-              rel="author"
-              className="font-bold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 dark:text-indigo-300"
+            Published by{" "}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B3FE4] hover:underline"
             >
-              By Ruchit Lukhi
-            </Link>{" "}
-            (B.E., Axoryte Infosoft)
+              Axoryte Infosoft
+            </a>
           </span>
           <span aria-hidden>·</span>
           <span>
@@ -169,13 +171,24 @@ export default function DocsPage() {
           </section>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link href="/" className="font-medium text-primary hover:underline text-sm">
+        <div className="mt-8 flex flex-wrap gap-4 text-sm">
+          <Link href="/" className="font-medium text-primary hover:underline">
             &larr; Back to LifeWise Home
           </Link>
-          <Link href="/about" className="font-medium text-slate-600 hover:underline text-sm dark:text-slate-300">
-            About LifeWise &amp; Axoryte Infosoft
-          </Link>
+          <span className="font-medium text-slate-600 dark:text-slate-300">
+            <Link href="/about" className="hover:underline">
+              About LifeWise
+            </Link>{" "}
+            &amp;{" "}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B3FE4] hover:underline"
+            >
+              Axoryte Infosoft
+            </a>
+          </span>
         </div>
       </article>
     </main>

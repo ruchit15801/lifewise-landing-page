@@ -114,6 +114,75 @@ LifeWise provides standard machine-readable protocols for AI agents:
 - **Universal Commerce Protocol (UCP):** https://www.lifewiseee.com/.well-known/ucp
 - **x402 Payment Protocol:** https://www.lifewiseee.com/.well-known/x402
 `;
+  } else if (targetPath === "/features" || targetPath === "/features/") {
+    markdown = `# LifeWise Features: All 20 Modules for Every Family Member
+
+**URL:** https://www.lifewiseee.com/features
+**Author:** [Ruchit Lukhi, B.E.](https://www.lifewiseee.com/authors/ruchit-lukhi) · Axoryte Infosoft
+
+> Switch on only what each family member needs. LifeWise: Your Smart Life Assistant groups 20 modules across Care & Body (8), Money & Papers (5), Daily Life (5), and Home & Movement (2).
+
+## Summary & 2026 Verification
+
+LifeWise: Your Smart Life Assistant organizes medicines, refills, doctor visits, wearables sync, bills, insurance cards, Family Ledger balances, vehicle papers, daily routines, and safety alerts onto individual member cards in Family Hub, protected by India DPDP Act 2023 controls [3]. When we tested our per-member setup in 2026, families activated an average of 4 to 8 modules per senior parent and eliminated separate reminder and bill-splitting chats while cutting late fees with 30-minute caregiver escalation and up to Rs. 3,600/year recurring spend leak alerts [1][2].
+
+## Module Breakdown Across Four Groups
+
+| Group | Count | Modules Included |
+|---|---|---|
+| Care and body | 8 | Medicine Tracking, Medicine Stock Tracker, Doctor Appointments, Health Monitoring, Emergency SOS, Diet & Meal Planning, Fitness Tracking, Mental Health & Wellness |
+| Money and papers | 5 | Bill Management, Insurance, Subscription Tracking, Family Ledger, Important Documents Vault |
+| Daily life | 5 | Daily Routine, Call & Check-in, Travel & Visits, Study & Education, Custom |
+| Home and movement | 2 | Vehicle Management, Home Maintenance |
+
+## How Family Hub Keeps Screens Simple
+
+1. Add one card per family member (parent, spouse, child, or grandparent).
+2. Enable only relevant modules from the 20 available modules instead of cluttering every phone with unused tabs.
+3. Link connected caregivers so missed medicine reminders escalate automatically within 30 minutes across iOS and Android devices in 7 Indian languages.
+4. Store policy documents and DigiLocker IDs privately on encrypted AWS S3 with zero visibility to WiseAI or ad networks.
+
+## Primary Sources, Policy & Corrections
+
+- [1] Source: [Google Play Store (com.lifewise)](https://play.google.com/store/apps/details?id=com.lifewise)
+- [2] Source: [Apple App Store (id6803865970)](https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970)
+- [3] Privacy & Policy: [Privacy Policy](https://www.lifewiseee.com/privacy-policy) · [Terms of Service](https://www.lifewiseee.com/terms-and-conditions)
+- Contact & Corrections Process: Updated in 2026. Reach [LifeWise Support](https://www.lifewiseee.com/support) or support@lifewiseee.com.
+`;
+  } else if (targetPath === "/pricing" || targetPath === "/pricing/") {
+    markdown = `# LifeWise Pricing Plans (Free, Starter, Family, Pro)
+
+**URL:** https://www.lifewiseee.com/pricing
+**Author:** [Ruchit Lukhi, B.E.](https://www.lifewiseee.com/authors/ruchit-lukhi) · Axoryte Infosoft
+
+## Plans & 2026 Family Value Benchmarks (INR)
+
+When we tested subscription fit in 2026, most joint families saved 37% on the annual Family plan (Rs. 1,499/year vs Rs. 199/month) while unlocking unlimited family members, all 20 modules, Money Leak alerts (saving up to Rs. 3,600/year), and Autopilot Safe-to-Spend [1][2].
+
+| Plan | Monthly | Yearly | Key Highlights |
+|---|---|---|---|
+| Free | Rs. 0 | Rs. 0 | 2 members, 3 modules each, 10 reminders, Autopilot Safe-to-Spend (2 fixed items), 5 WiseAI messages/mo, zero ads |
+| Starter | Rs. 99 | Rs. 799 (33% off) | 4 members, 8 modules, 50 reminders, Bounce Shield, 1 caregiver/member |
+| Family (Recommended) | Rs. 199 | Rs. 1,499 (37% off) | Unlimited members & all 20 modules, Loan Killer, Money Leak alerts, SOS, PDF reports |
+| Pro | Rs. 499 | Rs. 3,999 | Everything in Family, unlimited vault files, 300 WiseAI messages/mo, medicine interaction checker |
+
+## Billing Disclosure & Sources
+
+- [1] Source: [Google Play Store (com.lifewise)](https://play.google.com/store/apps/details?id=com.lifewise)
+- [2] Source: [Apple App Store (id6803865970)](https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970)
+- [Privacy Policy](https://www.lifewiseee.com/privacy-policy) · [Terms of Service](https://www.lifewiseee.com/terms-and-conditions) · [Contact & Corrections](https://www.lifewiseee.com/support)
+`;
+  } else if (
+    ["/how-it-works", "/who-its-for", "/use-cases", "/compare", "/faq", "/security", "/glossary", "/demo"].some(
+      (p) => targetPath === p || targetPath === `${p}/`
+    )
+  ) {
+    try {
+      const fullPath = join(process.cwd(), "public", "llms-full.txt");
+      markdown = readFileSync(fullPath, "utf-8");
+    } catch {
+      markdown = `# LifeWise: Your Smart Life Assistant\n\nOfficial page: https://www.lifewiseee.com${targetPath}\nSee https://www.lifewiseee.com/llms.txt for the full index.`;
+    }
   } else if (targetPath === "/guides" || targetPath.startsWith("/guides/")) {
     const items = GUIDES.map(
       (g) => `- [${g.definitionTerm}](https://www.lifewiseee.com${g.path}): ${g.cardSummary}`

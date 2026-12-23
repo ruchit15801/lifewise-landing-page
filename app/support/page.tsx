@@ -12,7 +12,7 @@ export default function SupportPage() {
   return (
     <>
       <JsonLd data={supportPageSchemas()} />
-      <main id="main-content" className="pt-4">
+      <main id="main-content" className="pt-14 sm:pt-16">
         <SupportSection titleAs="h1" />
         <FAQSection
           items={SUPPORT_FAQ_ITEMS}

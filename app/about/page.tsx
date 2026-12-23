@@ -5,12 +5,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { StoreDownloadButtons } from "@/components/StoreDownloadButtons";
 import { aboutPageSchemas } from "@/lib/json-ld";
 import { GUIDES } from "@/lib/guides-data";
+import { LEGAL_ENTITY } from "@/lib/legal";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY, TEL_URL, WHATSAPP_URL } from "@/lib/seo";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 
 const ABOUT_TITLE = "About LifeWise & Axoryte Infosoft | Official Family App";
 const ABOUT_DESC =
-  "Learn about LifeWise: Your Smart Life Assistant, built by Axoryte Infosoft in Surat, India. Meet our engineering leadership, security model & editorial team.";
+  "Learn about LifeWise: Your Smart Life Assistant, built by Axoryte Infosoft in India. Meet our engineering team, security model & DPDP architecture.";
 
 export const metadata: Metadata = {
   title: { absolute: ABOUT_TITLE },
@@ -31,7 +32,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={aboutPageSchemas()} />
-      <main id="main-content" className="section-max py-24 sm:py-28">
+      <main id="main-content" className="section-max pb-12 pt-24 sm:pb-14 sm:pt-28">
         <div className="mx-auto max-w-4xl space-y-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
             <Link href="/" className="hover:text-indigo-700 dark:hover:text-indigo-300">
@@ -42,9 +43,19 @@ export default function AboutPage() {
           </nav>
 
           <section className="glass p-6 sm:p-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-950/40 dark:text-indigo-300">
+            <div className="v12-pill-eyebrow">
               <Building2 className="h-3.5 w-3.5" />
-              Built by Axoryte Infosoft · Surat, India
+              <span>
+                Built by{" "}
+                <a
+                  href={LEGAL_ENTITY.companyWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#5B3FE4] hover:underline"
+                >
+                  Axoryte Infosoft
+                </a>
+              </span>
             </div>
             <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
               About LifeWise: Your Smart Life Assistant
@@ -54,7 +65,15 @@ export default function AboutPage() {
               <strong className="font-semibold text-slate-950 dark:text-white">lifewiseee.com</strong>, Google Play{" "}
               <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-slate-800">com.lifewise</code>, Apple App Store ID{" "}
               <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-slate-800">6803865970</code>) is engineered by{" "}
-              <strong className="font-semibold text-slate-950 dark:text-white">Axoryte Infosoft</strong> in Surat, Gujarat, India.
+              <a
+                href={LEGAL_ENTITY.companyWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#5B3FE4] hover:underline"
+              >
+                Axoryte Infosoft
+              </a>{" "}
+              in India.
               We built one family operating system so Indian and NRI households stop losing track of parents&apos; medicines, utility bills, loan EMIs, insurance renewals, and family expenses across scattered chat groups.
             </p>
             <div className="mt-6">
@@ -93,25 +112,30 @@ export default function AboutPage() {
                 Engineering &amp; Editorial Team
               </div>
               <h2 className="mt-2 font-display text-xl font-bold text-slate-950 dark:text-white">
-                Written by the People Building the App
+                Maintained by the People Building the App
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                Every product guide, Autopilot Safe-to-Spend explanation, Loan Killer formula, and protocol doc on lifewiseee.com is authored and tested against production builds by{" "}
-                <Link href="/authors/ruchit-lukhi" className="font-bold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 dark:text-indigo-300">
-                  Ruchit Lukhi
-                </Link>{" "}
-                (B.E. Computer Engineering, Founder &amp; Lead Architect at Axoryte Infosoft).
+                Every product guide, Autopilot Safe-to-Spend explanation, Loan Killer formula, and protocol doc on lifewiseee.com is tested against live production builds by the{" "}
+                <a
+                  href={LEGAL_ENTITY.companyWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#5B3FE4] hover:underline"
+                >
+                  Axoryte Infosoft
+                </a>{" "}
+                Engineering &amp; Product Team.
               </p>
               <div className="mt-4 flex flex-wrap gap-3 text-xs font-bold">
                 <Link
-                  href="/authors/ruchit-lukhi"
-                  className="inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-500"
+                  href="/guides"
+                  className="btn-primary px-5 py-2.5 text-sm"
                 >
-                  View Author Profile
+                  Explore Guides
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="btn-secondary px-5 py-2.5 text-sm"
                 >
                   Contact Our Team
                 </Link>
@@ -130,7 +154,15 @@ export default function AboutPage() {
               </Link>{" "}
               (<a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">Google Play com.lifewise</a> and{" "}
               <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">Apple App Store id6803865970</a>) is an independent software product operated by{" "}
-              <strong className="font-semibold text-slate-950 dark:text-white">Axoryte Infosoft</strong>. LifeWise is not affiliated with LifeWise Student Insurance or LifeWise Assurance Company.
+              <a
+                href={LEGAL_ENTITY.companyWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#5B3FE4] hover:underline"
+              >
+                Axoryte Infosoft
+              </a>
+              . LifeWise is not affiliated with LifeWise Student Insurance or LifeWise Assurance Company.
             </p>
             <div className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
               <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 dark:border-white/10 dark:bg-slate-900/60">
@@ -159,7 +191,7 @@ export default function AboutPage() {
                   <MapPin className="h-4 w-4 text-rose-600" />
                   Operating Location
                 </div>
-                <p className="mt-1 text-slate-700 dark:text-slate-300">Surat, Gujarat, India</p>
+                <p className="mt-1 text-slate-700 dark:text-slate-300">India</p>
               </div>
             </div>
           </section>

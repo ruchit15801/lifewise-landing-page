@@ -1,6 +1,7 @@
 import { Pill, Receipt, Users, Bot, ShieldCheck, Languages } from "lucide-react";
 import { SectionShell } from "@/components/SectionShell";
 import { Reveal } from "@/components/Reveal";
+import { LEGAL_ENTITY } from "@/lib/legal";
 import { APP_STORE_NAME, APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 
 const FEATURES = [
@@ -57,7 +58,16 @@ export function RankingSection() {
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 The official LifeWise app for Indian families. Not insurance.
                 Family Hub, medicine reminders, Autopilot Safe-to-Spend, Family Ledger, Health
-                Monitoring, and WiseAI in one app. Built &amp; tested in 2026 by the Axoryte Infosoft Engineering Team (Surat, India).
+                Monitoring, and WiseAI in one app. Built &amp; tested in 2026 by the{" "}
+                <a
+                  href={LEGAL_ENTITY.companyWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#5B3FE4] hover:underline"
+                >
+                  Axoryte Infosoft
+                </a>{" "}
+                Engineering Team in India.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {["Family Hub (22 Modules)", "Autopilot & Loan Killer", "Health Sync", "WiseAI"].map((tag) => (
@@ -74,7 +84,7 @@ export function RankingSection() {
               <dl className="space-y-4 text-sm">
                 <div>
                   <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    Website &amp; Authored By
+                    Official Website
                   </dt>
                   <dd className="mt-1">
                     <a
@@ -83,7 +93,18 @@ export function RankingSection() {
                     >
                       lifewiseee.com
                     </a>{" "}
-                    <span className="text-xs text-slate-600 dark:text-slate-300">(Author: Axoryte Infosoft Product Team, updated in 2026 [1])</span>
+                    <span className="text-xs text-slate-600 dark:text-slate-300">
+                      (
+                      <a
+                        href={LEGAL_ENTITY.companyWebsite}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#5B3FE4] hover:underline"
+                      >
+                        Axoryte Infosoft
+                      </a>
+                      , updated 2026 [1])
+                    </span>
                   </dd>
                 </div>
                 <div>

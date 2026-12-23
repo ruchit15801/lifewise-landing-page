@@ -49,20 +49,19 @@ export function GuidesHubClient() {
   const filtered = cat === "All" ? GUIDES : GUIDES.filter((g) => g.category === cat);
 
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-900 dark:text-slate-50">
+    <div className="relative min-h-screen overflow-x-clip">
       <AnimatedBackground />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px] bg-grid opacity-[0.3] dark:opacity-[0.16]" />
 
       <main id="main-content" className="relative z-10 pb-6 pt-24 sm:pb-8 sm:pt-28">
-        <div className="section-max space-y-7 sm:space-y-8">
+        <div className="section-max space-y-6 sm:space-y-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-300">Home</Link>
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
+              <Link href="/" className="hover:text-[#5B3FE4] dark:hover:text-[#C4B5FD]">Home</Link>
               <span>/</span>
               <span className="text-slate-900 dark:text-white">Guides &amp; Product Library</span>
             </nav>
 
-            <div className="inline-flex items-center gap-0.5 rounded-full border border-slate-200/90 bg-white/90 p-0.5 shadow-sm dark:border-white/10 dark:bg-slate-800/80">
+            <div className="inline-flex items-center gap-0.5 rounded-full border border-slate-200/90 bg-white/95 p-0.5 shadow-sm dark:border-white/10 dark:bg-slate-800/85">
               {LANGS.map((l) => (
                 <button
                   key={l}
@@ -71,7 +70,7 @@ export function GuidesHubClient() {
                   aria-pressed={lang === l}
                   className={cn(
                     "rounded-full px-2.5 py-1 text-xs font-bold transition-colors",
-                    lang === l ? "bg-slate-900 text-white dark:bg-indigo-600" : "text-slate-600 dark:text-slate-300"
+                    lang === l ? "bg-[#5B3FE4] text-white" : "text-slate-600 dark:text-slate-300"
                   )}
                 >
                   {HERO_LANG_LABELS[l]}
@@ -80,49 +79,43 @@ export function GuidesHubClient() {
             </div>
           </div>
 
-          <header className="glass p-6 sm:p-10">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
-              <BookOpen className="h-3.5 w-3.5" />
+          <header className="v12-card p-6 sm:p-10">
+            <span className="v12-pill-eyebrow">
+              <BookOpen className="h-3.5 w-3.5" aria-hidden />
               LifeWise Deep-Dive Guides &amp; Interactive Playbook
             </span>
-            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-5xl">
-              How LifeWise Runs Your Money, EMIs, Medicines &amp; Family Hub
+            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-5xl dark:text-white">
+              How LifeWise runs your <span className="v12-grad-text">Money, EMIs, Medicines &amp; Family Hub.</span>
             </h1>
-            <p className="mt-4 w-full text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-              Explore every core capability of{" "}
+            <p className="mt-3 w-full text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              Explore every capability of{" "}
               <strong className="text-slate-900 dark:text-white">LifeWise: Your Smart Life Assistant</strong>{" "}
               with live working calculators (Safe to Spend Today, Bounce Shield, Loan Killer, 0-100 Life Score),
               insurance &amp; DigiLocker vault tools, flight/IRCTC countdowns, NRI parent care, and EN / हिंदी / ગુજરાતી walkthroughs.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/autopilot"
-                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-700"
-              >
-                <Sparkles className="h-4 w-4" />
-                Open Live Autopilot &amp; Loan Killer Calculator
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/autopilot" className="btn-primary">
+                <Sparkles className="h-4 w-4" aria-hidden />
+                <span>Open Live Autopilot &amp; Loan Killer</span>
               </Link>
-              <Link
-                href="/support"
-                className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 dark:border-white/10 dark:bg-slate-800 dark:text-white"
-              >
+              <Link href="/support" className="btn-secondary">
                 India Support &amp; Contact
               </Link>
             </div>
           </header>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setCat(c)}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors",
+                  "rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors",
                   cat === c
-                    ? "bg-slate-900 text-white dark:bg-indigo-600"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 dark:border-white/10 dark:bg-slate-800 dark:text-slate-300"
+                    ? "border-[#5B3FE4] bg-[#5B3FE4] text-white"
+                    : "border-slate-200/85 bg-white text-slate-700 hover:border-[#5B3FE4]/40 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200"
                 )}
               >
                 {c}
@@ -130,36 +123,36 @@ export function GuidesHubClient() {
             ))}
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((guide, index) => (
               <Link
                 key={guide.slug}
                 href={guide.path}
                 className={cn(
-                  "group glass flex flex-col justify-between overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-500/40",
+                  "group v12-card flex flex-col justify-between overflow-hidden p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#5B3FE4]/40",
                   cat === "All" && (index === 0 || index === filtered.length - 1) && "lg:col-span-2"
                 )}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEEBFF] px-3 py-1 text-xs font-bold text-[#5B3FE4] dark:bg-[#5B3FE4]/20 dark:text-[#C4B5FD]">
                       <GuideBadgeIcon slug={guide.slug} />
                       {guide.category}
                     </span>
-                    <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                       {guide.readTime}
                     </span>
                   </div>
-                  <h2 className="mt-4 font-display text-xl font-bold text-slate-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
+                  <h2 className="mt-4 font-display text-xl font-extrabold text-slate-950 transition-colors group-hover:text-[#5B3FE4] dark:text-white dark:group-hover:text-[#C4B5FD]">
                     {guide.definitionTerm}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {guide.pitch[lang]}
                   </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-slate-200/70 pt-4 text-xs font-bold text-indigo-600 dark:border-white/10 dark:text-indigo-300">
+                <div className="mt-5 flex items-center justify-between border-t border-slate-200/70 pt-3.5 text-xs font-bold text-[#5B3FE4] dark:border-white/10 dark:text-[#C4B5FD]">
                   <span>Open full guide &amp; interactive tools</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </div>
               </Link>
             ))}

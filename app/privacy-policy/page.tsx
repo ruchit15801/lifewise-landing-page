@@ -20,7 +20,22 @@ export default function PrivacyPolicyPage() {
       />
       <LegalPageShell
         title="Privacy Policy"
-        subtitle={`This Privacy Policy explains how ${LEGAL_ENTITY.company} (\u201cwe\u201d, \u201cus\u201d, \u201cour\u201d) collects, uses, stores, and protects your personal and family data when you use the ${LEGAL_ENTITY.product} mobile application (package com.lifewise) and website ${LEGAL_ENTITY.domain}.`}
+        subtitle={
+          <>
+            This Privacy Policy explains how{" "}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B3FE4] hover:underline"
+            >
+              {LEGAL_ENTITY.company}
+            </a>{" "}
+            (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) collects, uses, stores, and
+            protects your personal and family data when you use the {LEGAL_ENTITY.product} mobile
+            application (package com.lifewise) and website {LEGAL_ENTITY.domain}.
+          </>
+        }
       >
         {/* Summary */}
         <div className="glass p-5 sm:p-6 border-l-4 border-primary text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -34,8 +49,16 @@ export default function PrivacyPolicyPage() {
         {/* 1 */}
         <LegalSection title="1. Who we are">
           <p>
-            LifeWise is operated by <strong>{LEGAL_ENTITY.company}</strong>,{" "}
-            {LEGAL_ENTITY.address}. For privacy questions or requests, write to{" "}
+            LifeWise is operated by{" "}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#5B3FE4] hover:underline"
+            >
+              {LEGAL_ENTITY.company}
+            </a>
+            , {LEGAL_ENTITY.address}. For privacy questions or requests, write to{" "}
             <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="font-semibold text-primary hover:underline">
               {LEGAL_CONTACT_EMAIL}
             </a>
@@ -345,7 +368,14 @@ export default function PrivacyPolicyPage() {
         {/* 11 */}
         <LegalSection title="11. Contact us">
           <p>
-            {LEGAL_ENTITY.company}
+            <a
+              href={LEGAL_ENTITY.companyWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#5B3FE4] hover:underline"
+            >
+              {LEGAL_ENTITY.company}
+            </a>
             <br />
             {LEGAL_ENTITY.address}
             <br />
