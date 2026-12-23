@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const AUTHOR_TITLE = "Ruchit Lukhi - Founder & Lead Architect | LifeWise Author";
 const AUTHOR_DESC =
-  "Author profile of Ruchit Lukhi (B.E., Axoryte Infosoft): creator of LifeWise (com.lifewise) and author of LifeWise Autopilot, Family Hub, Caregiver & API documentation.";
+  "Author profile of Ruchit Lukhi (B.E., Axoryte Infosoft): creator of LifeWise (com.lifewise) & author of Autopilot, Family Hub, Caregiver & API guides.";
 
 export const metadata: Metadata = {
   title: { absolute: AUTHOR_TITLE },

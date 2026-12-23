@@ -6,9 +6,9 @@ import { SupportSection } from "@/components/SupportSection";
 import { contactRouteSchemas } from "@/lib/json-ld";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY, TEL_URL, WHATSAPP_URL } from "@/lib/seo";
 
-const CONTACT_TITLE = "Contact LifeWise & Axoryte Infosoft | Email, WhatsApp & Phone";
+const CONTACT_TITLE = "Contact LifeWise & Axoryte Infosoft | Email & WhatsApp";
 const CONTACT_DESC =
-  "Contact the LifeWise India team at Axoryte Infosoft via email (support@lifewiseee.com), WhatsApp, or phone (+91 63538 91986) for product help, privacy requests, or corrections.";
+  "Contact LifeWise India support at Axoryte Infosoft by email (support@lifewiseee.com), WhatsApp, or phone (+91 63538 91986) for app help & corrections.";
 
 export const metadata: Metadata = {
   title: { absolute: CONTACT_TITLE },

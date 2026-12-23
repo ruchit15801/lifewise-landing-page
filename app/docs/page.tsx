@@ -38,13 +38,12 @@ export default function DocsPage() {
         </h1>
         <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
           <span>
-            By{" "}
             <Link
               href="/authors/ruchit-lukhi"
               rel="author"
               className="font-bold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900 dark:text-indigo-300"
             >
-              Ruchit Lukhi
+              By Ruchit Lukhi
             </Link>{" "}
             (B.E., Axoryte Infosoft)
           </span>

@@ -8,9 +8,9 @@ import { GUIDES } from "@/lib/guides-data";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY, TEL_URL, WHATSAPP_URL } from "@/lib/seo";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 
-const ABOUT_TITLE = "About LifeWise & Axoryte Infosoft | Official India Family App";
+const ABOUT_TITLE = "About LifeWise & Axoryte Infosoft | Official Family App";
 const ABOUT_DESC =
-  "Learn about LifeWise: Your Smart Life Assistant, built by Axoryte Infosoft in Surat, Gujarat, India. Meet our engineering leadership, security model & editorial team.";
+  "Learn about LifeWise: Your Smart Life Assistant, built by Axoryte Infosoft in Surat, India. Meet our engineering leadership, security model & editorial team.";
 
 export const metadata: Metadata = {
   title: { absolute: ABOUT_TITLE },
