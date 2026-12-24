@@ -29,10 +29,25 @@ export function middleware(request: NextRequest) {
   // 2. Normal request flow with enhanced Link & Content-Signal headers
   const response = NextResponse.next();
 
-  response.headers.set(
-    "Link",
-    '</.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"; type="application/openapi+json", </docs>; rel="service-doc", </llms.txt>; rel="describedby"'
-  );
+  const discoveryLinks =
+    '</.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"; type="application/openapi+json", </docs>; rel="service-doc", </llms.txt>; rel="describedby"';
+
+  const isGetPage = pathname === "/get" || pathname.startsWith("/get/");
+
+  if (request.nextUrl.search.length > 0 && !isGetPage) {
+    const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+    response.headers.set(
+      "Link",
+      `<https://www.lifewiseee.com${cleanPath}>; rel="canonical", ${discoveryLinks}`
+    );
+  } else {
+    response.headers.set("Link", discoveryLinks);
+  }
+
+  if (isGetPage) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   response.headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
   response.headers.set("Vary", "Accept");
 

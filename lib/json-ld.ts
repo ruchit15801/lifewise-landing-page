@@ -283,15 +283,7 @@ export function websiteSchema() {
     description:
       "Official LifeWise website (lifewiseee.com). Download LifeWise: Your Smart Life Assistant on Google Play (com.lifewise) and the App Store for medicine reminders, bill alerts, Family Hub, and WiseAI.",
     publisher: { "@id": ORG_ID },
-    inLanguage: ["en-IN", "en", "hi"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/support?q={search_term_string}`
-      },
-      "query-input": "required name=search_term_string"
-    }
+    inLanguage: ["en-IN", "en", "hi"]
   };
 }
 

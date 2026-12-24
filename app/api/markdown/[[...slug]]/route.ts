@@ -224,6 +224,14 @@ agent:
 
 `;
   const body = markdown.startsWith("---\n") || markdown.startsWith("---\r\n") ? markdown : `${frontmatter}${markdown}`;
+  const isDirectMarkdownUrl =
+    request.nextUrl.searchParams.get("format") === "markdown" ||
+    !request.headers.get("x-markdown-path");
+
+  const canonicalUrl =
+    targetPath === "/"
+      ? "https://www.lifewiseee.com/"
+      : `https://www.lifewiseee.com${targetPath.replace(/\/+$/, "")}`;
 
   return new Response(body, {
     status: 200,
@@ -231,6 +239,8 @@ agent:
       "Content-Type": "text/markdown; charset=utf-8",
       "Content-Signal": "ai-train=yes, search=yes, ai-input=yes",
       "Vary": "Accept",
+      "Link": `<${canonicalUrl}>; rel="canonical"`,
+      ...(isDirectMarkdownUrl ? { "X-Robots-Tag": "noindex, follow" } : {}),
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"
     }
