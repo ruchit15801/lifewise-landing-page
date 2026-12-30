@@ -18,6 +18,22 @@ const nextConfig = {
         destination: "https://www.lifewiseee.com/:path*",
         permanent: true
       },
+      // Redirect legacy / overlapping thin pages -> consolidated canonicals
+      {
+        source: "/contact",
+        destination: "/support",
+        permanent: true
+      },
+      {
+        source: "/demo",
+        destination: "/#demo",
+        permanent: true
+      },
+      {
+        source: "/guides/safe-to-spend-budget-guide",
+        destination: "/guides/safe-to-spend-family-budget-guide",
+        permanent: true
+      },
       // Alternate privacy policy routes → canonical
       {
         source: "/privacy",

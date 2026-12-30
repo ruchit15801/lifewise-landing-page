@@ -26,90 +26,21 @@ export const DEFAULT_TITLE =
  * Meta description: 70–160 chars. Brand + intent + CTA.
  */
 export const DEFAULT_DESCRIPTION =
-  "Official LifeWise: Your Smart Life Assistant for Indian families. Family Hub, medicine & bill reminders, Family Ledger & WiseAI. Free on Play & App Store.";
+  "Official LifeWise: Your Smart Life Assistant for Indian families. Family Hub, medicine alerts, Autopilot EMIs & WiseAI. Start free on Play & App Store.";
 
-export const KEYWORDS = Array.from(
-  new Set([
-    ...PLAY_KEYWORDS,
-    // Brand / entity (people type "LifeWise" alone)
-    "LifeWise",
-    "lifewise",
-    "LifeWise app",
-    "LifeWise app India",
-    "LifeWise official",
-    "LifeWise official website",
-    "LifeWise website",
-    "what is LifeWise",
-    "LifeWise kya hai",
-    "LifeWise: Your Smart Life Assistant",
-    "LifeWise: Smart Life Assistant",
-    "lifewise-smart-life-assistant",
-    "LifeWise India",
-    "lifewiseee",
-    "lifewiseee.com",
-    "www.lifewiseee.com",
-    "com.lifewise",
-    "LifeWise Google Play",
-    "LifeWise App Store",
-    "download LifeWise app",
-    "LifeWise Android app",
-    "LifeWise iOS app",
-    "LifeWise iPhone",
-    "LifeWise Play Store",
-    // Product intent
-    "family management app India",
-    "best family management app India",
-    "family hub app India",
-    "family reminder app India",
-    "caregiver app for parents India",
-    "caregiver reminder app",
-    "family app for parents",
-    "medicine reminder app for parents",
-    "Mummy medicine reminder",
-    "senior medicine reminder app",
-    "dawai reminder app",
-    "tablet reminder app India",
-    "family health tracker app",
-    "health reminder app Hindi",
-    "utility bill reminder app",
-    "insurance renewal reminder India",
-    "subscription tracker app India",
-    "family expense tracker India",
-    "Family Ledger app India",
-    "family location sharing app India",
-    "Apple Health family app",
-    "Health Connect family app India",
-    "smartwatch family health app",
-    "Lifewise Autopilot safe to spend",
-    "EMI bounce alert app India",
-    "Loan Killer calculator India",
-    "WiseAI family assistant",
-    "AI reminder app India",
-    "voice reminder app Hindi",
-    "Hindi medicine reminder app",
-    "Gujarati family app",
-    "family document vault app India",
-    "health insurance renewal reminder app India",
-    "DigiLocker family document manager",
-    "vehicle RC PUC expiry tracker India",
-    "Emergency Insurance Quick Card app",
-    "Life Score family app India",
-    "25 custom notification sounds app",
-    "family trip planner IRCTC countdown",
-    "NRI parent care app India",
-    "manage parents medicine India USA UK UAE",
-    // Support / trust
-    "LifeWise support",
-    "LifeWise contact number",
-    "LifeWise customer care India",
-    "LifeWise WhatsApp support",
-    "DPDP compliant family app",
-    "LifeWise Starter 99",
-    "LifeWise Family plan 199",
-    "LifeWise Pro 499",
-    "LifeWise yearly 1499"
-  ])
-) as readonly string[];
+export const KEYWORDS = [
+  "LifeWise",
+  "LifeWise: Your Smart Life Assistant",
+  "LifeWise: Smart Life Assistant",
+  "lifewiseee.com",
+  "com.lifewise",
+  "Family Hub app India",
+  "medicine reminder app for parents",
+  "Autopilot safe to spend EMI",
+  "Family Money khata India",
+  "WiseAI family assistant",
+  "NRI parent care India"
+] as const;
 
 /** @deprecated use lib/stores.ts - re-exported for compatibility */
 export { PLAY_STORE_URL, APP_STORE_URL, APP_STORE_ID, STORES_ARE_LIVE } from "@/lib/stores";
@@ -277,7 +208,7 @@ export function buildSupportMetadata(): Metadata {
   return {
     title: { absolute: "LifeWise Support & Contact Details | Customer Care" },
     description:
-      "Official LifeWise Support & contact details for Indian families. Reach India customer care by email, WhatsApp, or phone for medicine, bill & plan help.",
+      "Official LifeWise Support & contact directory for Indian families. Reach customer care by email, WhatsApp, or phone for medicine, bill & plan help.",
     keywords: [
       "LifeWise support",
       "LifeWise customer care",
@@ -310,7 +241,7 @@ export function buildPrivacyMetadata(): Metadata {
   return {
     title: { absolute: "Privacy Policy | LifeWise India App (DPDP Act Compliant)" },
     description:
-      "Official LifeWise privacy policy explaining how your family health, medicines, bills, vault files, and WiseAI data stay protected under India's DPDP Act 2023.",
+      "Official LifeWise privacy policy explaining how family health, medicines, bills, vault files & WiseAI stay protected under India's DPDP Act 2023.",
     alternates: { canonical: `${SITE_URL}/privacy-policy` },
     openGraph: {
       title: "LifeWise Privacy Policy - India",
@@ -366,7 +297,7 @@ export function buildTermsMetadata(): Metadata {
   return {
     title: { absolute: "Terms of Service & Trader Disclosure | LifeWise App" },
     description:
-      "Official Terms of Service & Trader Disclosure for LifeWise by Axoryte Infosoft: Family Hub plans, EU consumer rights, acceptable use & dispute resolution.",
+      "Official Terms of Service & Trader Disclosure for LifeWise by Axoryte Infosoft covering Family Hub plans, consumer rights & disputes across India.",
     alternates: { canonical: `${SITE_URL}/terms-and-conditions` },
     openGraph: {
       title: "LifeWise Terms of Service & Trader Disclosure",

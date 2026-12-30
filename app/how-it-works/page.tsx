@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { HowItWorksSectionV12 } from "@/components/v12/GlanceProblemsHowV12";
@@ -13,7 +14,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const TITLE = "How LifeWise Works: Setup, Reminders & Missed-Dose Alerts";
 const DESC =
-  "Add your family, choose modules per person and connect caregivers. See how missed medicine alerts escalate in 30 minutes.";
+  "Add your family once, assign modules per member, and connect caregivers. See how missed medicine alerts escalate in 30 minutes and Autopilot runs daily.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -127,6 +128,79 @@ export default function HowItWorksPage() {
         </section>
 
         <SetupDeskSectionV12 />
+
+        <section className="py-10 sm:py-14">
+          <div className="v12-wrap max-w-[1000px]">
+            <div className="v12-card p-6 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
+                End-to-End Family Automation: What Happens After Setup
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--mute)] sm:text-base">
+                Once a household joins a shared Family Hub, every module coordinates around real daily events rather than passive calendar notifications. Each family member enables only the tools suited to their role: Senior Mode for parents or grandparents, Autopilot and Shared Bills for salaried earners and students, and Caregiver Escalation for relatives nearby or abroad.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-[var(--mute)]">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    30-Minute Medicine &amp; Care Escalation Loop
+                  </h3>
+                  <p className="mt-1.5">
+                    Every scheduled dose fires a primary reminder with medicine photo, meal context, and one-tap confirmation. If the dose stays unconfirmed after the household grace window (30 minutes by default), LifeWise notifies the assigned caregiver automatically while keeping unrelated family members undisturbed.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Daily Autopilot Morning Brief &amp; Bounce Shield
+                  </h3>
+                  <p className="mt-1.5">
+                    Every morning at your chosen briefing time, Autopilot subtracts locked savings, upcoming rent, utility dues, and recurring loan EMIs from your monthly budget to calculate Safe to Spend Today. Smart Bounce Shield checks recent bank balance signals 72 hours ahead of auto-debits so EMIs never bounce silently.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Loan Killer Prepayment &amp; New EMI Stress Check
+                  </h3>
+                  <p className="mt-1.5">
+                    Before financing a phone, bike, or appliance, test the new installment against your Safe-to-Spend-Today allowance. Inside Loan Killer, simulate adding Rs 500 or Rs 1,000 monthly or a festival lump sum to see total interest saved and months shaved off active loans.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Consent-First Check-Ins &amp; Bilingual WiseAI
+                  </h3>
+                  <p className="mt-1.5">
+                    Evening check-ins and travel trip shares run on explicit opt-in toggles, with SOS emergency alerts delivering battery level and latest location to emergency contacts. WiseAI answers English and Hindi questions from structured household records while keeping document images private.
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-slate-200/80 bg-indigo-50/50 p-4 text-sm leading-relaxed text-[var(--mute)]">
+                <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                  Recommended First-Week Rollout for Indian Families
+                </h3>
+                <p className="mt-1.5">
+                  Day 1: Create your Family Hub, invite one spouse or sibling, and log recurring fixed dues in Autopilot to view Safe to Spend Today immediately. Day 3: Add a parent&apos;s morning and evening medicines in Senior Mode with a 30-minute caregiver grace rule and store key health policy Quick Cards in the Vault so every emergency number stays offline-ready.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
+                <Link href="/guides/autopilot" className="hover:underline">
+                  Read the Autopilot Guide
+                </Link>
+                <Link href="/guides/medicine-reminders" className="hover:underline">
+                  Medicine Escalation Guide
+                </Link>
+                <Link href="/guides/family-hub" className="hover:underline">
+                  Family Hub Roles Guide
+                </Link>
+                <Link href="/guides/wise-ai" className="hover:underline">
+                  WiseAI Privacy &amp; Prompts
+                </Link>
+                <Link href="/security" className="hover:underline">
+                  DPDP Security Overview
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <V12CtaBand />
       </main>
     </>

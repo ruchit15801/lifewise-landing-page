@@ -73,11 +73,74 @@ export default function DocsPage() {
             Cloudflare Agents [3]
           </a>
           . Disclosure: Agent payment test routes advertise standard protocol metadata; report technical issues via{" "}
-          <Link href="/contact" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
-            Contact Us
+          <Link href="/support" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+            Support
           </Link>
           .
         </p>
+
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm">
+          <h2 className="text-lg font-bold text-slate-900">
+            Agent Verification, Markdown Negotiation &amp; WebMCP Integration
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Autonomous research agents, CLI tools, and developer pipelines can inspect LifeWise capabilities without scraping layout markup. All core product routes support RFC-compliant HTTP Link headers, structured discovery indexes under <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">/.well-known/</code>, and live content negotiation when requested with an <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">Accept: text/markdown</code> header.
+          </p>
+          <div className="mt-4 space-y-3 text-sm text-slate-700">
+            <div>
+              <h3 className="font-semibold text-slate-900">1. Request Clean Markdown Directly</h3>
+              <p className="mt-1 text-slate-600">
+                Send an Accept header targeting Markdown to receive stripped, token-efficient product documentation paired with accurate canonical headers and <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">Vary: Accept</code> caching rules:
+              </p>
+              <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">
+                <code>{`curl -sH "Accept: text/markdown" https://lifewiseee.com/guides/autopilot`}</code>
+              </pre>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900">2. Verify Well-Known &amp; Protocol Endpoints</h3>
+              <p className="mt-1 text-slate-600">
+                Automated scanners and MCP clients can validate HTTP 200 JSON responses, SHA-256 skill digests, and OpenAPI schema descriptors using standard GET requests:
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-600">
+                <li>
+                  <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">GET /.well-known/api-catalog</code> returns <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">application/linkset+json</code> linking OpenAPI and status resources.
+                </li>
+                <li>
+                  <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">GET /.well-known/agent-card.json</code> exposes A2A capabilities, supported interfaces, and AP2 role declarations.
+                </li>
+                <li>
+                  <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">GET /.well-known/mcp/server-card.json</code> advertises Streamable HTTP MCP transport and read-only tool metadata.
+                </li>
+                <li>
+                  <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">GET /llms.txt</code> and <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">/llms-full.txt</code> summarize module workflows, Indian pricing tiers, and verified guide canonicals.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900">3. Client-Side WebMCP Actions</h3>
+              <p className="mt-1 text-slate-600">
+                When loaded in WebMCP-capable browsers via <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">navigator.modelContext.registerTool()</code>, interactive site helpers allow structured navigation to module guides, pricing comparisons, and official store links with clean AbortController teardown on route transitions.
+              </p>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+            <Link href="/guides" className="text-indigo-700 hover:underline">
+              All Product Guides
+            </Link>
+            <Link href="/features" className="text-indigo-700 hover:underline">
+              Module Overview
+            </Link>
+            <Link href="/security" className="text-indigo-700 hover:underline">
+              Privacy &amp; Security
+            </Link>
+            <Link href="/about" className="text-indigo-700 hover:underline">
+              About Axoryte Infosoft
+            </Link>
+            <Link href="/support" className="text-indigo-700 hover:underline">
+              Technical Support
+            </Link>
+          </div>
+        </section>
 
         <div className="mt-8 space-y-6">
           <section className="glass p-6">
@@ -167,6 +230,21 @@ export default function DocsPage() {
               <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/api/payment</code>) advertise Base USDC payment requirements via x402 headers and AP2 merchant extensions, with discovery metadata at{" "}
               <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/.well-known/x402</code> and{" "}
               <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/auth.md</code>.
+            </p>
+          </section>
+
+          <section className="glass p-6 rounded-2xl">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
+              7. Rate Limits, Auth Policies &amp; Content Signals Compliance
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              Discovery documents under <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/.well-known/</code>, <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/llms.txt</code>, and public guide routes return standard cacheable read-only responses over HTTPS with Cloudflare edge delivery. Search indexing and answer-engine citation agents such as <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">OAI-SearchBot</code>, <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ChatGPT-User</code>, <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">PerplexityBot</code>, <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Claude-SearchBot</code>, <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Googlebot</code>, and <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Bingbot</code> are welcomed under our published Content-Signal directive (<code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">search=yes, ai-input=yes, ai-train=no</code>).
+            </p>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              Public marketing pages never expose private user health logs, medicine adherence records, bank SMS cues, or family vault documents. Authenticated mobile and Family Hub state operates exclusively on isolated API subdomains with strict <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">X-Robots-Tag: noindex, nofollow</code> headers, TLS encryption in transit, and DPDP-compliant erasure controls.
+            </p>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Developers verifying agent discovery can inspect schema types across Organization, SoftwareApplication, FAQPage, HowTo, and Article JSON-LD blocks or compare visible documentation across <Link href="/features" className="text-indigo-700 font-semibold hover:underline">Features</Link>, <Link href="/how-it-works" className="text-indigo-700 font-semibold hover:underline">How It Works</Link>, <Link href="/pricing" className="text-indigo-700 font-semibold hover:underline">Pricing</Link>, and <Link href="/security" className="text-indigo-700 font-semibold hover:underline">Security</Link>. Every canonical URL in <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/sitemap.xml</code> serves SSR HTML by default alongside matching OpenGraph metadata, explicit hreflang/locale declarations, and clean <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Vary: Accept</code> headers so search engines and AI assistants receive consistent, verified facts without dynamic cloaking or conflicting noindex directives across routes.
             </p>
           </section>
         </div>

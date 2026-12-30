@@ -25,7 +25,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     response: "LifeWise is India's Family Operating System, built for family use.\n\nOne Family Hub where each person has a card:\n• Papa's medicine reminders\n• Electricity and mobile bills\n• Health Monitoring (manual + Apple Health / Health Connect)\n• Family Ledger (who paid, for whom)\n• Family Location with consent\n• WiseAI and caregiver sync\n\nAvailable on Google Play (com.lifewise) and the App Store. Hindi, Gujarati, Marathi, Tamil, Telugu and Bengali.",
     followUp: "Would you like to know about pricing, features, or how to download?",
     nextIntent: "pricing",
-    quickReplies: ["Plan pricing ₹", "All 22 features", "How to download"]
+    quickReplies: ["Plan pricing ₹", "All 24 features", "How to download"]
   },
 
   // ── Full Features Overview ──
@@ -33,10 +33,11 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     intent: "features_overview",
     triggers: [
       "features", "all features", "what features", "modules", "20 modules",
-      "22 modules", "all 22", "feature list", "what can lifewise do", "capabilities",
+      "22 modules", "all 22", "24 modules", "all 24", "nearby care", "digital keys", "work shifts",
+      "feature list", "what can lifewise do", "capabilities",
       "सुविधा", "फीचर्स", "ફીચર્સ", "સુવિધાઓ"
     ],
-    response: "LifeWise brings 22 modular capabilities together inside one Family Hub:\n\n❤️ Care & Health: Medicine reminders + 30-min caregiver alerts, Medication Stock + Apollo/1mg refills, Doctor visits, Apple Health / Galaxy Watch vitals, & Emergency SOS (/medicine-reminders)\n💸 Autopilot & Money: Safe to Spend Today, Bounce Shield, Loan Killer calculator (/autopilot), Family Money Khata & Safety Net pools (/family-money)\n🔐 Vault & Trips: Insurance Quick Cards, DigiLocker, vehicle RC/PUC (/insurance-vault), & live IndiGo/IRCTC countdowns (/family-trips)\n🤖 Smart Layer: WiseAI bilingual chat (/wiseai), 0-100 Life Score & 25 custom sounds (/life-score), & NRI Parent Care (/nri-parents-care)",
+    response: "LifeWise brings 24 modular capabilities together inside one Family Hub:\n\n❤️ Care & Health (9): Medicine Tracking, Medication Stock, Doctor Appointments, Health Monitoring, Doctors & Nearby Care (24×7 hospitals + AI triage), Emergency Hub (SOS), Diet & Food, Fitness, & Mental Wellness (/medicine-reminders)\n💸 Money & Essentials (5): Bill Management + Official Bill Pay, Subscriptions, Family Money khata, Insurance & Documents, & Digital Keys (/family-money, /autopilot)\n📅 Daily Life (7): Daily Routine, Reminder Tasks, Call & Check-in, Work & Shifts, Travel & Visits, Study, & Custom Feature (/family-trips)\n🏡 Home & Safety (3): Assets & Vehicles (RC/PUC), Home Maintenance (AMC), & Family Location (/insurance-vault, /family-safety)",
     followUp: "Want to see Free vs Starter/Family/Pro pricing next?",
     nextIntent: "pricing",
     quickReplies: ["Plan pricing ₹", "Autopilot Loan Killer", "Download the app"]
@@ -50,7 +51,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "add mummy", "family management", "family member", "profile",
       "member profile", "parivaar", "parivar", "ghar"
     ],
-    response: "Family Hub is LifeWise's main feature.\n\nEach family member gets a card. Modules attach to that person, not to a generic inbox:\n\n• Medicines + Health Monitoring (Apple Health / Health Connect)\n• Bills (due dates) + Family Ledger (who paid, for whom)\n• Daily Routine, documents, insurance\n• Family Location (consent-based, pause anytime)\n• Up to 20 modules per member\n\nCaregivers get View / Edit / Full Access. If Papa misses a medicine, connected caregivers are alerted within 30 minutes. That member-first model is what makes LifeWise different from a personal reminder or bill app.",
+    response: "Family Hub is LifeWise's main feature.\n\nEach family member gets a card. Modules attach to that person, not to a generic inbox:\n\n• Medicines + Health Monitoring (Apple Health / Health Connect)\n• Bills (due dates) + Family Ledger (who paid, for whom)\n• Daily Routine, documents, insurance\n• Family Location (consent-based, pause anytime)\n• Up to 24 modules per member\n\nCaregivers get View / Edit / Full Access. If Papa misses a medicine, connected caregivers are alerted within 30 minutes. That member-first model is what makes LifeWise different from a personal reminder or bill app.",
     followUp: "Want Family Ledger, Family Location, or how to add a caregiver?",
     nextIntent: "caregiver",
     quickReplies: ["Add a caregiver", "Family Money Khata", "Consent Location"]
@@ -80,7 +81,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     response: "LifeWise is unique because it is a Family OS, not one-job apps glued together.\n\n• Family Hub: every task sits on a member card\n• Missed medicines alert caregivers, not only Papa's phone\n• Bills (what is due) stay separate from Family Ledger (who paid)\n• Family Location needs consent and can pause\n• Wearables sync to that member; family sharing is a second permission\n• Smart Automation routes missed tasks and optional bill-to-ledger posting",
     followUp: "Want details on Family Hub, Family Ledger, or health sync?",
     nextIntent: "family_hub",
-    quickReplies: ["Family Hub (22 Modules)", "Family Money Khata", "Apple/Galaxy Watch sync"]
+    quickReplies: ["Family Hub (24 Modules)", "Family Money Khata", "Apple/Galaxy Watch sync"]
   },
 
   {
@@ -118,7 +119,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     response: "Health Monitoring lives on the family member's card.\n\niOS: Apple Health / HealthKit (Apple Watch and compatible sources)\nAndroid: Health Connect (including Galaxy Watch via Samsung Health when synced)\nYou can still log BP, sugar, and weight by hand.\nConnecting a watch does not auto-share with the whole family. The member chooses LifeWise family sharing separately. Last synced time is shown; updates follow the phone and watch, not a promised every-second feed.",
     followUp: "Want medicine reminders or Family Hub setup?",
     nextIntent: "medicine_reminder",
-    quickReplies: ["Medicine reminders", "Family Hub (22 Modules)", "Emergency SOS"]
+    quickReplies: ["Medicine reminders", "Family Hub (24 Modules)", "Emergency SOS"]
   },
 
   // ── Bills ──
@@ -145,10 +146,10 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       "rs", "monthly", "yearly", "payment plan", "kimat", "rate", "kya app free hai",
       "is it free", "paywall", "कितना", "कीमत", "પ્લાન", "કિંમત", "પૈસા", "ફ્રી"
     ],
-    response: "LifeWise has a permanent Free tier plus three paid plans:\n\n• Free (₹0): 2 family members, 3 modules each, 10 reminders, 7 days history, 1 bill/member, 5 Voice uses & 5 WiseAI messages/month (Zero ads).\n• Starter (₹99/mo or ₹799/yr - 33% off): 4 members, 8 modules, 50 reminders, 3 months history, 1 caregiver, & Autopilot Bounce Shield.\n• Family (₹199/mo or ₹1,499/yr - 37% off, Best Value): Unlimited members & all 20 modules, Money Leak alerts, Loan Killer, location up to 6, SOS, PDF reports & 100 WiseAI messages/mo.\n• Pro (₹499/mo or ₹3,999/yr): Everything in Family + unlimited vault documents, 300 WiseAI messages, medicine interaction checker, 5 sub-accounts & 24-hour priority support.\n\nAll plans display in INR, USD, EUR, GBP, or AED and cancel anytime via Profile → Subscription.",
+    response: "LifeWise has a permanent Free tier plus three paid plans:\n\n• Free (₹0): 2 family members, 3 modules each, 10 reminders, 7 days history, 1 bill/member, 5 Voice uses & 5 WiseAI messages/month (Zero ads).\n• Starter (₹99/mo or ₹799/yr - 33% off): 4 members, 8 modules, 50 reminders, 3 months history, 1 caregiver, & Autopilot Bounce Shield.\n• Family (₹199/mo or ₹1,499/yr - 37% off, Best Value): Unlimited members & all 24 modules, Money Leak alerts, Loan Killer, location up to 6, SOS, PDF reports & 100 WiseAI messages/mo.\n• Pro (₹499/mo or ₹3,999/yr): Everything in Family + unlimited vault documents, 300 WiseAI messages, medicine interaction checker, 5 sub-accounts & 24-hour priority support.\n\nAll plans display in INR, USD, EUR, GBP, or AED and cancel anytime via Profile → Subscription.",
     followUp: "Would you like the direct Play Store & App Store download links?",
     nextIntent: "download",
-    quickReplies: ["Download the app", "Compare all 22 features", "Is my data safe?"]
+    quickReplies: ["Download the app", "Compare all 24 features", "Is my data safe?"]
   },
 
   // ── Download ──
@@ -176,7 +177,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     response: "WiseAI is your family assistant. Limits: 5 messages/month on Free, 30 on Starter, 100 on Family, 300 on Pro.\n\nAsk questions like:\n• \"What reminders does Papa have this week?\"\n• \"How much spent on food this month?\"\n• \"Mummy ki next appointment kab hai?\"\n• \"Which subscriptions are expiring soon?\"\n\nPrivacy-first: uses your family data securely. Document images are NEVER sent to AI.\nWorks in Hindi and English.",
     followUp: "Want plan limits, or other Family Hub features?",
     nextIntent: "pricing",
-    quickReplies: ["Plan pricing ₹", "Family Hub (22 Modules)", "Is WiseAI private?"]
+    quickReplies: ["Plan pricing ₹", "Family Hub (24 Modules)", "Is WiseAI private?"]
   },
 
   // ── Language Support ──
@@ -350,7 +351,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     response: "LifeWise covers Trips, Life Score, Offline Sync & NRI Care end-to-end! ✈️🌍\n\n🚄 Family Trips (/family-trips): Live lock-screen IndiGo/Air India gate & IRCTC platform countdowns, Apple Wallet boarding passes & per-traveler medicine checklists.\n📊 Life Score (/life-score): Unified 0-100 score, 25 custom sounds, offline queue sync & doctor PDFs.\n🇺🇸🇦🇪 NRI Parent Care (/nri-parents-care): Live INR to USD/GBP/AED/SGD views, biometric Senior Mode & 30-min missed-dose alerts!",
     followUp: "Ready to see plans or download links?",
     nextIntent: "pricing",
-    quickReplies: ["Plan pricing ₹", "Download the app", "All 22 features"]
+    quickReplies: ["Plan pricing ₹", "Download the app", "All 24 features"]
   },
 
   // ── Offline Mode & Company / Disambiguation / Smalltalk ──
@@ -363,7 +364,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     response: "LifeWise: Your Smart Life Assistant (com.lifewise, website https://www.lifewiseee.com) is built by Axoryte Infosoft (Surat, India) for families.\n\n⚠️ Note: LifeWise is India's Family Operating System for medicines, bills, Family Hub & WiseAI, and is NOT affiliated with LifeWise Student Insurance or LifeWise Assurance Company.\n\nOffline reminders work from local device cache and sync cleanly when internet returns.",
     followUp: "Would you like a quick overview of our top features or plan pricing?",
     nextIntent: "features_overview",
-    quickReplies: ["All 22 features", "Plan pricing ₹", "Download the app"]
+    quickReplies: ["All 24 features", "Plan pricing ₹", "Download the app"]
   }
 ];
 

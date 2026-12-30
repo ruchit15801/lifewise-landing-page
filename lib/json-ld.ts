@@ -95,13 +95,13 @@ function subscriptionOffers() {
   });
 
   return [
-    offer("Free", "0", FREE_PLAN.features.join(", "), "Month"),
-    offer("Starter monthly", String(STARTER_PLAN.monthlyInr), STARTER_PLAN.features.join(", "), "Month"),
-    offer("Starter yearly", String(STARTER_PLAN.yearlyInr), STARTER_PLAN.features.join(", "), "Year"),
-    offer("Family monthly", String(FAMILY_PLAN.monthlyInr), FAMILY_PLAN.features.join(", "), "Month"),
-    offer("Family yearly", String(FAMILY_PLAN.yearlyInr), FAMILY_PLAN.features.join(", "), "Year"),
-    offer("Pro monthly", String(PRO_PLAN.monthlyInr), PRO_PLAN.features.join(", "), "Month"),
-    offer("Pro yearly", String(PRO_PLAN.yearlyInr), PRO_PLAN.features.join(", "), "Year")
+    offer("Free", "0", FREE_PLAN.desc, "Month"),
+    offer("Starter monthly", String(STARTER_PLAN.monthlyInr), STARTER_PLAN.desc, "Month"),
+    offer("Starter yearly", String(STARTER_PLAN.yearlyInr), STARTER_PLAN.desc, "Year"),
+    offer("Family monthly", String(FAMILY_PLAN.monthlyInr), FAMILY_PLAN.desc, "Month"),
+    offer("Family yearly", String(FAMILY_PLAN.yearlyInr), FAMILY_PLAN.desc, "Year"),
+    offer("Pro monthly", String(PRO_PLAN.monthlyInr), PRO_PLAN.desc, "Month"),
+    offer("Pro yearly", String(PRO_PLAN.yearlyInr), PRO_PLAN.desc, "Year")
   ];
 }
 
@@ -222,7 +222,7 @@ export function organizationSchema() {
       PLAY_STORE_URL,
       APP_STORE_URL,
       `${SITE_URL}/about`,
-      `${SITE_URL}/contact`,
+      `${SITE_URL}/support`,
       "https://x.com/lifewiseeapp",
       "https://discord.gg/XFzhXWBan",
       "https://www.instagram.com/lifewiseapp/",
@@ -239,7 +239,7 @@ export function localBusinessSchema() {
     "@id": LOCAL_ID,
     name: SITE_NAME,
     legalName: "Axoryte Infosoft",
-    url: `${SITE_URL}/contact`,
+    url: `${SITE_URL}/support`,
     image: `${SITE_URL}/logo.png`,
     telephone: SUPPORT_PHONE,
     email: CONTACT_EMAIL,
@@ -312,7 +312,7 @@ export function softwareApplicationSchema() {
     softwareVersion: "1.0",
     description: `${PLAY_SHORT_DESCRIPTION} ${PLAY_DISAMBIGUATION}`,
     featureList: [
-      "Family Hub with member cards and 20 modules per member",
+      "Family Hub with member cards and 24 modules per member",
       "Family Ledger for shared family money",
       "Consent-based Family Location",
       "Health Monitoring with Apple Health and Health Connect",
@@ -652,17 +652,14 @@ export function featureItemListSchema() {
   };
 }
 
-export function contactPageSchema(path: "/contact" | "/support" = "/contact") {
+export function contactPageSchema(path: "/support" = "/support") {
   const url = `${SITE_URL}${path}`;
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "@id": `${url}#webpage`,
     url,
-    name:
-      path === "/contact"
-        ? "Contact LifeWise & Axoryte Infosoft - India Support"
-        : "LifeWise Support & Contact - India",
+    name: "LifeWise Support & Contact - India",
     description:
       "Contact LifeWise India customer care by email, WhatsApp, or phone for Family Hub, medicine reminders, bills, and billing help.",
     isPartOf: { "@id": WEBSITE_ID },
@@ -735,9 +732,9 @@ export function breadcrumbSchema(
   };
 }
 
-/** Home page - Org/Website already in root layout; avoid duplicates */
+/** Home page - Org/Website already in root layout; bundled as @graph with 4 visible FAQs to minimize inline HTML bloat */
 export function homePageSchemas() {
-  return [
+  const nodes = [
     softwareApplicationSchema(),
     mobileApplicationSchema(),
     iosApplicationSchema(),
@@ -745,12 +742,21 @@ export function homePageSchemas() {
     webPageSchema(),
     definedTermSchema(),
     featureItemListSchema(),
-    faqPageSchema(),
+    faqPageSchema(`${SITE_URL}/#faq`, FAQ_ITEMS.slice(0, 4)),
     howToMedicineSchema(),
     howToBillSchema(),
     localBusinessSchema(),
     breadcrumbSchema([{ name: "Home", path: "/" }])
-  ];
+  ].map((node) => {
+    const rest = { ...(node as Record<string, unknown>) };
+    delete rest["@context"];
+    return rest;
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": nodes
+  };
 }
 
 export function supportPageSchemas() {
@@ -761,17 +767,6 @@ export function supportPageSchemas() {
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Support", path: "/support" }
-    ])
-  ];
-}
-
-export function contactRouteSchemas() {
-  return [
-    contactPageSchema("/contact"),
-    localBusinessSchema(),
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Contact", path: "/contact" }
     ])
   ];
 }

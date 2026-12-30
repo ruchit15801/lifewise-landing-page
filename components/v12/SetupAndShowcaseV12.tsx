@@ -730,7 +730,7 @@ export function ShelfSectionV12() {
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 font-sans text-sm sm:text-base">
             <span>
-              20 modules, one shelf.{" "}
+              24 modules, one shelf.{" "}
               <Link href="/features" className="font-bold text-[#5B3FE4] hover:underline">
                 See every module
               </Link>

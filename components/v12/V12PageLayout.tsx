@@ -141,51 +141,55 @@ export const V12_MODULES: {
   items: { name: string; desc: string; icon: LwIconName; tone: LwIconTone }[];
 }[] = [
   {
-    group: "Care and body",
-    count: "8 modules",
+    group: "Care & Health",
+    count: "9 modules",
     tint: "bg-[#EEEBFF] text-[#5B3FE4]",
     items: [
-      { name: "Medicine Tracking", desc: "Daily reminders and adherence tracking", icon: "pill", tone: "v" },
-      { name: "Medicine Stock Tracker", desc: "Refill reminders and low-stock alerts", icon: "med", tone: "a" },
-      { name: "Doctor Appointments", desc: "Appointment reminders and follow-ups", icon: "pulse", tone: "r" },
-      { name: "Health Monitoring", desc: "Vitals, fitness sync and wearable sources", icon: "pulse", tone: "g" },
-      { name: "Emergency SOS", desc: "Missed-medicine and SOS alerts", icon: "sos", tone: "r" },
-      { name: "Diet and Meal Planning", desc: "Meal reminders and diet schedules", icon: "food", tone: "a" },
-      { name: "Fitness Tracking", desc: "Workout schedule and streak tracking", icon: "gym", tone: "b" },
-      { name: "Mental Health and Wellness", desc: "Wellness routines and check-ins", icon: "heart", tone: "r" }
+      { name: "Medicine Tracking", desc: "Daily medicine reminders & adherence tracking", icon: "pill", tone: "v" },
+      { name: "Medication Stock", desc: "Refill reminders & low-stock alerts", icon: "med", tone: "a" },
+      { name: "Doctor Appointments", desc: "Live hospital search, auto-fill, booking handoff & follow-ups", icon: "cal", tone: "r" },
+      { name: "Health Monitoring", desc: "Blood pressure, blood sugar & weight readings", icon: "pulse", tone: "g" },
+      { name: "Doctors & Nearby Care", desc: "Nearby doctors, 24×7 hospitals, fees, hours & AI health triage", icon: "care", tone: "b" },
+      { name: "Emergency Hub (SOS)", desc: "SOS circle, Medical ID & missed-medicine alerts", icon: "sos", tone: "r" },
+      { name: "Diet & Food", desc: "Meal reminders & diet schedules", icon: "food", tone: "a" },
+      { name: "Fitness Tracking", desc: "Workout schedule & streak tracking", icon: "gym", tone: "b" },
+      { name: "Mental Health & Wellness", desc: "Mood logs & self-care reminders", icon: "heart", tone: "r" }
     ]
   },
   {
-    group: "Money and papers",
+    group: "Money & Essentials",
     count: "5 modules",
     tint: "bg-[#FFEBD9] text-[#9A3412]",
     items: [
-      { name: "Bill Management", desc: "Track what still needs paying, and when", icon: "receipt", tone: "a" },
-      { name: "Insurance", desc: "Policies, renewals and a hospital Quick Card", icon: "shield", tone: "b" },
-      { name: "Subscription Tracking", desc: "Recurring plans and renewal dates", icon: "trend", tone: "v" },
-      { name: "Family Ledger", desc: "Who paid, what for and who it was for", icon: "wallet", tone: "g" },
-      { name: "Important Documents", desc: "An encrypted vault with expiry alerts", icon: "lock", tone: "v" }
+      { name: "Bill Management", desc: "Electricity, medical, utility & insurance bills + Official Bill Pay", icon: "receipt", tone: "a" },
+      { name: "Subscription Tracking", desc: "OTT subscriptions & renewal alerts", icon: "trend", tone: "v" },
+      { name: "Family Money", desc: "Shared khata, expense splits & settlements", icon: "wallet", tone: "g" },
+      { name: "Insurance & Documents", desc: "Coverage glance, Quick Cards & documents", icon: "shield", tone: "b" },
+      { name: "Digital Keys", desc: "Wi-Fi passwords, gate codes & household secrets", icon: "key", tone: "a" }
     ]
   },
   {
-    group: "Daily life",
-    count: "5 modules",
+    group: "Daily Life & Productivity",
+    count: "7 modules",
     tint: "bg-[#DCF7EC] text-[#065F46]",
     items: [
-      { name: "Daily Routine", desc: "Routines and tasks that repeat", icon: "cal", tone: "b" },
-      { name: "Call and Check-in", desc: "A simple prompt to stay in touch", icon: "bell", tone: "a" },
-      { name: "Travel and Visits", desc: "Trips, checklists and countdowns", icon: "cal", tone: "g" },
-      { name: "Study and Education", desc: "Study plans and school tasks", icon: "book", tone: "v" },
-      { name: "Custom", desc: "Anything else your family needs", icon: "spark", tone: "r" }
+      { name: "Daily Routine", desc: "Wake-up, sleep & walking schedules", icon: "clock", tone: "b" },
+      { name: "Reminder Tasks", desc: "Daily tasks, voice reminders & custom reminders", icon: "check", tone: "g" },
+      { name: "Call & Check-in", desc: "Phone, video & WhatsApp check-in reminders", icon: "bell", tone: "a" },
+      { name: "Work & Shifts", desc: "Clock in/out at job site, work hours & CSV export", icon: "brief", tone: "v" },
+      { name: "Travel & Visits", desc: "Trips, family visits & travel readiness", icon: "globe", tone: "g" },
+      { name: "Study & Education", desc: "Homework, exams & study schedule", icon: "book", tone: "v" },
+      { name: "Custom Feature", desc: "Custom user-defined tracker for any extra household need", icon: "spark", tone: "r" }
     ]
   },
   {
-    group: "Home and movement",
-    count: "2 modules",
+    group: "Home & Safety",
+    count: "3 modules",
     tint: "bg-[#E2ECFF] text-[#1D4ED8]",
     items: [
-      { name: "Vehicle Management", desc: "Cars, bikes, RC, insurance, PUC and papers", icon: "car", tone: "a" },
-      { name: "Home Maintenance", desc: "AMC, appliance and service reminders", icon: "home", tone: "b" }
+      { name: "Assets & Vehicles", desc: "Cars, bikes, RC, insurance, PUC & vehicle documents", icon: "car", tone: "a" },
+      { name: "Home Maintenance", desc: "AMC, appliance & home service reminders", icon: "home", tone: "b" },
+      { name: "Family Location", desc: "Live map, day story, safe places & arrival reminders", icon: "pin", tone: "v" }
     ]
   }
 ];
@@ -243,7 +247,7 @@ export const V12_USE_CASES = [
 
 export const V12_GLOSSARY = [
   ["Family Hub", "The screen where every family member gets their own card with their own medicines, bills, health data and documents. Reminders, insights and WiseAI all pull from it."],
-  ["Module", "One of the 20 per-member areas LifeWise can track, such as Medicine Tracking, Bill Management or Vehicle Management. You switch on only what applies to each person."],
+  ["Module", "One of the 24 per-member areas LifeWise can track, such as Medicine Tracking, Doctors & Nearby Care, Digital Keys, Work & Shifts, or Assets & Vehicles. You switch on only what applies to each person."],
   ["Caregiver", "A family member connected to another member's card. Caregivers receive the same reminders and alerts, and marking something done updates it for everyone."],
   ["Family Ledger", "The family money module that records who paid, what was spent, who it was for, contributions and optional balances."],
   ["Safe to Spend Today", "The daily amount Autopilot calculates after locking savings, EMIs, rent, bills, credit cards, SIPs and recurring cash costs, divided by the days left in the month."],

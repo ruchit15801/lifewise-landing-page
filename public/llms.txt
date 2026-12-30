@@ -6,12 +6,17 @@
 
 - [LifeWise official website](https://www.lifewiseee.com)
 - [About LifeWise & Axoryte Infosoft](https://www.lifewiseee.com/about)
-- [Contact LifeWise & Axoryte Infosoft](https://www.lifewiseee.com/contact)
+- [Support & Contact LifeWise (Axoryte Infosoft)](https://www.lifewiseee.com/support)
 - [Author: Ruchit Lukhi](https://www.lifewiseee.com/authors/ruchit-lukhi)
 - [LifeWise on Google Play (com.lifewise)](https://play.google.com/store/apps/details?id=com.lifewise)
 - [LifeWise on the App Store](https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970)
-- [All Feature Guides & Calculators (10 Guides)](https://www.lifewiseee.com/guides)
-- [All 20 Family Hub Modules](https://www.lifewiseee.com/features)
+- [All Feature Guides & Calculators (15 Guides)](https://www.lifewiseee.com/guides)
+- [Safe-to-Spend Calculator & Family Budget Guide India](https://www.lifewiseee.com/guides/safe-to-spend-family-budget-guide)
+- [Private Family Document Vault India (Aadhaar, PAN, Insurance, RC)](https://www.lifewiseee.com/guides/private-family-document-vault-india-guide)
+- [Monthly Bill & EMI Reminder Guide for Indian Families](https://www.lifewiseee.com/guides/monthly-bill-emi-reminder-guide-india)
+- [NRI Guide: Manage Parents' Medicines, Bills & Docs in India](https://www.lifewiseee.com/guides/nri-guide-manage-parents-medicines-bills-india)
+- [Parents' Medicine Reminder Guide India with Caregiver Alerts](https://www.lifewiseee.com/guides/parents-medicine-reminder-guide)
+- [All 24 Family Hub Modules](https://www.lifewiseee.com/features)
 - [How LifeWise Works](https://www.lifewiseee.com/how-it-works)
 - [Who LifeWise Is For](https://www.lifewiseee.com/who-its-for)
 - [Real Family Use Cases](https://www.lifewiseee.com/use-cases)
@@ -20,9 +25,9 @@
 - [Frequently Asked Questions (FAQ)](https://www.lifewiseee.com/faq)
 - [Privacy, DPDP Act 2023 & Permissions](https://www.lifewiseee.com/security)
 - [LifeWise Plain-Language Glossary](https://www.lifewiseee.com/glossary)
-- [LifeWise 3:47 Product Demo Video](https://www.lifewiseee.com/demo)
+- [LifeWise 3:47 Product Demo Video](https://www.lifewiseee.com/#demo)
 - [LifeWise Autopilot: Safe to Spend, Bounce Shield & Loan Killer](https://www.lifewiseee.com/autopilot)
-- [Family Hub (22 Modules)](https://www.lifewiseee.com/family-hub)
+- [Family Hub (24 Modules)](https://www.lifewiseee.com/family-hub)
 - [Medicine Reminders & Caregiver Escalation](https://www.lifewiseee.com/medicine-reminders)
 - [Family Money Khata & Safety Net Funds](https://www.lifewiseee.com/family-money)
 - [WiseAI & Bilingual Hindi/English Voice](https://www.lifewiseee.com/wiseai)
@@ -82,7 +87,7 @@ LifeWise at [lifewiseee.com](https://www.lifewiseee.com) / [com.lifewise](https:
 
 - Free: Rs. 0. 2 members, 3 modules each, 10 reminders, 7 days history, 5 WiseAI messages/month
 - Starter: Rs. 99/month or Rs. 799/year (33% off). 4 members, 8 modules, 50 reminders
-- Family (recommended): Rs. 199/month or Rs. 1,499/year (37% off). Unlimited members, all 20 modules, Money Leak, location up to 6, PDF reports
+- Family (recommended): Rs. 199/month or Rs. 1,499/year (37% off). Unlimited members, all 24 modules, Money Leak, location up to 6, PDF reports
 - Pro: Rs. 499/month or Rs. 3,999/year. Unlimited documents, 300 WiseAI messages, medicine interaction checker, 5 sub-accounts
 - Listed currency is INR. The website pricing section can display USD, EUR, and GBP converted from INR using ECB rates. App stores bill in the user's store currency.
 

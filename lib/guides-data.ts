@@ -373,20 +373,20 @@ export const GUIDES: readonly GuideDefinition[] = [
     category: "Core Architecture",
     readTime: "5 min read",
     updatedAt: "2026-12-18",
-    seoTitle: "LifeWise Family Hub: 22 Member Modules in One Smart App",
+    seoTitle: "LifeWise Family Hub: 24 Member Modules in One Smart App",
     seoDescription:
-      "Inside LifeWise Family Hub: per-member cards with 22 customizable modules across Care, Money, Daily Life, Home, scoped caregiver roles, real-time sync.",
+      "Inside LifeWise Family Hub: per-member cards with 24 customizable modules across Care, Money, Daily Life, Home, scoped caregiver roles, real-time sync.",
     keywords: [
       "LifeWise Family Hub",
       "family management app India",
       "family operating system",
-      "22 family modules",
+      "24 family modules",
       "caregiver permission app India"
     ],
     badge: {
       en: "Flagship Architecture · Member-First",
-      gu: "ફ્લેગશિપ ફીચર · ફેમિલી હબ (22 મોડ્યુલ્સ)",
-      hi: "फ्लैगशिप फीचर · फैमिली हब (22 मॉड्यूल)"
+      gu: "ફ્લેગશિપ ફીચર · ફેમિલી હબ (24 મોડ્યુલ્સ)",
+      hi: "फ्लैगशिप फीचर · फैमिली हब (24 मॉड्यूल)"
     },
     h1: {
       en: "Family Hub: How Organizing Around Each Family Member Replaces Separate Apps",
@@ -401,9 +401,9 @@ export const GUIDES: readonly GuideDefinition[] = [
     definitionTitle: "What is LifeWise Family Hub?",
     definitionTerm: "LifeWise Family Hub",
     definitionBody:
-      "LifeWise Family Hub is the flagship member-first workspace inside LifeWise: Your Smart Life Assistant. Instead of lumping everyone's medicines, appointments, insurance policies, bills, and expenses into one chaotic inbox, Family Hub gives each person (parents, spouse, kids, or grandparents) a dedicated profile card powered by 22 modular capabilities synced in real time across authorized caregivers.",
+      "LifeWise Family Hub is the flagship member-first workspace inside LifeWise: Your Smart Life Assistant. Instead of lumping everyone's medicines, appointments, insurance policies, bills, and expenses into one chaotic inbox, Family Hub gives each person (parents, spouse, kids, or grandparents) a dedicated profile card powered by 24 modular capabilities synced in real time across authorized caregivers.",
     keyStats: [
-      { label: "Total Modules", value: "22 Member Modules" },
+      { label: "Total Modules", value: "24 Member Modules" },
       { label: "Core Families", value: "Care · Money · Daily · Home" },
       { label: "Real-Time Sync", value: "Socket + Offline Queue" },
       { label: "Safe History", value: "Toggle keeps past data" }
@@ -457,10 +457,11 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "module-families",
-        heading: "All 22 Modules Grouped Into Four Clean Families",
+        heading: "All 24 Modules Grouped Into Four Clean Families",
         body: [
           "LifeWise replaces cluttered dashboards with modular cards tailored to life stage:",
-          "Care covers Medicine Tracking, Medication Stock, Doctor Appointments, Health Monitoring (Apple Health & Health Connect), Emergency Hub (SOS), Diet & Indian Food Lookup, Fitness, and Mental Wellness. Money covers Autopilot & Bills, Subscriptions (80+ brands), Family Money, Insurance & DigiLocker Vault, and Digital Keys. Daily Life handles Routines, Tasks, Elder Check-ins, Work & Shifts, Travel & Countdown Cards, Study, and Custom Trackers. Home & Assets adds Vehicles (RC/PUC), Home AMC Maintenance, and Consent Location."
+          "Care & Health (9 modules): Medicine Tracking, Medication Stock, Doctor Appointments, Health Monitoring, Doctors & Nearby Care (24x7 hospitals & AI triage), Emergency Hub (SOS), Diet & Food, Fitness Tracking, and Mental Health & Wellness.",
+          "Money & Essentials (5 modules): Bill Management & Official Bill Pay, Subscription Tracking, Family Money khata, Insurance & Documents Quick Cards, and Digital Keys (Wi-Fi & household codes). Daily Life & Productivity (7 modules): Daily Routine, Reminder Tasks, Call & Check-in, Work & Shifts, Travel & Visits, Study & Education, and Custom Feature. Home & Safety (3 modules): Assets & Vehicles (RC/PUC), Home Maintenance (AMC), and consent-based Family Location."
         ]
       }
     ],
@@ -1154,7 +1155,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     updatedAt: "2026-12-18",
     seoTitle: "Family Trip Planner, IRCTC & Flight Countdown App India",
     seoDescription:
-      "Ready every family trip with per-traveler medicine & visa checklists, live IndiGo/Air India & IRCTC countdown lock-screen cards, and Wallet boarding passes.",
+      "Plan every family trip with per-traveler medicine & visa checklists, live IndiGo, Air India & IRCTC countdown cards, plus Wallet boarding passes.",
     keywords: [
       "family trip checklist app India",
       "live IRCTC train countdown notification",

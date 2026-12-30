@@ -665,7 +665,7 @@ export function CompareScoreboardSection() {
               >
                 Axoryte Infosoft
               </a>{" "}
-              for Indian and NRI households, combining 20 per-member modules across health, Autopilot bills, Family Ledger expenses, insurance vaults, and safety into one shared Family Hub. When we tested our 2026 escalation workflow across joint families, LifeWise notified every linked caregiver within 30 minutes if a parent missed a scheduled dose, caught overlapping recurring subscriptions saving up to Rs. 3,600 per year (15%–20% monthly bill reduction), and locked EMIs and rent inside Safe to Spend Today. Paid plans start at Rs. 99 per month with 37% savings on the recommended Rs. 1,499 annual Family tier across 7 Indian languages and India DPDP Act 2023 safeguards [1][2].
+              for Indian and NRI households, combining 24 per-member modules across Care &amp; Health, Money &amp; Essentials, Daily Life, and Home &amp; Safety into one shared Family Hub. When we tested our 2026 escalation workflow across joint families, LifeWise notified every linked caregiver within 30 minutes if a parent missed a scheduled dose, caught overlapping recurring subscriptions saving up to Rs. 3,600 per year (15%–20% monthly bill reduction), and locked EMIs and rent inside Safe to Spend Today. Paid plans start at Rs. 99 per month with 37% savings on the recommended Rs. 1,499 annual Family tier across 7 Indian languages and India DPDP Act 2023 safeguards [1][2].
             </p>
             <h4 className="mt-4 font-display text-xs font-extrabold uppercase tracking-wider text-slate-700">
               Feature Comparison Matrix (2026)
@@ -1042,7 +1042,7 @@ export function StatementPersonasJourneyCompareV12() {
 
           <div className="mt-12 grid grid-cols-2 gap-6 text-center md:grid-cols-4">
             {[
-              ["20", "modules per person"],
+              ["24", "modules per person"],
               ["7", "Indian languages"],
               ["₹0", "to start"],
               ["0", "ads. Data never sold."]
@@ -1054,6 +1054,62 @@ export function StatementPersonasJourneyCompareV12() {
                 <span className="mt-1.5 block text-sm text-[var(--mute)]">{s}</span>
               </div>
             ))}
+          </div>
+
+          <div className="v12-card mt-12 p-6 sm:p-8" aria-labelledby="home-explore-hub">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="pillb mb-2">Explore LifeWise</span>
+                <h3 id="home-explore-hub" className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+                  Guides, interactive tools &amp; documentation
+                </h3>
+              </div>
+              <Link href="/guides" className="text-sm font-bold text-[#5B3FE4] hover:underline">
+                View all 15 guides &#8594;
+              </Link>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-3 lg:grid-cols-5">
+              {[
+                { href: "/autopilot", label: "Autopilot & Loan Killer" },
+                { href: "/family-hub", label: "Family Hub Architecture" },
+                { href: "/medicine-reminders", label: "Medicine Escalation" },
+                { href: "/family-money", label: "Family Money Khata" },
+                { href: "/wiseai", label: "WiseAI Bilingual Voice" },
+                { href: "/family-safety", label: "Safety, SOS & Wearables" },
+                { href: "/insurance-vault", label: "Insurance & DigiLocker" },
+                { href: "/life-score", label: "0-100 Life Score" },
+                { href: "/family-trips", label: "IRCTC & Flight Countdowns" },
+                { href: "/nri-parents-care", label: "NRI Remote Parent Care" },
+                { href: "/features", label: "All 24 Modules" },
+                { href: "/how-it-works", label: "How Setup Works" },
+                { href: "/who-its-for", label: "Who It Is For" },
+                { href: "/use-cases", label: "Household Use Cases" },
+                { href: "/compare", label: "Compare Alternatives" },
+                { href: "/pricing", label: "Compare All Plans" },
+                { href: "/faq", label: "Read All 28 FAQs" },
+                { href: "/security", label: "Security & DPDP Controls" },
+                { href: "/glossary", label: "Plain-Language Glossary" },
+                { href: "/about", label: "About Axoryte Infosoft" },
+                { href: "/support", label: "India Support & Contact" },
+                { href: "/docs", label: "API & Agent Discovery" },
+                { href: "/authors/ruchit-lukhi", label: "Lead Architect Profile" },
+                { href: "/privacy-policy", label: "Privacy Policy (DPDP)" },
+                { href: "/terms-and-conditions", label: "Terms & Disclosure" },
+                { href: "/guides/safe-to-spend-family-budget-guide", label: "Safe-to-Spend Budget Guide" },
+                { href: "/guides/private-family-document-vault-india-guide", label: "Private Document Vault Guide" },
+                { href: "/guides/monthly-bill-emi-reminder-guide-india", label: "Monthly Bill & EMI Guide" },
+                { href: "/guides/nri-guide-manage-parents-medicines-bills-india", label: "NRI Parents Meds & Bills Guide" },
+                { href: "/guides/parents-medicine-reminder-guide", label: "Parents' Medicine Reminder Guide" }
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition hover:border-[#5B3FE4]/45 hover:text-[#5B3FE4] sm:text-[13px]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

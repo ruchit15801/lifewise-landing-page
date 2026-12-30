@@ -13,7 +13,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const TITLE = "LifeWise Security & Privacy: What We Collect & Why";
 const DESC =
-  "Consent-based location, zero ads, no data sales, encrypted vault isolation and in-app account deletion under India DPDP Act 2023.";
+  "Consent-based location sharing, zero ads, no data sales, encrypted vault isolation, and instant in-app account deletion under the India DPDP Act 2023.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -127,6 +127,78 @@ export default function SecurityPage() {
                 </Link>
                 .
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-10 sm:py-14">
+          <div className="v12-wrap max-w-[1000px]">
+            <div className="v12-card p-6 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
+                DPDP Data Fiduciary Architecture &amp; Per-Module Consent Controls
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--mute)] sm:text-base">
+                Household software fails when family convenience turns into surveillance or data brokerage. LifeWise is architected by Axoryte Infosoft under the principles of the India Digital Personal Data Protection (DPDP) Act 2023: minimal collection, purpose-bound access, explicit family role isolation, zero ad SDKs, and zero third-party data monetization.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-[var(--mute)]">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Isolated Encrypted Vault &amp; Private WiseAI Context
+                  </h3>
+                  <p className="mt-1.5">
+                    Prescriptions, PAN/Aadhaar PDFs, insurance certificates, and land records live in encrypted object storage isolated to your household keyspace. WiseAI only answers questions using structured text summaries and reminder states; uploaded document images and PDF attachments are never transmitted to AI model prompts.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Consent-First Safety &amp; Temporary Trip Location
+                  </h3>
+                  <p className="mt-1.5">
+                    Senior Mode check-ins and Family Trips never enable silent continuous background tracking. Members explicitly initiate trip sharing or press SOS when assistance is needed, preserving both personal dignity and mobile battery health.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    On-Device Finance Parsing &amp; Confirmation Prompts
+                  </h3>
+                  <p className="mt-1.5">
+                    When enabled on Android for Autopilot Safe to Spend and Smart Bounce Shield, bank balance and bill alert cues stay user-approved via Yes, Edit, or Ignore prompts. LifeWise never initiates autonomous bank transfers; UPI links hand off cleanly to GPay or your installed UPI app.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Portable Exports &amp; Irreversible Account Deletion
+                  </h3>
+                  <p className="mt-1.5">
+                    Families own their ledger, medicine logs, and vault records at every stage. Delete an account directly inside app settings or submit a verified erasure request via Support to purge primary household records and caregiver links promptly.
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-slate-200/80 bg-indigo-50/50 p-4 text-sm leading-relaxed text-[var(--mute)]">
+                <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                  Security Governance &amp; Zero-Ad Guarantee
+                </h3>
+                <p className="mt-1.5">
+                  LifeWise is funded strictly by transparent Google Play and Apple App Store subscriptions rather than affiliate loan brokerages or behavioral advertising networks. We never sell family health histories, medicine adherence trends, or household salary insights to insurers or marketers.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
+                <Link href="/privacy-policy" className="hover:underline">
+                  Full Privacy Policy
+                </Link>
+                <Link href="/terms-and-conditions" className="hover:underline">
+                  Terms &amp; Conditions
+                </Link>
+                <Link href="/support" className="hover:underline">
+                  Contact Privacy Team
+                </Link>
+                <Link href="/guides/wise-ai" className="hover:underline">
+                  WiseAI Data Rules
+                </Link>
+                <Link href="/faq" className="hover:underline">
+                  Security FAQs
+                </Link>
+              </div>
             </div>
           </div>
         </section>

@@ -70,7 +70,7 @@ export function RankingSection() {
                 Engineering Team in India.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {["Family Hub (22 Modules)", "Autopilot & Loan Killer", "Health Sync", "WiseAI"].map((tag) => (
+                {["Family Hub (24 Modules)", "Autopilot & Loan Killer", "Health Sync", "WiseAI"].map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-900/60 dark:text-slate-200"

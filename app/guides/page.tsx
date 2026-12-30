@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { GuidesHubClient } from "@/components/GuidesHubClient";
 import { JsonLd } from "@/components/JsonLd";
 import { GUIDES } from "@/lib/guides-data";
+import { EDITORIAL_GUIDES } from "@/lib/editorial-guides";
 import { breadcrumbSchema, ORG_ID, WEBSITE_ID } from "@/lib/json-ld";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const HUB_TITLE = "LifeWise Guides: Autopilot, Family Hub & Feature Deep-Dives";
 const HUB_DESC =
-  "Explore 10 LifeWise guides: Autopilot Loan Killer, Family Hub, Vault, Life Score, Medicine Alerts, Trips & NRI Care with calculators in EN, Hindi & Gujarati.";
+  "Explore 15 LifeWise guides: Autopilot Loan Killer, Family Hub, Vault, Life Score, Medicine Alerts, Trips & NRI Care with live calculators in EN/HI/GU.";
 
 export const metadata: Metadata = {
   title: { absolute: HUB_TITLE },
@@ -38,12 +39,20 @@ export default function GuidesHubPage() {
       about: { "@id": ORG_ID },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: GUIDES.map((g, idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          name: g.definitionTerm,
-          url: `${SITE_URL}${g.path}`
-        }))
+        itemListElement: [
+          ...GUIDES.map((g, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: g.definitionTerm,
+            url: `${SITE_URL}${g.path}`
+          })),
+          ...EDITORIAL_GUIDES.map((eg, idx) => ({
+            "@type": "ListItem",
+            position: GUIDES.length + idx + 1,
+            name: eg.quickTerm,
+            url: `${SITE_URL}${eg.path}`
+          }))
+        ]
       }
     },
     breadcrumbSchema([

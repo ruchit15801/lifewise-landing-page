@@ -8,7 +8,7 @@ import {
   Mic, Camera, Zap, CreditCard, Globe, Users, Lock, Activity,
   TrendingUp, CheckCircle2, ChevronRight, Sparkles, Timer,
   RefreshCw, BatteryMedium, Navigation, AlertTriangle, PiggyBank,
-  QrCode, BarChart3, Star, Info, Play, CheckSquare, Clock, ArrowRight
+  QrCode, BarChart3, Star, Info, Play, CheckSquare, Clock, ArrowRight, Stethoscope
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -99,58 +99,64 @@ const GROUP_PILL: Record<ModuleGroup, string> = {
 const MODS: Mod[] = [
   // ── Care ──────────────────────────────────────────────────────────────────
   {
-    key: "medicines", label: "Medicines", group: "Care", icon: Pill,
+    key: "medicines", label: "Medicine Tracking", group: "Care", icon: Pill,
     iconBg: "bg-violet-50 dark:bg-violet-500/10", iconBorder: "border-violet-200 dark:border-violet-500/20", iconColor: "text-violet-600 dark:text-violet-400",
-    tagline: "Dose schedule + caregiver mark-done",
+    tagline: "Daily medicine reminders & adherence tracking",
     exampleUI: <MiniTask title="Metformin 500mg" subtitle="8:00 PM" member="Papa" initials="P" color="bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400" done={true} />
   },
   {
-    key: "stock", label: "Med Stock", group: "Care", icon: Activity,
+    key: "stock", label: "Medication Stock", group: "Care", icon: Activity,
     iconBg: "bg-rose-50 dark:bg-rose-500/10", iconBorder: "border-rose-200 dark:border-rose-500/20", iconColor: "text-rose-600 dark:text-rose-400",
-    tagline: "Low-stock alerts → pharmacy deep links",
+    tagline: "Refill reminders & low-stock alerts",
     exampleUI: <MiniAlert title="Metformin Low" desc="Only 5 tablets left." icon={Activity} color="text-rose-600" bg="bg-rose-100 dark:bg-rose-500/20" pulse action="Refill from Apollo 1mg" />
   },
   {
-    key: "appointments", label: "Appointments", group: "Care", icon: CalendarClock,
+    key: "appointments", label: "Doctor Appointments", group: "Care", icon: CalendarClock,
     iconBg: "bg-sky-50 dark:bg-sky-500/10", iconBorder: "border-sky-200 dark:border-sky-500/20", iconColor: "text-sky-600 dark:text-sky-400",
-    tagline: "Doctor visits, follow-ups & reminders",
+    tagline: "Hospital/city search, booking handoff & follow-ups",
     exampleUI: <MiniTask title="Cardio Checkup" subtitle="Tomorrow, 10:00 AM" member="Mummy" initials="M" color="bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400" />
   },
   {
-    key: "health", label: "Health", group: "Care", icon: HeartPulse,
+    key: "health", label: "Health Monitoring", group: "Care", icon: HeartPulse,
     iconBg: "bg-emerald-50 dark:bg-emerald-500/10", iconBorder: "border-emerald-200 dark:border-emerald-500/20", iconColor: "text-emerald-600 dark:text-emerald-400",
-    tagline: "Vitals + Apple Health / Health Connect sync",
+    tagline: "Blood pressure, blood sugar & weight readings",
     exampleUI: <MiniDataCard topL="Apple Watch" topR="Just now" main="72 bpm" sub="Resting Heart Rate" icon={HeartPulse} color="text-emerald-500" />
   },
   {
-    key: "emergency", label: "Emergency", group: "Care", icon: ShieldCheck,
+    key: "nearbyCare", label: "Doctors & Nearby Care", group: "Care", icon: Stethoscope,
+    iconBg: "bg-cyan-50 dark:bg-cyan-500/10", iconBorder: "border-cyan-200 dark:border-cyan-500/20", iconColor: "text-cyan-700 dark:text-cyan-400",
+    tagline: "Nearby doctors, 24×7 hospitals, fees & AI health triage",
+    exampleUI: <MiniAlert title="24×7 Hospital · 1.2 km" desc="Cardiology & Emergency Open Now · ₹500 consult" icon={Stethoscope} color="text-cyan-700" bg="bg-cyan-100 dark:bg-cyan-500/20" action="Open AI Health Triage" />
+  },
+  {
+    key: "emergency", label: "Emergency Hub (SOS)", group: "Care", icon: ShieldCheck,
     iconBg: "bg-red-50 dark:bg-red-500/10", iconBorder: "border-red-200 dark:border-red-500/20", iconColor: "text-red-600 dark:text-red-400",
-    tagline: "SOS circle, Medical ID (never paywalled)",
+    tagline: "SOS circle, Medical ID & missed-medicine alerts",
     exampleUI: <MiniAlert title="Possible Crash Detected" desc="High-speed impact registered." icon={AlertTriangle} color="text-red-600" bg="bg-red-100 dark:bg-red-500/20" pulse action="Slide to send SOS" />
   },
   {
     key: "diet", label: "Diet & Food", group: "Care", icon: UtensilsCrossed,
     iconBg: "bg-orange-50 dark:bg-orange-500/10", iconBorder: "border-orange-200 dark:border-orange-500/20", iconColor: "text-orange-600 dark:text-orange-400",
-    tagline: "Meal logging + offline kcal lookup",
+    tagline: "Meal reminders & diet schedules",
     exampleUI: <MiniDataCard topL="Breakfast" topR="Mummy" main="Poha 🍲" sub="~180 kcal logged" icon={UtensilsCrossed} color="text-orange-500" />
   },
   {
-    key: "fitness", label: "Fitness", group: "Care", icon: Dumbbell,
+    key: "fitness", label: "Fitness Tracking", group: "Care", icon: Dumbbell,
     iconBg: "bg-lime-50 dark:bg-lime-500/10", iconBorder: "border-lime-200 dark:border-lime-500/20", iconColor: "text-lime-600 dark:text-lime-400",
-    tagline: "Workouts, streaks & automation nudges",
+    tagline: "Workout schedule & streak tracking",
     exampleUI: <MiniAlert title="Streak Lost" desc="No workout in 5 days for Aarav." icon={Dumbbell} color="text-lime-600" bg="bg-lime-100 dark:bg-lime-500/20" action="Send a Nudge" />
   },
   {
-    key: "wellness", label: "Wellness", group: "Care", icon: Brain,
+    key: "wellness", label: "Mental Health & Wellness", group: "Care", icon: Brain,
     iconBg: "bg-fuchsia-50 dark:bg-fuchsia-500/10", iconBorder: "border-fuchsia-200 dark:border-fuchsia-500/20", iconColor: "text-fuchsia-600 dark:text-fuchsia-400",
-    tagline: "Mood tracking + self-care reminders",
+    tagline: "Mood logs & self-care reminders",
     exampleUI: <MiniAlert title="Daily Check-in" desc="How are you feeling today?" icon={Brain} color="text-fuchsia-600" bg="bg-fuchsia-100 dark:bg-fuchsia-500/20" action="Log Mood 😊" />
   },
   // ── Money ─────────────────────────────────────────────────────────────────
   {
-    key: "bills", label: "Bills", group: "Money", icon: Receipt,
+    key: "bills", label: "Bill Management", group: "Money", icon: Receipt,
     iconBg: "bg-amber-50 dark:bg-amber-500/10", iconBorder: "border-amber-200 dark:border-amber-500/20", iconColor: "text-amber-600 dark:text-amber-400",
-    tagline: "Due bills, separate from Family Money",
+    tagline: "Electricity, medical, utility bills + Official Bill Pay",
     exampleUI: (
       <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-white p-2.5 shadow-sm dark:border-slate-700/50 dark:bg-slate-800">
         <div>
@@ -183,9 +189,9 @@ const MODS: Mod[] = [
     )
   },
   {
-    key: "insurance", label: "Insurance & Docs", group: "Money", icon: FileText,
+    key: "insurance", label: "Insurance & Documents", group: "Money", icon: FileText,
     iconBg: "bg-blue-50 dark:bg-blue-500/10", iconBorder: "border-blue-200 dark:border-blue-500/20", iconColor: "text-blue-600 dark:text-blue-400",
-    tagline: "Vault + Quick Card + family coverage glance",
+    tagline: "Coverage glance, Quick Cards & documents",
     exampleUI: <MiniAlert title="Mom's Health Insurance" desc="Policy expires in 30 days." icon={ShieldCheck} color="text-blue-600" bg="bg-blue-100 dark:bg-blue-500/20" action="Renew Policy" />
   },
   {
@@ -215,15 +221,15 @@ const MODS: Mod[] = [
     )
   },
   {
-    key: "tasks", label: "Tasks", group: "Daily", icon: CheckSquare,
+    key: "tasks", label: "Reminder Tasks", group: "Daily", icon: CheckSquare,
     iconBg: "bg-green-50 dark:bg-green-500/10", iconBorder: "border-green-200 dark:border-green-500/20", iconColor: "text-green-600 dark:text-green-400",
-    tagline: "Custom tasks + reminders across modules",
+    tagline: "Daily tasks, voice reminders & custom reminders",
     exampleUI: <MiniTask title="School Report Card" subtitle="Due 10th · 9:00 AM" member="Aarav" initials="A" color="bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400" />
   },
   {
-    key: "checkin", label: "Check-in", group: "Daily", icon: Bell,
+    key: "checkin", label: "Call & Check-in", group: "Daily", icon: Bell,
     iconBg: "bg-pink-50 dark:bg-pink-500/10", iconBorder: "border-pink-200 dark:border-pink-500/20", iconColor: "text-pink-600 dark:text-pink-400",
-    tagline: "I'm OK tap + scheduled call reminders",
+    tagline: "Phone, video & WhatsApp check-in reminders",
     exampleUI: (
       <div className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-pink-500 p-2 text-white shadow-sm">
         <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 font-bold text-[10px]">M</div>
@@ -247,22 +253,28 @@ const MODS: Mod[] = [
     exampleUI: <MiniDataCard topL="Dubai Trip" topR="Oct 10" main="IndiGo 6E 204" sub="Visa: Ready ✅" icon={Plane} color="text-violet-500" />
   },
   {
-    key: "study", label: "Study", group: "Daily", icon: BookOpen,
+    key: "study", label: "Study & Education", group: "Daily", icon: BookOpen,
     iconBg: "bg-blue-50 dark:bg-blue-500/10", iconBorder: "border-blue-200 dark:border-blue-500/20", iconColor: "text-blue-600 dark:text-blue-400",
-    tagline: "Homework, exams & education deadlines",
+    tagline: "Homework, exams & study schedule",
     exampleUI: <MiniTask title="Math Final Exam" subtitle="In 3 days" member="Aarav" initials="A" color="bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400" />
+  },
+  {
+    key: "custom", label: "Custom Feature", group: "Daily", icon: Sparkles,
+    iconBg: "bg-amber-50 dark:bg-amber-500/10", iconBorder: "border-amber-200 dark:border-amber-500/20", iconColor: "text-amber-600 dark:text-amber-400",
+    tagline: "Custom user-defined tracker for any household need",
+    exampleUI: <MiniTask title="Water Filter Cartridge" subtitle="Custom Tracker · Every 6 mo" member="Home" initials="C" color="bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-400" />
   },
   // ── Home ──────────────────────────────────────────────────────────────────
   {
-    key: "vehicles", label: "Vehicles", group: "Home", icon: Car,
+    key: "vehicles", label: "Assets & Vehicles", group: "Home", icon: Car,
     iconBg: "bg-orange-50 dark:bg-orange-500/10", iconBorder: "border-orange-200 dark:border-orange-500/20", iconColor: "text-orange-600 dark:text-orange-400",
-    tagline: "RC, insurance, PUC, EMI & service records",
+    tagline: "Cars, bikes, RC, insurance, PUC & vehicle documents",
     exampleUI: <MiniDataCard topL="MH12AB1234" topR="Swift" main="RC Active ✓" sub="Insurance exp Dec 20" icon={Car} color="text-orange-500" />
   },
   {
-    key: "homeMaintenance", label: "Home Maint.", group: "Home", icon: Home,
+    key: "homeMaintenance", label: "Home Maintenance", group: "Home", icon: Home,
     iconBg: "bg-emerald-50 dark:bg-emerald-500/10", iconBorder: "border-emerald-200 dark:border-emerald-500/20", iconColor: "text-emerald-600 dark:text-emerald-400",
-    tagline: "AMC, appliance reminders, service schedule",
+    tagline: "AMC, appliance & home service reminders",
     exampleUI: <MiniAlert title="AC Service Due" desc="Scheduled for Nov 1." icon={Home} color="text-emerald-600" bg="bg-emerald-100 dark:bg-emerald-500/20" action="View Detail Assist" />
   },
   {
@@ -527,7 +539,7 @@ export function FamilyHubFeatures() {
               </div>
               <div className="inline-flex h-8 shrink-0 items-center rounded-full border border-slate-200 bg-white px-3 dark:border-slate-600 dark:bg-slate-800">
                 <span className="whitespace-nowrap text-[11px] font-bold leading-none tracking-wide text-slate-700 dark:text-slate-200">
-                  22 modules
+                  24 modules
                 </span>
               </div>
             </div>
@@ -549,7 +561,7 @@ export function FamilyHubFeatures() {
             {/* Stat pills */}
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                { v: "22", l: "Modules", c: "bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-500/25 dark:text-indigo-400" },
+                { v: "24", l: "Modules", c: "bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-500/25 dark:text-indigo-400" },
                 { v: "4", l: "Groups: Care · Money · Daily · Home", c: "bg-violet-50 border-violet-200 text-violet-700 dark:bg-violet-500/10 dark:border-violet-500/25 dark:text-violet-400" },
                 { v: "7", l: "Languages", c: "bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/25 dark:text-emerald-400" },
                 { v: "∞", l: "Family Members", c: "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-500/10 dark:border-amber-500/25 dark:text-amber-400" },

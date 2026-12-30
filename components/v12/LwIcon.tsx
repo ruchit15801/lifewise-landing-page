@@ -30,7 +30,9 @@ export type LwIconName =
   | "cam"
   | "face"
   | "flag"
-  | "brief";
+  | "brief"
+  | "care"
+  | "key";
 
 export type LwIconTone = "v" | "g" | "a" | "b" | "r";
 
@@ -180,6 +182,20 @@ export function renderLwPaths(name: LwIconName) {
           <circle cx="12" cy="12" r="9" />
           <ellipse cx="12" cy="12" rx="4" ry="9" />
           <path d="M3 12h18" />
+        </>
+      );
+    case "care":
+      return (
+        <>
+          <path d="M5 3v5a5 5 0 0 0 10 0V3M10 13v3a4 4 0 0 0 8 0v-3" />
+          <circle cx="18" cy="10" r="2.2" />
+        </>
+      );
+    case "key":
+      return (
+        <>
+          <circle cx="7.5" cy="15.5" r="4.5" />
+          <path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3" />
         </>
       );
   }

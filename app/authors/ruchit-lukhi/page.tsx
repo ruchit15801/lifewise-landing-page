@@ -106,8 +106,8 @@ export default function RuchitLukhiAuthorPage() {
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>
                   Publication and update timestamps reflect actual feature or factual updates. Report a correction anytime via{" "}
-                  <Link href="/contact" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
-                    Contact Us
+                  <Link href="/support" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+                    LifeWise Support &amp; Contact
                   </Link>
                   .
                 </span>

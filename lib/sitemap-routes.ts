@@ -35,7 +35,7 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
   },
   {
     path: "/family-hub",
-    label: "LifeWise Family Hub: 22 Member Modules",
+    label: "LifeWise Family Hub: 24 Member Modules",
     changeFrequency: "weekly",
     priority: 0.9
   },
@@ -88,8 +88,38 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.9
   },
   {
+    path: "/guides/safe-to-spend-family-budget-guide",
+    label: "Safe-to-Spend Calculator & Family Budget Guide India",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/guides/private-family-document-vault-india-guide",
+    label: "Private Family Document Vault India: Aadhaar, PAN & Insurance",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/guides/monthly-bill-emi-reminder-guide-india",
+    label: "Monthly Bill & EMI Reminder Guide for Indian Families",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/guides/nri-guide-manage-parents-medicines-bills-india",
+    label: "NRI Guide: Manage Parents' Medicines, Bills & Docs in India",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
+    path: "/guides/parents-medicine-reminder-guide",
+    label: "Parents' Medicine Reminder Guide India with Caregiver Alerts",
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
+  {
     path: "/features",
-    label: "All 20 LifeWise Modules & Features Shelf",
+    label: "All 24 LifeWise Modules & Features Shelf",
     changeFrequency: "weekly",
     priority: 0.9
   },
@@ -142,20 +172,8 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.8
   },
   {
-    path: "/demo",
-    label: "LifeWise 3:47 Interactive Video Walkthrough",
-    changeFrequency: "weekly",
-    priority: 0.8
-  },
-  {
     path: "/about",
     label: "About LifeWise & Axoryte Infosoft | Official India Family App",
-    changeFrequency: "weekly",
-    priority: 0.9
-  },
-  {
-    path: "/contact",
-    label: "Contact LifeWise & Axoryte Infosoft | Email, WhatsApp & Phone",
     changeFrequency: "weekly",
     priority: 0.9
   },

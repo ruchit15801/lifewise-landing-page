@@ -206,7 +206,7 @@ export function FamilyHub() {
               <div className="h-12 w-12 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 grid place-items-center mb-5 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20">
                 <FileText className="h-6 w-6" />
               </div>
-              <h4 className="text-[17px] font-bold text-slate-900 dark:text-white mb-2">20 Modules per member</h4>
+              <h4 className="text-[17px] font-bold text-slate-900 dark:text-white mb-2">24 Modules per member</h4>
               <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-400">
                 Choose only what that person needs. Each enabled module creates reminders for that member, including Family Ledger as the family money module.
               </p>

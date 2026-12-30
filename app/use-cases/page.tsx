@@ -99,6 +99,70 @@ export default function UseCasesPage() {
           </div>
         </section>
 
+        <section className="py-10 sm:py-14">
+          <div className="v12-wrap max-w-[1000px]">
+            <div className="v12-card p-6 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
+                Real Daily Routines: How LifeWise Replaces App Fragmentation
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--mute)] sm:text-base">
+                Most families do not suffer from a lack of information; they suffer from critical details trapped in separate tools. A mother&apos;s tablet schedule sits on paper, electricity dues arrive on one person&apos;s SMS, bike EMI dates sit in a bank PDF, and sibling updates vanish inside long WhatsApp chats.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-[var(--mute)]">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Managing Parents Remotely (Surat to Bengaluru or US)
+                  </h3>
+                  <p className="mt-1.5">
+                    Configure AM and PM BP or diabetes medicines once with clear dose icons. When confirmation happens, the day closes silently. If a tablet goes missed past 30 minutes, the primary sibling gets a priority alert with one-tap call access while bill renewals and property papers stay searchable in the shared vault.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Preventing 1st-to-10th Salary-Week EMI Bounces
+                  </h3>
+                  <p className="mt-1.5">
+                    When more than 60% of monthly rents, school fees, SIPs, and EMIs debit in the first ten days, Autopilot triggers Salary-Week protection. Safe to Spend Today prevents accidental UPI overspending on day three, and Low-Balance Check cross-references 72-hour bank balance alerts before auto-debit penalties hit.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Stopping Quiet Money Leaks &amp; Duplicate Bills
+                  </h3>
+                  <p className="mt-1.5">
+                    Shared Home Bills tracks maid, milk, society maintenance, broadband, and OTT subscriptions under explicit owners. When recurring UPI payments or cash household entries change or repeat, LifeWise surfaces an approve-or-ignore prompt rather than polluting your ledger automatically.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Safe Travel &amp; Commutes Without Constant Battery Drain
+                  </h3>
+                  <p className="mt-1.5">
+                    During late-evening intercity buses or medical visits, Temporary Trip Share lets designated contacts follow arrival ETAs without keeping permanent 24/7 GPS active. Morning and evening Safe Check-ins require one tap and work reliably across low-bandwidth connections.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
+                <Link href="/features" className="hover:underline">
+                  Explore All Modules
+                </Link>
+                <Link href="/guides/autopilot" className="hover:underline">
+                  Autopilot Setup Guide
+                </Link>
+                <Link href="/guides/family-money" className="hover:underline">
+                  Shared Money &amp; Bills Guide
+                </Link>
+                <Link href="/guides/family-safety" className="hover:underline">
+                  SOS &amp; Check-In Guide
+                </Link>
+                <Link href="/compare" className="hover:underline">
+                  Compare Alternatives
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <V12CtaBand />
       </main>
     </>

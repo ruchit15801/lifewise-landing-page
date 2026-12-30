@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { CompareScoreboardSection } from "@/components/v12/StatementPersonasJourneyCompareV12";
@@ -12,7 +13,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const TITLE = "LifeWise vs Reminder App, Expense Tracker & WhatsApp";
 const DESC =
-  "Compare LifeWise against typical reminder apps, expense trackers and family WhatsApp groups for managing medicines, bills and safety.";
+  "Compare LifeWise against generic reminder apps, expense trackers, and family WhatsApp groups for managing senior medicines, utility bills, and safety.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -94,6 +95,70 @@ export default function ComparePage() {
               <p className="mt-2 text-sm leading-relaxed text-[var(--mute)] sm:text-base">
                 If you only need a personal to-do list or a single-purpose budget sheet, a simple app can be enough. LifeWise is built for households where several people share responsibility for health, money and papers.
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-10 sm:py-14">
+          <div className="v12-wrap max-w-[1000px]">
+            <div className="v12-card p-6 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
+                Choosing the Right Household Stack &amp; Switching in 10 Minutes
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--mute)] sm:text-base">
+                Single-purpose utility apps excel at isolated tasks, yet households break at the handoffs between people: a medicine alarm ringing only on Dad&apos;s phone, a credit card bill slipping inside a cluttered inbox, or an older expense tracker mistaking locked EMI funds for free spending money.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-[var(--mute)]">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Why Medicine Alarms Alone Are Not Enough
+                  </h3>
+                  <p className="mt-1.5">
+                    Generic alarm apps stop after five minutes whether or not the tablet was swallowed. LifeWise separates the reminder on the parent&apos;s phone from a 30-minute caregiver escalation rule on an adult child&apos;s phone, preventing silent missed doses without pestering the entire WhatsApp group.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Why Autopilot Beats Passive Expense Charts
+                  </h3>
+                  <p className="mt-1.5">
+                    Traditional expense trackers only summarize what you already overspent last month. Autopilot locks monthly savings, EMIs, and fixed house dues first, displays Safe to Spend Today every morning, and pairs Smart Bounce Shield with Loan Killer prepayment modeling.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Replacing Family Chat Threads Without Friction
+                  </h3>
+                  <p className="mt-1.5">
+                    Keep family WhatsApp groups for photos, festivals, and casual conversation while moving doses, policy numbers, bill Paid toggles, and evening safety check-ins into structured Family Hub views that never scroll away under forwards.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    10-Minute Migration Checklist
+                  </h3>
+                  <p className="mt-1.5">
+                    Start free with one recurring medicine schedule or three fixed monthly EMIs in Autopilot, invite one spouse or sibling to confirm alerts, and add parents on Senior Mode only after testing a single cycle together.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
+                <Link href="/features" className="hover:underline">
+                  All LifeWise Modules
+                </Link>
+                <Link href="/how-it-works" className="hover:underline">
+                  10-Minute Setup Flow
+                </Link>
+                <Link href="/pricing" className="hover:underline">
+                  Free &amp; Paid Plans
+                </Link>
+                <Link href="/guides/autopilot" className="hover:underline">
+                  Autopilot Explained
+                </Link>
+                <Link href="/who-its-for" className="hover:underline">
+                  Who Benefits Most
+                </Link>
+              </div>
             </div>
           </div>
         </section>

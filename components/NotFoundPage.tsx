@@ -14,7 +14,7 @@ const DESTINATIONS: {
 }[] = [
   {
     href: "/features",
-    title: "All 20 Modules",
+    title: "All 24 Modules",
     body: "Medicines, bills, Autopilot, vault and routines in Family Hub.",
     icon: "pill",
     tone: "v"

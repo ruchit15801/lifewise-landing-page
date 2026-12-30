@@ -974,7 +974,7 @@ export function FamilyHubMotionDemo() {
             Interactive Member Card Simulator
           </span>
           <h2 className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">
-            Tap a family role to see how Family Hub adapts its 22 modules
+            Tap a family role to see how Family Hub adapts its 24 modules
           </h2>
         </div>
         <button

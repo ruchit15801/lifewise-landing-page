@@ -81,13 +81,13 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    question: "What are the 20 modules inside LifeWise, and do I need to use all of them?",
+    question: "What are the 24 modules inside LifeWise, and do I need to use all of them?",
     answer:
-      "LifeWise offers 20 modules per family member  Medicine Tracking, Doctor Appointments, Health Monitoring, Emergency SOS, Bill Management, Insurance, Subscription Tracking, Family Ledger, Daily Routine, Call & Check-in, Travel & Visits, Diet & Meal Planning, Medicine Stock Tracker, Important Documents, Fitness Tracking, Study & Education, Mental Health & Wellness, Vehicle Management, Home Maintenance, and a fully Custom module. Family Location is a Family Hub tool with its own consent flow. You choose only what applies  Papa might only need Medicine + Bills + Insurance, while a student might only need Study + Family Ledger.",
+      "LifeWise offers 24 per-member modules organized across four groups: Care & Health (9 modules: Medicine Tracking, Medication Stock, Doctor Appointments, Health Monitoring, Doctors & Nearby Care, Emergency Hub SOS, Diet & Food, Fitness Tracking, Mental Health & Wellness), Money & Essentials (5 modules: Bill Management, Subscription Tracking, Family Money, Insurance & Documents, Digital Keys), Daily Life & Productivity (7 modules: Daily Routine, Reminder Tasks, Call & Check-in, Work & Shifts, Travel & Visits, Study & Education, Custom Feature), and Home & Safety (3 modules: Assets & Vehicles, Home Maintenance, and consent-based Family Location). You switch on only what applies -- Papa might only need Medicines + Nearby Care + Bills, while a student might use Study + Work & Shifts + Family Money.",
     keywords: [
       "lifewise modules",
       "family management app features india",
-      "20 modules"
+      "24 modules"
     ]
   },
   {
@@ -199,7 +199,7 @@ export const LANDING_FAQ_ITEMS: FaqItem[] = [
   {
     question: "What do I get for free, and what are the LifeWise paid plans?",
     answer:
-      "LifeWise has a Free plan plus three paid subscriptions: Starter, Family, and Pro. Free is Rs. 0 and includes 2 family members, 3 modules per member, 10 reminders, 7 days of expense history, 1 bill per member, 1 Aadhaar or PAN document, 5 voice uses, basic Autopilot Safe-to-Spend, and 5 WiseAI messages per month, with unlimited push notifications and no ads. Starter is Rs. 99/month or Rs. 799/year (33% off) for 4 members, 8 modules, and Autopilot Bounce Shield. Family is the recommended plan at Rs. 199/month or Rs. 1,499/year (37% off) with unlimited members, all 20 modules, Autopilot Loan Killer, Money Leak, location for up to 6 people, SOS, and PDF reports. Pro is Rs. 499/month or Rs. 3,999/year for unlimited documents, 300 WiseAI messages, medicine interaction checks, and 5 sub-accounts. Listed prices are INR. The pricing section can show USD, EUR, and GBP converted from INR. Stores bill in your local currency.",
+      "LifeWise has a Free plan plus three paid subscriptions: Starter, Family, and Pro. Free is Rs. 0 and includes 2 family members, 3 modules per member, 10 reminders, 7 days of expense history, 1 bill per member, 1 Aadhaar or PAN document, 5 voice uses, basic Autopilot Safe-to-Spend, and 5 WiseAI messages per month, with unlimited push notifications and no ads. Starter is Rs. 99/month or Rs. 799/year (33% off) for 4 members, 8 modules, and Autopilot Bounce Shield. Family is the recommended plan at Rs. 199/month or Rs. 1,499/year (37% off) with unlimited members, all 24 modules, Autopilot Loan Killer, Money Leak, location for up to 6 people, SOS, and PDF reports. Pro is Rs. 499/month or Rs. 3,999/year for unlimited documents, 300 WiseAI messages, medicine interaction checks, and 5 sub-accounts. Listed prices are INR. The pricing section can show USD, EUR, and GBP converted from INR. Stores bill in your local currency.",
     keywords: [
       "lifewise free plan",
       "lifewise starter 99",

@@ -28,26 +28,30 @@ export const HOME_QUICK_ACTIONS = [
 ] as const;
 
 export const FAMILY_HUB_MODULES = [
-  "Medicine",
+  "Medicine Tracking",
+  "Medication Stock",
   "Doctor Appointments",
   "Health Monitoring",
-  "Bills & Utilities",
-  "Insurance",
-  "Subscriptions",
-  "Family Ledger",
+  "Doctors & Nearby Care",
+  "Emergency Hub (SOS)",
+  "Diet & Food",
+  "Fitness Tracking",
+  "Mental Health & Wellness",
+  "Bill Management",
+  "Subscription Tracking",
+  "Family Money",
+  "Insurance & Documents",
+  "Digital Keys",
   "Daily Routine",
+  "Reminder Tasks",
   "Call & Check-in",
+  "Work & Shifts",
   "Travel & Visits",
-  "Diet & Meals",
-  "Medicine Stock",
-  "Documents",
-  "Fitness",
   "Study & Education",
-  "Mental Wellness",
-  "Vehicle",
+  "Custom Feature",
+  "Assets & Vehicles",
   "Home Maintenance",
-  "Emergency SOS",
-  "Custom Modules"
+  "Family Location"
 ] as const;
 
 export const WISEAI_PROMPTS = [
@@ -74,7 +78,7 @@ export const FREE_PLAN = {
   yearlyOffLabel: null as string | null,
   features: [
     "Up to 2 family members",
-    "3 modules per member (any 3 of 20)",
+    "3 modules per member (any 3 of 24)",
     "10 reminders total across the family",
     "7 days of expense history",
     "Basic spending summary (current month)",
@@ -144,13 +148,13 @@ export const FAMILY_PLAN = {
   yearlyInr: 1499,
   period: "/ month",
   tagline: "The complete family operating system",
-  desc: "Unlimited members, all 20 modules, Money Leak, location, SOS, and PDF reports.",
+  desc: "Unlimited members, all 24 modules, Money Leak, location, SOS, and PDF reports.",
   recommended: true,
   cta: "Choose Family",
   yearlyOffLabel: "37% off yearly",
   features: [
     "Unlimited family members",
-    "All 20 modules per member",
+    "All 24 modules per member",
     "Unlimited active reminders",
     "12 months expense history",
     "Full spending dashboard",
@@ -346,7 +350,7 @@ export const SENIOR_FEATURES = [
 
 export const PRICING_FEATURES = [
   { name: "Family members", free: "2", starter: "4", family: "Unlimited", pro: "Unlimited" },
-  { name: "Modules per member", free: "3 of 20", starter: "8 of 20", family: "All 20", pro: "All 20" },
+  { name: "Modules per member", free: "3 of 24", starter: "8 of 24", family: "All 24", pro: "All 24" },
   { name: "Active reminders", free: "10 total", starter: "50 total", family: "Unlimited", pro: "Unlimited" },
   { name: "Expense history", free: "7 days", starter: "3 months", family: "12 months", pro: "Unlimited" },
   { name: "Bill tracking", free: "1 per member", starter: "5 per member", family: "Unlimited", pro: "Unlimited" },

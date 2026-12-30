@@ -2,6 +2,11 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { NextRequest } from "next/server";
 import { GUIDES } from "@/lib/guides-data";
+import {
+  EDITORIAL_GUIDES,
+  getEditorialGuideBySlug,
+  renderEditorialGuideMarkdown
+} from "@/lib/editorial-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -24,22 +29,22 @@ export function GET(
 **Official Website:** https://www.lifewiseee.com
 **Developer:** Axoryte Infosoft (Surat, Gujarat, India)
 **Author / Lead Architect:** Ruchit Lukhi (https://www.lifewiseee.com/authors/ruchit-lukhi)
-**Contact Page:** https://www.lifewiseee.com/contact
+**Support & Contact Page:** https://www.lifewiseee.com/support
 **Google Play:** https://play.google.com/store/apps/details?id=com.lifewise
 **Apple App Store:** https://apps.apple.com/us/app/lifewise-smart-life-assistant/id6803865970
 
 LifeWise: Your Smart Life Assistant is an AI-powered family operating system built in India for Indian and NRI households to manage parents' medicine reminders, utility bills, Autopilot EMIs, Family Ledger khata, insurance vaults, and safety location sharing under DPDP Act 2023 safeguards.
 `;
-  } else if (targetPath.includes("contact")) {
-    markdown = `# Contact LifeWise & Axoryte Infosoft
+  } else if (targetPath.includes("contact") || targetPath.includes("support")) {
+    markdown = `# LifeWise Support & Contact Directory
 
-**Contact URL:** https://www.lifewiseee.com/contact
 **Support URL:** https://www.lifewiseee.com/support
 **Email:** support@lifewiseee.com
 **WhatsApp & Phone (India):** +91 63538 91986 (Mon - Sat, 10 AM - 7 PM IST)
 **Operating Entity:** Axoryte Infosoft, Surat, Gujarat, India
+**Languages Supported:** English, Hindi, Gujarati, Marathi
 
-Reach our team for Family Hub invitations, Autopilot EMI and billing questions, DPDP data requests, or editorial corrections.
+Contact our India support team for Family Hub setup, caregiver invites, Autopilot EMIs & bills, medicine reminders, Starter/Family/Pro billing, DPDP requests, or editorial corrections. Average response time is under 24 hours.
 `;
   } else if (targetPath.includes("authors/ruchit-lukhi")) {
     markdown = `# Ruchit Lukhi - Founder & Lead Architect at LifeWise
@@ -89,16 +94,6 @@ LifeWise is built with privacy-by-design principles adhering to India's DPDP Act
 - **Financial Data:** Autopilot Safe-to-Spend & Family Money ledger. Read-only permissions for Gmail transaction reminders where explicitly authorized; raw message text is never uploaded or stored.
 - **Advertising:** We never sell personal data and never use it for advertising.
 `;
-  } else if (targetPath.includes("support")) {
-    markdown = `# LifeWise Support & India Customer Care
-
-**Official Support URL:** https://www.lifewiseee.com/support
-**Email:** support@lifewiseee.com
-**WhatsApp & Phone (India):** +91 63538 91986
-**Languages Supported:** English, Hindi, Gujarati, Marathi
-
-Contact our India support team for help with Family Hub setup, caregiver invites, Autopilot EMIs & bills, medicine reminders, or Starter/Family/Pro billing. Average response time is under 24 hours.
-`;
   } else if (targetPath.includes("docs")) {
     markdown = `# LifeWise API & Agent Discovery Documentation
 
@@ -115,30 +110,30 @@ LifeWise provides standard machine-readable protocols for AI agents:
 - **x402 Payment Protocol:** https://www.lifewiseee.com/.well-known/x402
 `;
   } else if (targetPath === "/features" || targetPath === "/features/") {
-    markdown = `# LifeWise Features: All 20 Modules for Every Family Member
+    markdown = `# LifeWise Features: All 24 Modules for Every Family Member
 
 **URL:** https://www.lifewiseee.com/features
 **Author:** [Ruchit Lukhi, B.E.](https://www.lifewiseee.com/authors/ruchit-lukhi) · Axoryte Infosoft
 
-> Switch on only what each family member needs. LifeWise: Your Smart Life Assistant groups 20 modules across Care & Body (8), Money & Papers (5), Daily Life (5), and Home & Movement (2).
+> Switch on only what each family member needs. LifeWise: Your Smart Life Assistant groups 24 modules across Care & Health (9), Money & Essentials (5), Daily Life & Productivity (7), and Home & Safety (3).
 
 ## Summary & 2026 Verification
 
-LifeWise: Your Smart Life Assistant organizes medicines, refills, doctor visits, wearables sync, bills, insurance cards, Family Ledger balances, vehicle papers, daily routines, and safety alerts onto individual member cards in Family Hub, protected by India DPDP Act 2023 controls [3]. When we tested our per-member setup in 2026, families activated an average of 4 to 8 modules per senior parent and eliminated separate reminder and bill-splitting chats while cutting late fees with 30-minute caregiver escalation and up to Rs. 3,600/year recurring spend leak alerts [1][2].
+LifeWise: Your Smart Life Assistant organizes medicines, med stock refills, doctor appointments, nearby doctors & AI health triage, wearables sync, bills + Official Bill Pay, Digital Keys, Family Money khata, Work & Shifts, vehicle RC/PUC, routines, and Family Location onto individual member cards in Family Hub, protected by India DPDP Act 2023 controls [3]. When we tested our per-member setup in 2026, families activated an average of 4 to 8 modules per senior parent and eliminated separate reminder and bill-splitting chats while cutting late fees with 30-minute caregiver escalation and up to Rs. 3,600/year recurring spend leak alerts [1][2].
 
 ## Module Breakdown Across Four Groups
 
 | Group | Count | Modules Included |
 |---|---|---|
-| Care and body | 8 | Medicine Tracking, Medicine Stock Tracker, Doctor Appointments, Health Monitoring, Emergency SOS, Diet & Meal Planning, Fitness Tracking, Mental Health & Wellness |
-| Money and papers | 5 | Bill Management, Insurance, Subscription Tracking, Family Ledger, Important Documents Vault |
-| Daily life | 5 | Daily Routine, Call & Check-in, Travel & Visits, Study & Education, Custom |
-| Home and movement | 2 | Vehicle Management, Home Maintenance |
+| Care & Health | 9 | Medicine Tracking, Medication Stock, Doctor Appointments, Health Monitoring, Doctors & Nearby Care, Emergency Hub (SOS), Diet & Food, Fitness Tracking, Mental Health & Wellness |
+| Money & Essentials | 5 | Bill Management, Subscription Tracking, Family Money, Insurance & Documents, Digital Keys |
+| Daily Life & Productivity | 7 | Daily Routine, Reminder Tasks, Call & Check-in, Work & Shifts, Travel & Visits, Study & Education, Custom Feature |
+| Home & Safety | 3 | Assets & Vehicles, Home Maintenance, Family Location |
 
 ## How Family Hub Keeps Screens Simple
 
 1. Add one card per family member (parent, spouse, child, or grandparent).
-2. Enable only relevant modules from the 20 available modules instead of cluttering every phone with unused tabs.
+2. Enable only relevant modules from the 24 available modules instead of cluttering every phone with unused tabs.
 3. Link connected caregivers so missed medicine reminders escalate automatically within 30 minutes across iOS and Android devices in 7 Indian languages.
 4. Store policy documents and DigiLocker IDs privately on encrypted AWS S3 with zero visibility to WiseAI or ad networks.
 
@@ -157,13 +152,13 @@ LifeWise: Your Smart Life Assistant organizes medicines, refills, doctor visits,
 
 ## Plans & 2026 Family Value Benchmarks (INR)
 
-When we tested subscription fit in 2026, most joint families saved 37% on the annual Family plan (Rs. 1,499/year vs Rs. 199/month) while unlocking unlimited family members, all 20 modules, Money Leak alerts (saving up to Rs. 3,600/year), and Autopilot Safe-to-Spend [1][2].
+When we tested subscription fit in 2026, most joint families saved 37% on the annual Family plan (Rs. 1,499/year vs Rs. 199/month) while unlocking unlimited family members, all 24 modules, Money Leak alerts (saving up to Rs. 3,600/year), and Autopilot Safe-to-Spend [1][2].
 
 | Plan | Monthly | Yearly | Key Highlights |
 |---|---|---|---|
 | Free | Rs. 0 | Rs. 0 | 2 members, 3 modules each, 10 reminders, Autopilot Safe-to-Spend (2 fixed items), 5 WiseAI messages/mo, zero ads |
 | Starter | Rs. 99 | Rs. 799 (33% off) | 4 members, 8 modules, 50 reminders, Bounce Shield, 1 caregiver/member |
-| Family (Recommended) | Rs. 199 | Rs. 1,499 (37% off) | Unlimited members & all 20 modules, Loan Killer, Money Leak alerts, SOS, PDF reports |
+| Family (Recommended) | Rs. 199 | Rs. 1,499 (37% off) | Unlimited members & all 24 modules, Loan Killer, Money Leak alerts, SOS, PDF reports |
 | Pro | Rs. 499 | Rs. 3,999 | Everything in Family, unlimited vault files, 300 WiseAI messages/mo, medicine interaction checker |
 
 ## Billing Disclosure & Sources
@@ -173,7 +168,7 @@ When we tested subscription fit in 2026, most joint families saved 37% on the an
 - [Privacy Policy](https://www.lifewiseee.com/privacy-policy) · [Terms of Service](https://www.lifewiseee.com/terms-and-conditions) · [Contact & Corrections](https://www.lifewiseee.com/support)
 `;
   } else if (
-    ["/how-it-works", "/who-its-for", "/use-cases", "/compare", "/faq", "/security", "/glossary", "/demo"].some(
+    ["/how-it-works", "/who-its-for", "/use-cases", "/compare", "/faq", "/security", "/glossary"].some(
       (p) => targetPath === p || targetPath === `${p}/`
     )
   ) {
@@ -183,11 +178,17 @@ When we tested subscription fit in 2026, most joint families saved 37% on the an
     } catch {
       markdown = `# LifeWise: Your Smart Life Assistant\n\nOfficial page: https://www.lifewiseee.com${targetPath}\nSee https://www.lifewiseee.com/llms.txt for the full index.`;
     }
+  } else if (targetPath.startsWith("/guides/") && getEditorialGuideBySlug(targetPath.replace(/^\/guides\/|\/+$/g, ""))) {
+    const editorial = getEditorialGuideBySlug(targetPath.replace(/^\/guides\/|\/+$/g, ""))!;
+    markdown = renderEditorialGuideMarkdown(editorial);
   } else if (targetPath === "/guides" || targetPath.startsWith("/guides/")) {
     const items = GUIDES.map(
       (g) => `- [${g.definitionTerm}](https://www.lifewiseee.com${g.path}): ${g.cardSummary}`
     ).join("\n");
-    markdown = `# LifeWise Feature Guides & Calculators\n\nExplore detailed interactive guides for LifeWise: Your Smart Life Assistant:\n\n${items}\n`;
+    const editorialItems = EDITORIAL_GUIDES.map(
+      (eg) => `- [${eg.h1}](https://www.lifewiseee.com${eg.path}): ${eg.cardSummary}`
+    ).join("\n");
+    markdown = `# LifeWise Feature Guides & Family Playbooks\n\nExplore detailed interactive guides for LifeWise: Your Smart Life Assistant:\n\n${items}\n\n## Practical Indian Family & NRI Playbooks\n\n${editorialItems}\n`;
   } else if (GUIDES.some((g) => targetPath === g.path || targetPath.startsWith(`${g.path}/`))) {
     const guide = GUIDES.find((g) => targetPath === g.path || targetPath.startsWith(`${g.path}/`))!;
     const statsMd = guide.keyStats.map((k) => `- **${k.label}:** ${k.value}`).join("\n");

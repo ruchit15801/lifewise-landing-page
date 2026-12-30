@@ -8,6 +8,7 @@ import { DownloadCTA } from "@/components/DownloadCTA";
 import { GuideBadgeIcon } from "@/components/GuideAnimations";
 import { cn } from "@/components/cn";
 import { GUIDES } from "@/lib/guides-data";
+import { EDITORIAL_GUIDES } from "@/lib/editorial-guides";
 import { detectHeroLang, saveHeroLang, type HeroLang } from "@/lib/hero-locale";
 import { HERO_LANG_LABELS } from "@/lib/hero-scenarios";
 
@@ -157,6 +158,85 @@ export function GuidesHubClient() {
               </Link>
             ))}
           </div>
+
+          <section className="v12-card p-6 sm:p-8" aria-labelledby="editorial-guides-hub">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="editorial-guides-hub" className="font-display text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">
+                  Practical Indian Family &amp; NRI Playbooks
+                </h2>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  Step-by-step guides on Safe-to-Spend budgeting, monthly EMI &amp; bill calendars, private Aadhaar/insurance vaults, and caring for parents from abroad.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {EDITORIAL_GUIDES.map((eg) => (
+                <Link
+                  key={eg.slug}
+                  href={eg.path}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white/90 p-5 transition hover:-translate-y-0.5 hover:border-[#5B3FE4]/45 dark:border-white/10 dark:bg-slate-900/60"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex rounded-full bg-[#EEEBFF] px-2.5 py-1 text-xs font-bold text-[#5B3FE4] dark:bg-[#5B3FE4]/20 dark:text-[#C4B5FD]">
+                        {eg.category}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        {eg.readTime}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-base font-extrabold text-slate-950 group-hover:text-[#5B3FE4] dark:text-white dark:group-hover:text-[#C4B5FD]">
+                      {eg.h1}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      {eg.cardSummary}
+                    </p>
+                  </div>
+                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#5B3FE4] dark:text-[#C4B5FD]">
+                    Read full guide <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="v12-card p-6 sm:p-8" aria-labelledby="guides-resource-map">
+            <h2 id="guides-resource-map" className="font-display text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">
+              Core Platform Documentation &amp; Family Resources
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Alongside the 10 module guides above, explore how LifeWise: Your Smart Life Assistant connects setup workflows, DPDP Act 2023 security safeguards, household roles, competitor comparisons, and transparent INR plans across Android and iOS.
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { href: "/features", label: "All 24 Modules Shelf", note: "Care, money, daily & home modules per member" },
+                { href: "/how-it-works", label: "How LifeWise Works", note: "Minute-1 setup & 30-minute missed-dose escalation" },
+                { href: "/who-its-for", label: "Who LifeWise Is For", note: "Workflows for parents, seniors, siblings & students" },
+                { href: "/use-cases", label: "Real Family Use Cases", note: "NRI care, joint bills, solo seniors & family trips" },
+                { href: "/compare", label: "Compare Alternatives", note: "LifeWise vs reminder apps, trackers & WhatsApp" },
+                { href: "/pricing", label: "Free & Paid Plans", note: "Free ₹0, Starter ₹99, Family ₹199 & Pro ₹499" },
+                { href: "/faq", label: "28 Answered FAQs", note: "Detailed answers on Autopilot, WiseAI & limits" },
+                { href: "/security", label: "Security & Privacy", note: "Consent switches, zero ads & encrypted S3 vault" },
+                { href: "/glossary", label: "Plain-Language Glossary", note: "Definitions for Bounce Shield, Life Score & more" },
+                { href: "/about", label: "About Axoryte Infosoft", note: "Engineering standards & India leadership team" },
+                { href: "/support", label: "India Support & Contact", note: "WhatsApp, email & phone help in EN, HI & GU" },
+                { href: "/docs", label: "API & Agent Discovery", note: "OpenAPI 3.1, A2A, MCP Server Card & Markdown specs" },
+                { href: "/authors/ruchit-lukhi", label: "Lead Architect Profile", note: "Product methodology by Ruchit Lukhi, B.E." },
+                { href: "/privacy-policy", label: "DPDP Privacy Policy", note: "India DPDP Act 2023 & EU GDPR compliance" },
+                { href: "/terms-and-conditions", label: "Terms & Disclosure", note: "Subscription billing, EU rights & dispute terms" }
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-2xl border border-slate-200/80 bg-white/85 p-3.5 transition hover:border-[#5B3FE4]/45 dark:border-white/10 dark:bg-slate-900/60"
+                >
+                  <div className="font-display text-sm font-bold text-slate-950 dark:text-white">{item.label}</div>
+                  <div className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{item.note}</div>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
 
         <DownloadCTA embedded />

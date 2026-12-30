@@ -43,7 +43,7 @@ const PLAN_SUMMARY: Record<PlanTier, { bestFor: string; points: readonly string[
     bestFor: "Most families: parents, kids, grandparents",
     points: [
       "Unlimited members and reminders",
-      "All 20 modules for every member",
+      "All 24 modules for every member",
       "Unlimited voice & full Autopilot + Loan Killer",
       "SOS, family location and PDF reports"
     ]

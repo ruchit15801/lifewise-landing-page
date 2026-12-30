@@ -66,14 +66,14 @@ export function Footer() {
               Explore
             </h2>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-              <li><Link href="/features" className="block py-0.5 hover:text-[#5B3FE4]">All 20 Modules</Link></li>
+              <li><Link href="/features" className="block py-0.5 hover:text-[#5B3FE4]">All 24 Modules</Link></li>
               <li><Link href="/how-it-works" className="block py-0.5 hover:text-[#5B3FE4]">How It Works</Link></li>
               <li><Link href="/who-its-for" className="block py-0.5 hover:text-[#5B3FE4]">Who It Is For</Link></li>
               <li><Link href="/use-cases" className="block py-0.5 hover:text-[#5B3FE4]">Use Cases</Link></li>
               <li><Link href="/compare" className="block py-0.5 hover:text-[#5B3FE4]">Compare Apps</Link></li>
               <li><Link href="/pricing" className="block py-0.5 hover:text-[#5B3FE4]">Pricing</Link></li>
               <li><Link href="/faq" className="block py-0.5 hover:text-[#5B3FE4]">FAQ</Link></li>
-              <li><Link href="/demo" className="block py-0.5 hover:text-[#5B3FE4]">Demo Video</Link></li>
+              <li><Link href="/#demo" className="block py-0.5 hover:text-[#5B3FE4]">Demo Video</Link></li>
             </ul>
           </div>
 
@@ -83,7 +83,7 @@ export function Footer() {
             </h2>
             <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-slate-600 dark:text-slate-300">
               <Link href="/guides" className="col-span-2 block py-0.5 font-semibold text-[#5B3FE4] dark:text-[#C4B5FD]">
-                All 10 Guides Hub &#8594;
+                All 15 Guides Hub &#8594;
               </Link>
               <Link href="/autopilot" className="block py-0.5 hover:text-[#5B3FE4]">Autopilot &amp; EMIs</Link>
               <Link href="/family-hub" className="block py-0.5 hover:text-[#5B3FE4]">Family Hub</Link>
@@ -106,8 +106,7 @@ export function Footer() {
               <li><Link href="/about" className="block py-0.5 hover:text-[#5B3FE4]">About LifeWise</Link></li>
               <li><Link href="/security" className="block py-0.5 hover:text-[#5B3FE4]">Security &amp; Privacy</Link></li>
               <li><Link href="/glossary" className="block py-0.5 hover:text-[#5B3FE4]">Glossary</Link></li>
-              <li><Link href="/contact" className="block py-0.5 hover:text-[#5B3FE4]">Contact Us</Link></li>
-              <li><Link href="/support" className="block py-0.5 hover:text-[#5B3FE4]">India Support</Link></li>
+              <li><Link href="/support" className="block py-0.5 hover:text-[#5B3FE4]">India Support &amp; Contact</Link></li>
               <li><Link href="/docs" className="block py-0.5 hover:text-[#5B3FE4]">API &amp; Agent Docs</Link></li>
               <li>
                 <a href={`mailto:${SUPPORT_EMAIL}`} className="block py-0.5 font-semibold text-slate-800 hover:text-[#5B3FE4] dark:text-slate-200">

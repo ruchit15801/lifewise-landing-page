@@ -134,12 +134,64 @@ export default function AboutPage() {
                   Explore Guides
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/support"
                   className="btn-secondary px-5 py-2.5 text-sm"
                 >
-                  Contact Our Team
+                  Contact Support
                 </Link>
               </div>
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-slate-200 bg-white/80 p-6 sm:p-8 shadow-sm">
+            <h2 className="text-xl font-bold text-slate-900">
+              Engineering Principles &amp; Family Reliability Architecture
+            </h2>
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
+              <p>
+                LifeWise is built in Surat, India by Axoryte Infosoft for households where adult children coordinate daily care, bills, and finances across cities or time zones. Instead of bundling disconnected reminder timers, spreadsheets, and chat threads, every module writes to one shared family state with clear ownership.
+              </p>
+              <p>
+                In Health and Medicines, dose schedules follow local Indian brand prescriptions with configurable grace windows. If a parent marks a morning or evening tablet as taken, the caregiver feed updates immediately. If no confirmation arrives before the grace window closes, escalation notifications alert designated family members without spamming unrelated relatives.
+              </p>
+              <p>
+                In Autopilot and Family Money, LifeWise applies a Safe-to-Spend-Today model that separates savings transfers, scheduled rents, utility dues, and recurring EMIs before calculating a daily spending allowance. Smart Bounce Shield warns households when salary-week auto-debits exceed recent bank balance signals, while Loan Killer models how small monthly prepayments reduce interest tenure.
+              </p>
+              <p>
+                In Safety Check-ins and Trips, location visibility and SOS alerts operate on explicit per-person consent. WiseAI answers bilingual English and Hindi questions solely from structured household entries and text summaries, ensuring prescription photos, Aadhaar scans, and personal documents stay private inside isolated storage buckets.
+              </p>
+              <p>
+                Every documentation guide and pricing claim published on this domain is reviewed against production app builds and India Digital Personal Data Protection (DPDP) Act 2023 requirements. Families can export records or request permanent account deletion directly from app settings or via{" "}
+                <Link href="/support" className="font-semibold text-indigo-700 hover:underline">
+                  LifeWise Support
+                </Link>
+                , and review data handling commitments in our{" "}
+                <Link href="/security" className="font-semibold text-indigo-700 hover:underline">
+                  Security overview
+                </Link>
+                {" "}and{" "}
+                <Link href="/privacy-policy" className="font-semibold text-indigo-700 hover:underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link href="/how-it-works" className="text-indigo-700 hover:underline">
+                How LifeWise Works
+              </Link>
+              <Link href="/features" className="text-indigo-700 hover:underline">
+                All 24 Modules
+              </Link>
+              <Link href="/pricing" className="text-indigo-700 hover:underline">
+                Plans &amp; Pricing
+              </Link>
+              <Link href="/compare" className="text-indigo-700 hover:underline">
+                Compare Alternatives
+              </Link>
+              <Link href="/faq" className="text-indigo-700 hover:underline">
+                Frequently Asked Questions
+              </Link>
             </div>
           </section>
 
@@ -193,6 +245,20 @@ export default function AboutPage() {
                 </div>
                 <p className="mt-1 text-slate-700 dark:text-slate-300">India</p>
               </div>
+            </div>
+          </section>
+
+          <section className="glass p-6 sm:p-8">
+            <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+              Product Standards, Support &amp; Indian Household Reliability
+            </h2>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p>
+                Indian joint and nuclear families rely on dependable reminders across low-end Android phones, senior-friendly iOS devices, and intermittent commuter connectivity. Our product team tests offline scheduling behavior, battery optimization whitelisting guidance, and regional Hindi plus Gujarati typography alongside core English screens before shipping major updates.
+              </p>
+              <p>
+                Rather than chasing vanity engagement metrics or advertising impressions, LifeWise measures real household clarity: timely tablet confirmations, avoided late payment fees, clear caregiver notifications without alert fatigue, and fast one-tap document retrieval during hospital visits or travel check-ins. Every support query submitted by email, WhatsApp, or phone is reviewed by team members who work directly with product engineers in Surat so fixes reach real Indian families quickly and reliably.
+              </p>
             </div>
           </section>
 

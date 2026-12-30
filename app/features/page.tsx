@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { LwIcon } from "@/components/v12/LwIcon";
@@ -11,9 +12,9 @@ import {
 import { breadcrumbSchema, featureItemListSchema } from "@/lib/json-ld";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const TITLE = "20 Modules for Every Family Member | LifeWise Features";
+const TITLE = "24 Modules for Every Family Member | LifeWise Features";
 const DESC =
-  "Medicine tracking, Autopilot bills, insurance vault, Family Ledger, vehicles, routines and safety. Explore all 20 LifeWise modules per family member.";
+  "Medicines, nearby doctors, Autopilot bills, Digital Keys, Work Shifts, Family Money, vehicles & location. Explore all 24 LifeWise modules per member.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -45,16 +46,16 @@ export default function FeaturesPage() {
       <main id="main-content" className="overflow-x-clip">
         <V12PageHead
           crumb="Features"
-          titleLead="20 modules."
+          titleLead="24 modules."
           titleDark="One card per person."
-          lead="Switch on only what each person needs. Here is everything LifeWise tracks, grouped the way Family Hub organises it."
+          lead="Switch on only what each person needs. Here is everything LifeWise tracks across Care & Health, Money & Essentials, Daily Life, and Home & Safety."
         />
 
         <section className="v12-s pt-2">
           <div className="v12-wrap">
             <V12QuickAnswer
               question="What can LifeWise track?"
-              answer="LifeWise: Your Smart Life Assistant includes 20 per-member modules across Care and body (8), Money and papers (5), Daily life (5), and Home and movement (2), allowing Indian households to switch on only what fits each parent, spouse, or child. In 2026 benchmarks, our Family Hub model separates bill schedules from Family Ledger expenses, routes missed doses to connected caregivers within 30 minutes, and protects vaults under India's DPDP Act 2023 safeguards with Free plans starting at Rs. 0 and annual Family tiers saving 37%."
+              answer="LifeWise: Your Smart Life Assistant includes 24 per-member modules across Care & Health (9), Money & Essentials (5), Daily Life & Productivity (7), and Home & Safety (3), allowing Indian households to switch on only what fits each parent, spouse, or child. In 2026 benchmarks, our Family Hub model separates bill schedules from Family Money khata, includes Doctors & Nearby Care plus Digital Keys, routes missed doses to connected caregivers within 30 minutes, and protects vaults under India's DPDP Act 2023 safeguards with Free plans starting at Rs. 0 and annual Family tiers saving 37%."
             >
               <div className="no-scrollbar mt-5 overflow-x-auto">
                 <table className="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
@@ -67,24 +68,24 @@ export default function FeaturesPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
                     <tr>
-                      <td className="py-2 pr-4 font-semibold text-slate-900">Care and body</td>
-                      <td className="px-3 py-2 font-semibold text-[#5B3FE4]">8 modules</td>
-                      <td className="pl-3 py-2">Medicines, refills, doctor visits, wearables sync, Emergency SOS, diet, fitness, wellness</td>
+                      <td className="py-2 pr-4 font-semibold text-slate-900">Care &amp; Health</td>
+                      <td className="px-3 py-2 font-semibold text-[#5B3FE4]">9 modules</td>
+                      <td className="pl-3 py-2">Medicines, med stock, doctor visits, vitals, nearby doctors &amp; AI triage, SOS, diet, fitness, wellness</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 font-semibold text-slate-900">Money and papers</td>
+                      <td className="py-2 pr-4 font-semibold text-slate-900">Money &amp; Essentials</td>
                       <td className="px-3 py-2 font-semibold text-[#9A3412]">5 modules</td>
-                      <td className="pl-3 py-2">Bill management, insurance Quick Card, subscriptions, Family Ledger, encrypted vault</td>
+                      <td className="pl-3 py-2">Bills &amp; official pay, subscriptions, Family Money khata, insurance &amp; documents, Digital Keys</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 font-semibold text-slate-900">Daily life</td>
-                      <td className="px-3 py-2 font-semibold text-[#065F46]">5 modules</td>
-                      <td className="pl-3 py-2">Daily routines, check-ins, family trips, study plans, custom modules</td>
+                      <td className="py-2 pr-4 font-semibold text-slate-900">Daily Life &amp; Productivity</td>
+                      <td className="px-3 py-2 font-semibold text-[#065F46]">7 modules</td>
+                      <td className="pl-3 py-2">Daily routines, tasks, call check-ins, work &amp; shifts, travel, study &amp; custom trackers</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 font-semibold text-slate-900">Home and movement</td>
-                      <td className="px-3 py-2 font-semibold text-[#1D4ED8]">2 modules</td>
-                      <td className="pl-3 py-2">Vehicle RC, insurance &amp; PUC tracking, home AMC &amp; service reminders</td>
+                      <td className="py-2 pr-4 font-semibold text-slate-900">Home &amp; Safety</td>
+                      <td className="px-3 py-2 font-semibold text-[#1D4ED8]">3 modules</td>
+                      <td className="pl-3 py-2">Assets &amp; vehicles (RC/PUC), home AMC maintenance, live Family Location map &amp; safe places</td>
                     </tr>
                   </tbody>
                 </table>
@@ -136,6 +137,73 @@ export default function FeaturesPage() {
                 </ul>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="py-10 sm:py-14">
+          <div className="v12-wrap max-w-[1000px]">
+            <div className="v12-card p-6 sm:p-8 space-y-5">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
+                Connected Workflows &amp; India-Ready Household Integrations
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--mute)] sm:text-base">
+                Every LifeWise module works standalone, yet the real advantage appears when health routines, household bills, EMIs, and family safety share context automatically across devices.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-[var(--mute)]">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Autopilot Safe to Spend + Loan Killer + Bounce Shield
+                  </h3>
+                  <p className="mt-1.5">
+                    Separate SIPs, house rent, electricity, gas, fiber, and EMIs from discretionary cash automatically. Simulate extra monthly prepayments in Loan Killer, run a New EMI Impact Check before any big purchase, and receive 72-hour Low-Balance Warnings before salary-week auto-debits fail.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Caregiver Medicine Loop + Vitals + Family Vault
+                  </h3>
+                  <p className="mt-1.5">
+                    Pair morning and evening dose reminders with blood pressure, glucose, and doctor visit notes. Missed doses escalate to caregivers after 30 minutes, while prescription documents, diagnostic reports, and health insurance policies stay organized for hospital admissions.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    UPI Handoff, IRCTC Trips &amp; Shared Household Bills
+                  </h3>
+                  <p className="mt-1.5">
+                    Track recurring maid, milk, tuition, credit card, and broadband dues in Shared Home Bills with Paid/Unpaid toggles and instant GPay UPI launches. Attach train or flight bookings to Family Trips so relatives follow live ETAs without endless calls.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                    Hindi &amp; English WiseAI + Life Score Discipline
+                  </h3>
+                  <p className="mt-1.5">
+                    Ask WiseAI everyday questions such as when Papa&apos;s evening tablet was confirmed or what insurance renewal arrives next week, grounded strictly in family entries. Track steady household resilience with Life Score across health, bills, safety, and vault readiness.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
+                <Link href="/guides/autopilot" className="hover:underline">
+                  Autopilot Deep Guide
+                </Link>
+                <Link href="/guides/medicine-reminders" className="hover:underline">
+                  Medicine Care Guide
+                </Link>
+                <Link href="/guides/family-hub" className="hover:underline">
+                  Family Hub Guide
+                </Link>
+                <Link href="/guides/family-money" className="hover:underline">
+                  Family Money Guide
+                </Link>
+                <Link href="/guides/wise-ai" className="hover:underline">
+                  WiseAI Guide
+                </Link>
+                <Link href="/pricing" className="hover:underline">
+                  Compare Module Tiers
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 

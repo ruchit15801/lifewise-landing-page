@@ -364,12 +364,8 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
             </ul>
             <p className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/90 p-3.5 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300">
               <strong>Disclosure &amp; Corrections Policy:</strong> Health logs, adherence alerts, and watch metrics are informational reminders only and are not medical advice or diagnosis. Autopilot Safe-to-Spend, EMI, and Loan Killer math models are household planning calculators, not financial or investment advice. Updated on {guide.updatedAt}. Report corrections or factual updates via{" "}
-              <Link href="/contact" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
-                Contact Us
-              </Link>
-              ,{" "}
               <Link href="/support" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
-                LifeWise Support
+                LifeWise Support &amp; Contact
               </Link>{" "}
               or{" "}
               <Link href="/terms-and-conditions" className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300">

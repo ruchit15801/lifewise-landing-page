@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const TITLE = "LifeWise FAQ: Answers on Family Hub, WiseAI & Plans";
 const DESC =
-  "Read 28 answers about LifeWise: Family Hub, 30-minute missed-dose alerts, Autopilot Safe to Spend, family location, WiseAI and plan limits.";
+  "Read 28 detailed answers about LifeWise: Family Hub modules, 30-min missed-dose alerts, Autopilot Safe to Spend, family location, WiseAI & plan limits.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

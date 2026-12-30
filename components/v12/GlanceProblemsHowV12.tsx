@@ -22,7 +22,7 @@ const FACTS: FactItem[] = [
   { id: "f2", num: "₹99", sub: "paid plans from, per month", icon: "receipt", tone: "a", rot: 3, leftPct: 37, topPct: 9 },
   { id: "f3", num: "iPhone + Android", sub: "both platforms", icon: "check", tone: "v", rot: -2, leftPct: 66, topPct: 14 },
   { id: "f4", num: "7", sub: "Indian languages", icon: "spark", tone: "b", rot: 4, leftPct: 7, topPct: 43 },
-  { id: "f5", num: "20", sub: "modules per member", icon: "users", tone: "v", rot: -3, leftPct: 40, topPct: 38 },
+  { id: "f5", num: "24", sub: "modules per member", icon: "users", tone: "v", rot: -3, leftPct: 40, topPct: 38 },
   { id: "f6", num: "30 min", sub: "missed-dose alert", icon: "bell", tone: "r", rot: 2, leftPct: 68, topPct: 44 },
   { id: "f7", num: "0 ads", sub: "data never sold", icon: "lock", tone: "g", rot: -3, leftPct: 5, topPct: 71 },
   { id: "f8", num: "Made in India", sub: "Axoryte Infosoft", icon: "pin", tone: "a", rot: 3, leftPct: 37, topPct: 68 },
@@ -383,7 +383,7 @@ export function GlanceProblemsHowV12() {
                     <path d="M3 4C12 2 26 6 38 22M30 20l9 3 1-10" />
                   </svg>
                 </span>
-                <div className="v12-mini left-[26%] top-[44px] -rotate-2">
+                <div className="v12-mini right-[2%] top-[48px] -rotate-2 sm:left-[26%] sm:right-auto sm:top-[44px]">
                   <LwIcon name="pill" tone="r" size="sm" />
                   <div>
                     Papa · BP tablet
@@ -393,7 +393,7 @@ export function GlanceProblemsHowV12() {
                     Missed
                   </span>
                 </div>
-                <div className="v12-mini right-[6%] top-[128px] rotate-2">
+                <div className="v12-mini right-[2%] top-[128px] rotate-2 sm:right-[6%]">
                   <div className="flex">
                     <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-[#5B3FE4] text-xs font-extrabold text-white">
                       R
@@ -450,7 +450,7 @@ export function GlanceProblemsHowV12() {
                     <small>Due 22 Nov</small>
                   </div>
                 </div>
-                <div className="v12-mini left-[32%] top-[146px] -rotate-2">
+                <div className="v12-mini right-[2%] top-[146px] -rotate-2 sm:left-[32%] sm:right-auto">
                   <span className="rounded-full bg-[var(--rose)] px-2.5 py-1 text-[11px] font-bold text-[#B91C1C]">
                     Overdue
                   </span>
@@ -485,9 +485,9 @@ export function GlanceProblemsHowV12() {
                     <path d="M3 4C12 2 26 6 38 22M30 20l9 3 1-10" />
                   </svg>
                 </span>
-                <div className="v12-bub left-[32%] top-[34px]">Did anyone call Mummy?</div>
-                <div className="v12-bub me right-[5%] top-[86px]">Who&apos;s taking her tomorrow?</div>
-                <div className="v12-bub left-[18%] top-[138px] !border-emerald-500/45">
+                <div className="v12-bub right-[2%] top-[34px] sm:left-[32%] sm:right-auto">Did anyone call Mummy?</div>
+                <div className="v12-bub me right-[2%] top-[86px] sm:right-[5%]">Who&apos;s taking her tomorrow?</div>
+                <div className="v12-bub right-[2%] top-[138px] !border-emerald-500/45 sm:left-[18%] sm:right-auto">
                   Priya: I am. Marked on the calendar.
                 </div>
               </div>

@@ -26,7 +26,7 @@ const EXPLORE_ITEMS: {
   { label: "Security", href: "/security", desc: "Data handling by type", icon: "lock", tone: "r" },
   { label: "Glossary", href: "/glossary", desc: "Terms in plain words", icon: "book", tone: "v" },
   { label: "About", href: "/about", desc: "Who builds LifeWise", icon: "heart", tone: "r" },
-  { label: "Demo video", href: "/demo", desc: "See it in under 4 minutes", icon: "mic", tone: "g" },
+  { label: "Demo video", href: "/#demo", desc: "See it in under 4 minutes", icon: "mic", tone: "g" },
   { label: "Get the app", href: "/get", desc: "iPhone and Android", icon: "pin", tone: "a" }
 ];
 

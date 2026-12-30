@@ -29,7 +29,7 @@ export type ChatReplyResult = {
 };
 
 const GREETING_RESPONSE =
-  "Namaste! 🙏 I'm LifeWise Assistant, your smart guide to India's Family Operating System.\n\nI can help you with:\n💊 Medicine reminders & 30-min alerts\n💸 Autopilot Safe-to-Spend & Loan Killer\n👨‍👩‍👧‍👦 Family Hub (22 modules) & Caregivers\n💰 Pricing & Plans (Free, ₹99, ₹199, ₹499)\n🔐 Insurance Vault, Trips & NRI Care\n📲 Download & Setup\n\nAsk me anything about LifeWise!";
+  "Namaste! 🙏 I'm LifeWise Assistant, your smart guide to India's Family Operating System.\n\nI can help you with:\n💊 Medicine reminders & 30-min alerts\n💸 Autopilot Safe-to-Spend & Loan Killer\n👨‍👩‍👧‍👦 Family Hub (24 modules) & Caregivers\n💰 Pricing & Plans (Free, ₹99, ₹199, ₹499)\n🔐 Insurance Vault, Trips & NRI Care\n📲 Download & Setup\n\nAsk me anything about LifeWise!";
 
 const THANKS_RESPONSE =
   "You're welcome! 🙏 Happy to help. Feel free to ask anything else about LifeWise anytime!";
@@ -38,12 +38,12 @@ const NO_RESPONSE =
   "No problem at all! 😊 Feel free to ask anytime about Family Hub, Autopilot, medicine reminders, NRI parent care, or download links.";
 
 const FALLBACK =
-  `I'd love to help with that! Here are ways to reach our team or jump to what you need:\n\n📧 Email: ${SUPPORT_EMAIL}\n📞 Call/WhatsApp: ${SUPPORT_PHONE_DISPLAY}\n🌐 Support page: /support\n\nOr pick a topic below like Plan Pricing, All 22 Features, Autopilot, or Medicine Reminders!`;
+  `I'd love to help with that! Here are ways to reach our team or jump to what you need:\n\n📧 Email: ${SUPPORT_EMAIL}\n📞 Call/WhatsApp: ${SUPPORT_PHONE_DISPLAY}\n🌐 Support page: /support\n\nOr pick a topic below like Plan Pricing, All 24 Features, Autopilot, or Medicine Reminders!`;
 
 const QUICK_REPLIES = [
   "What is LifeWise?",
   "Plan pricing ₹",
-  "All 22 features",
+  "All 24 features",
   "Medicine reminder setup",
   "Download the app"
 ] as const;
@@ -203,7 +203,7 @@ export function getChatbotReplyWithContext(
     return {
       text: THANKS_RESPONSE,
       intent: "thanks",
-      quickReplies: ["Plan pricing ₹", "Download the app", "All 22 features"]
+      quickReplies: ["Plan pricing ₹", "Download the app", "All 24 features"]
     };
   }
 
@@ -262,7 +262,7 @@ export function getChatbotReplyWithContext(
     return {
       text: `${bestFaq.answer}\n\nWould you like to check pricing, features, or download links?`,
       intent: "pricing_hint",
-      quickReplies: ["Plan pricing ₹", "All 22 features", "Download the app"]
+      quickReplies: ["Plan pricing ₹", "All 24 features", "Download the app"]
     };
   }
 
