@@ -57,8 +57,8 @@ export function SmartInstallCTA({
   );
   const playHref = useMemo(() => buildStoreUrl("android", utm), [utm]);
   const appHref = useMemo(() => buildStoreUrl("ios", utm), [utm]);
-  // Always production /get so phone scan auto-opens the right store
-  const qrTarget = useMemo(() => buildGetAppUrl(utm), [utm]);
+  // Always production /get?auto=1 so phone QR scan auto-opens the right store
+  const qrTarget = useMemo(() => buildGetAppUrl(utm, true), [utm]);
 
   const isMobileStore = platform === "ios" || platform === "android";
   const showBadges = showDesktopStores && !isMobileStore;

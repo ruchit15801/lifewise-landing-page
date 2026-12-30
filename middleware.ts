@@ -32,9 +32,7 @@ export function middleware(request: NextRequest) {
   const discoveryLinks =
     '</.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"; type="application/openapi+json", </docs>; rel="service-doc", </llms.txt>; rel="describedby"';
 
-  const isGetPage = pathname === "/get" || pathname.startsWith("/get/");
-
-  if (request.nextUrl.search.length > 0 && !isGetPage) {
+  if (request.nextUrl.search.length > 0) {
     const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
     response.headers.set(
       "Link",
@@ -42,10 +40,6 @@ export function middleware(request: NextRequest) {
     );
   } else {
     response.headers.set("Link", discoveryLinks);
-  }
-
-  if (isGetPage) {
-    response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 
   response.headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");

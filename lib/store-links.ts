@@ -70,9 +70,10 @@ export function buildStoreUrl(
   return url.toString();
 }
 
-/** Absolute /get URL with UTMs  used by QR and desktop CTA. */
-export function buildGetAppUrl(utm: Record<string, string> = {}): string {
+/** Absolute /get URL with optional UTMs and ?auto=1 flag for QR scans. */
+export function buildGetAppUrl(utm: Record<string, string> = {}, autoRedirect = false): string {
   const url = new URL(GET_APP_URL);
+  if (autoRedirect) url.searchParams.set("auto", "1");
   for (const [k, v] of Object.entries(utm)) url.searchParams.set(k, v);
   return url.toString();
 }

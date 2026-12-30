@@ -9,17 +9,28 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/stores";
 
 export default function GetPage() {
   const [utm, setUtm] = useState<Record<string, string>>({});
+  const [deviceOs, setDeviceOs] = useState<"ios" | "android" | null>(null);
 
   useEffect(() => {
     const params = readUtmParams();
     setUtm(params);
+    const searchParams = new URLSearchParams(window.location.search);
+    const shouldAutoRedirect = searchParams.get("auto") === "1";
     const ua = navigator.userAgent || "";
+    const isCrawler = /bot|crawl|spider|slurp|mediapartners|lighthouse/i.test(ua);
+
     if (/iPhone|iPad|iPod/i.test(ua)) {
-      trackStoreRedirect("ios", "get");
-      window.location.replace(buildStoreUrl("ios", params));
+      setDeviceOs("ios");
+      if (shouldAutoRedirect && !isCrawler) {
+        trackStoreRedirect("ios", "get");
+        window.location.replace(buildStoreUrl("ios", params));
+      }
     } else if (/Android/i.test(ua)) {
-      trackStoreRedirect("android", "get");
-      window.location.replace(buildStoreUrl("android", params));
+      setDeviceOs("android");
+      if (shouldAutoRedirect && !isCrawler) {
+        trackStoreRedirect("android", "get");
+        window.location.replace(buildStoreUrl("android", params));
+      }
     }
   }, []);
 
@@ -79,7 +90,9 @@ export default function GetPage() {
               </span>
               <span className="font-display text-base font-extrabold">App Store</span>
             </span>
-            <span className="ml-auto text-xs font-semibold text-slate-500">iPhone</span>
+            <span className="ml-auto text-xs font-semibold text-slate-500">
+              {deviceOs === "ios" ? "Recommended · iPhone" : "iPhone"}
+            </span>
           </a>
 
           <a
@@ -104,7 +117,9 @@ export default function GetPage() {
               </span>
               <span className="font-display text-base font-extrabold">Google Play</span>
             </span>
-            <span className="ml-auto text-xs font-semibold text-slate-500">Android</span>
+            <span className="ml-auto text-xs font-semibold text-slate-500">
+              {deviceOs === "android" ? "Recommended · Android" : "Android"}
+            </span>
           </a>
         </div>
 
@@ -115,11 +130,85 @@ export default function GetPage() {
           </Link>{" "}
           or explore{" "}
           <Link href="/guides" className="font-bold text-[#5B3FE4] hover:underline dark:text-[#C4B5FD]">
-            All 10 Guides
+            All 15 Guides
           </Link>
           .
         </p>
       </div>
+
+      <section
+        aria-label="Official LifeWise install guide and compatibility"
+        className="mt-6 grid w-full max-w-2xl gap-4 text-left sm:grid-cols-2"
+      >
+        <div className="v12-card p-5">
+          <h2 className="font-display text-sm font-extrabold text-slate-950 dark:text-white">
+            Verify Official App Store &amp; Play Store Listings
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            Always confirm package ID <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] dark:bg-slate-800">com.lifewise</code> on Google Play and listing <strong>LifeWise: Smart Life Assistant</strong> on the Apple App Store, developed by Axoryte Infosoft for Indian households and NRIs.
+          </p>
+        </div>
+        <div className="v12-card p-5">
+          <h2 className="font-display text-sm font-extrabold text-slate-950 dark:text-white">
+            What Is Included After Installing Free
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            Set up{" "}
+            <Link href="/medicine-reminders" className="font-semibold text-[#5B3FE4] hover:underline">
+              parents&apos; medicine alerts
+            </Link>
+            ,{" "}
+            <Link href="/autopilot" className="font-semibold text-[#5B3FE4] hover:underline">
+              Autopilot Safe to Spend
+            </Link>
+            ,{" "}
+            <Link href="/family-hub" className="font-semibold text-[#5B3FE4] hover:underline">
+              24 Family Hub modules
+            </Link>
+            , and{" "}
+            <Link href="/wiseai" className="font-semibold text-[#5B3FE4] hover:underline">
+              WiseAI voice chat
+            </Link>{" "}
+            in English, Hindi, Gujarati, Marathi, Tamil, Telugu, and Bengali.
+          </p>
+        </div>
+        <div className="v12-card p-5">
+          <h2 className="font-display text-sm font-extrabold text-slate-950 dark:text-white">
+            Device Support &amp; Offline Reliability
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            Runs smoothly on Android 8.0+ smartphones and iOS 15+ iPhones and iPads. Scheduled medicine and bill alarms continue working offline on each family member&apos;s phone and sync caregiver confirmations once internet access returns, while NRIs can monitor parents across India in USD, GBP, or AED.
+          </p>
+        </div>
+        <div className="v12-card p-5">
+          <h2 className="font-display text-sm font-extrabold text-slate-950 dark:text-white">
+            Privacy, Data Control &amp; Quick Setup
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            Create your Family Hub in under two minutes with zero ads, share invite codes safely across grandparents and spouses, and protect family health, Aadhaar/PAN, insurance Quick Cards, and consent-only live location under India DPDP privacy rules. Review{" "}
+            <Link href="/pricing" className="font-semibold text-[#5B3FE4] hover:underline">
+              plans from ₹0 free
+            </Link>{" "}
+            or read the{" "}
+            <Link href="/faq" className="font-semibold text-[#5B3FE4] hover:underline">
+              LifeWise FAQ
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <nav
+        aria-label="Explore LifeWise site"
+        className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+      >
+        <Link href="/" className="hover:text-[#5B3FE4] hover:underline">Home</Link>
+        <Link href="/features" className="hover:text-[#5B3FE4] hover:underline">All 24 Modules</Link>
+        <Link href="/pricing" className="hover:text-[#5B3FE4] hover:underline">Pricing</Link>
+        <Link href="/security" className="hover:text-[#5B3FE4] hover:underline">Security</Link>
+        <Link href="/privacy-policy" className="hover:text-[#5B3FE4] hover:underline">Privacy Policy</Link>
+        <Link href="/terms-and-conditions" className="hover:text-[#5B3FE4] hover:underline">Terms</Link>
+      </nav>
     </main>
   );
 }

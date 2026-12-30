@@ -22,6 +22,7 @@ export function GET() {
   return NextResponse.json(data, {
     status: 200,
     headers: {
+      "X-Robots-Tag": "noindex, follow",
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=3600"
     }

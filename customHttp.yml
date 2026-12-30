@@ -1,0 +1,141 @@
+customHeaders:
+  - pattern: '/_next/static/**'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/favicon.ico'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/favicon.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/favicon-16x16.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/favicon-32x32.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/icon.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/icon-192.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/icon-512.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/icon-512-maskable.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/apple-icon.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/apple-touch-icon.png'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow'
+
+  - pattern: '/.well-known/**'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600'
+
+  - pattern: '/.well-known/api-catalog'
+    headers:
+      - key: 'Content-Type'
+        value: 'application/linkset+json; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600'
+
+  - pattern: '/.well-known/ucp'
+    headers:
+      - key: 'Content-Type'
+        value: 'application/json; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600'
+
+  - pattern: '/auth.md'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/markdown; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600'
+
+  - pattern: '/openapi.json'
+    headers:
+      - key: 'Content-Type'
+        value: 'application/openapi+json; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600'
+
+  - pattern: '/llms.txt'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/plain; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600, stale-while-revalidate=86400'
+
+  - pattern: '/llms-full.txt'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/plain; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex, follow'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=3600, stale-while-revalidate=86400'
+
+  - pattern: '/robots.txt'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/plain; charset=utf-8'
+      - key: 'Content-Signal'
+        value: 'ai-train=yes, search=yes, ai-input=yes'
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400'

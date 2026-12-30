@@ -101,9 +101,23 @@ const nextConfig = {
         ]
       },
       {
+        source: "/_next/static/(.*)",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" }
+        ]
+      },
+      {
+        source: "/favicon.ico",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "public, max-age=2592000" }
+        ]
+      },
+      {
         source: "/.well-known/api-catalog",
         headers: [
           { key: "Content-Type", value: "application/linkset+json; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Cache-Control", value: "public, max-age=3600" }
         ]
@@ -112,6 +126,7 @@ const nextConfig = {
         source: "/.well-known/ucp",
         headers: [
           { key: "Content-Type", value: "application/json; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Cache-Control", value: "public, max-age=3600" }
         ]
@@ -119,6 +134,7 @@ const nextConfig = {
       {
         source: "/.well-known/(.*)",
         headers: [
+          { key: "X-Robots-Tag", value: "noindex, follow" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Cache-Control", value: "public, max-age=3600" }
         ]
@@ -136,6 +152,7 @@ const nextConfig = {
         source: "/auth.md",
         headers: [
           { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Cache-Control", value: "public, max-age=3600" }
         ]
@@ -144,6 +161,7 @@ const nextConfig = {
         source: "/openapi.json",
         headers: [
           { key: "Content-Type", value: "application/openapi+json; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Cache-Control", value: "public, max-age=3600" }
         ]
@@ -151,6 +169,7 @@ const nextConfig = {
       {
         source: "/icon.png",
         headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" }
         ]
       },
@@ -182,14 +201,16 @@ const nextConfig = {
         source: "/llms.txt",
         headers: [
           { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
-          { key: "Content-Type", value: "text/plain; charset=utf-8" }
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex, follow" }
         ]
       },
       {
         source: "/llms-full.txt",
         headers: [
           { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
-          { key: "Content-Type", value: "text/plain; charset=utf-8" }
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex, follow" }
         ]
       },
       {

@@ -9,6 +9,7 @@ const COMMON_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Payment, PAYMENT-SIGNATURE",
+  "X-Robots-Tag": "noindex, follow",
   "Cache-Control": "public, max-age=86400, s-maxage=86400"
 };
 

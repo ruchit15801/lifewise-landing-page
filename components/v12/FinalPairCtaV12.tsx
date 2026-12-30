@@ -57,7 +57,11 @@ export function FinalPairCtaV12() {
         </div>
 
         <p className="mt-4 text-sm text-slate-600">
-          Free to start. Paid plans from ₹99. · Developed by{" "}
+          Free to start. Paid plans from ₹99. ·{" "}
+          <Link href="/get" className="font-semibold text-[#5B3FE4] hover:underline">
+            QR &amp; direct download
+          </Link>{" "}
+          · Developed by{" "}
           <a
             href={LEGAL_ENTITY.companyWebsite}
             target="_blank"

@@ -16,6 +16,7 @@ export function GET() {
     status: 200,
     headers: {
       "Content-Type": "application/openapi+json; charset=utf-8",
+      "X-Robots-Tag": "noindex, follow",
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=3600"
     }

@@ -190,6 +190,12 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
     priority: 0.8
   },
   {
+    path: "/get",
+    label: "Download LifeWise App on Android, iPhone & QR Install",
+    changeFrequency: "weekly",
+    priority: 0.85
+  },
+  {
     path: "/privacy-policy",
     label: "LifeWise Privacy Policy - DPDP Act India",
     changeFrequency: "monthly",
