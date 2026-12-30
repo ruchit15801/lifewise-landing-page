@@ -138,7 +138,6 @@ export function Footer() {
             >
               Axoryte Infosoft
             </a>
-            . Made in India. Not affiliated with US insurance entities of a similar name.
           </p>
           <div className="flex flex-wrap items-center gap-4 font-semibold">
             <Link href="/privacy-policy" className="hover:text-[#5B3FE4]">Privacy Policy</Link>
