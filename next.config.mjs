@@ -107,6 +107,13 @@ const nextConfig = {
         ]
       },
       {
+        source: "/qr/(.*)",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }
+        ]
+      },
+      {
         source: "/favicon.ico",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
