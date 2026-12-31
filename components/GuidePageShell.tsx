@@ -258,7 +258,26 @@ export function GuidePageShell({ guide }: { guide: GuideDefinition }) {
             <h2 id="compare-heading" className="font-display text-2xl font-bold text-slate-950 dark:text-white">
               {guide.comparisonTitle}
             </h2>
-            <div className="no-scrollbar mt-5 overflow-x-auto">
+            <div className="mt-5 grid gap-3 sm:hidden">
+              {guide.comparisonRows.map((row) => (
+                <div
+                  key={row.criterion}
+                  className="rounded-2xl border border-slate-200/80 bg-white/85 p-4 text-xs dark:border-white/10 dark:bg-slate-900/60"
+                >
+                  <div className="font-display text-sm font-bold text-slate-950 dark:text-white">
+                    {row.criterion}
+                  </div>
+                  <div className="mt-2 text-slate-600 dark:text-slate-400">
+                    <strong className="text-slate-800 dark:text-slate-200">Typical Apps:</strong> {row.typical}
+                  </div>
+                  <div className="mt-2 flex items-start gap-1.5 rounded-xl bg-emerald-50/80 px-3 py-2 font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                    <span>{row.lifewise}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden sm:block no-scrollbar mt-5 overflow-x-auto">
               <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-white/10">

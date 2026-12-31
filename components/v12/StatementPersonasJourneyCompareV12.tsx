@@ -688,7 +688,22 @@ export function CompareScoreboardSection() {
                 Corrections &amp; Support
               </Link>
             </p>
-            <div className="no-scrollbar mt-4 overflow-x-auto">
+            <div className="mt-4 grid gap-3 md:hidden">
+              {NEEDS.map((need, rowIdx) => (
+                <div key={need} className="rounded-2xl border border-slate-200/85 bg-[#F9FAFD] p-3.5 text-xs">
+                  <div className="font-bold text-slate-900">{need}</div>
+                  <div className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 font-semibold text-[#065F46]">
+                    LifeWise: {CMP_FULL[rowIdx][0]}
+                  </div>
+                  <div className="mt-2 grid grid-cols-1 gap-1.5 text-[11px] text-slate-600">
+                    <div><strong className="text-slate-800">Reminder app:</strong> {CMP_FULL[rowIdx][1]}</div>
+                    <div><strong className="text-slate-800">Expense app:</strong> {CMP_FULL[rowIdx][2]}</div>
+                    <div><strong className="text-slate-800">WhatsApp group:</strong> {CMP_FULL[rowIdx][3]}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden md:block no-scrollbar mt-4 overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-900">
@@ -1068,18 +1083,18 @@ export function StatementPersonasJourneyCompareV12() {
                 View all 15 guides &#8594;
               </Link>
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-5 grid grid-cols-1 gap-2.5 text-sm min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
               {[
                 { href: "/autopilot", label: "Autopilot & Loan Killer" },
                 { href: "/family-hub", label: "Family Hub Architecture" },
-                { href: "/medicine-reminders", label: "Medicine Escalation" },
+                { href: "/medicine-reminders", label: "Medicine Reminders" },
                 { href: "/family-money", label: "Family Money Khata" },
-                { href: "/wiseai", label: "WiseAI Bilingual Voice" },
-                { href: "/family-safety", label: "Safety, SOS & Wearables" },
-                { href: "/insurance-vault", label: "Insurance & DigiLocker" },
+                { href: "/wiseai", label: "WiseAI Assistant" },
+                { href: "/family-safety", label: "Safety & Wearables" },
+                { href: "/insurance-vault", label: "Insurance & Vault" },
                 { href: "/life-score", label: "0-100 Life Score" },
-                { href: "/family-trips", label: "IRCTC & Flight Countdowns" },
-                { href: "/nri-parents-care", label: "NRI Remote Parent Care" },
+                { href: "/family-trips", label: "IRCTC & Flights" },
+                { href: "/nri-parents-care", label: "NRI Parent Care" },
                 { href: "/features", label: "All 24 Modules" },
                 { href: "/how-it-works", label: "How Setup Works" },
                 { href: "/who-its-for", label: "Who It Is For" },
@@ -1087,26 +1102,38 @@ export function StatementPersonasJourneyCompareV12() {
                 { href: "/compare", label: "Compare Alternatives" },
                 { href: "/pricing", label: "Compare All Plans" },
                 { href: "/faq", label: "Read All 28 FAQs" },
-                { href: "/security", label: "Security & DPDP Controls" },
-                { href: "/glossary", label: "Plain-Language Glossary" },
-                { href: "/about", label: "About Axoryte Infosoft" },
-                { href: "/support", label: "India Support & Contact" },
-                { href: "/docs", label: "API & Agent Discovery" },
-                { href: "/authors/ruchit-lukhi", label: "Lead Architect Profile" },
-                { href: "/privacy-policy", label: "Privacy Policy (DPDP)" },
+                { href: "/security", label: "Security & DPDP" },
+                { href: "/glossary", label: "LifeWise Glossary" },
+                { href: "/about", label: "About Axoryte" },
+                { href: "/support", label: "Support & Contact" },
+                { href: "/docs", label: "API & Agent Docs" },
+                { href: "/authors/ruchit-lukhi", label: "Lead Architect" },
+                { href: "/privacy-policy", label: "Privacy Policy" },
                 { href: "/terms-and-conditions", label: "Terms & Disclosure" },
-                { href: "/guides/safe-to-spend-family-budget-guide", label: "Safe-to-Spend Budget Guide" },
-                { href: "/guides/private-family-document-vault-india-guide", label: "Private Document Vault Guide" },
-                { href: "/guides/monthly-bill-emi-reminder-guide-india", label: "Monthly Bill & EMI Guide" },
-                { href: "/guides/nri-guide-manage-parents-medicines-bills-india", label: "NRI Parents Meds & Bills Guide" },
-                { href: "/guides/parents-medicine-reminder-guide", label: "Parents' Medicine Reminder Guide" }
+                { href: "/guides/safe-to-spend-family-budget-guide", label: "Safe-to-Spend Guide" },
+                { href: "/guides/private-family-document-vault-india-guide", label: "Doc Vault Guide" },
+                { href: "/guides/monthly-bill-emi-reminder-guide-india", label: "Bills & EMI Guide" },
+                { href: "/guides/nri-guide-manage-parents-medicines-bills-india", label: "NRI Care Playbook" },
+                { href: "/guides/parents-medicine-reminder-guide", label: "Parents Meds Guide" }
               ].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition hover:border-[#5B3FE4]/45 hover:text-[#5B3FE4] sm:text-[13px]"
+                  className="group flex h-full min-h-[48px] w-full items-center justify-between gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-3 py-2.5 text-left text-[12px] font-bold leading-snug text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#5B3FE4]/50 hover:bg-[#F7F5FF] hover:text-[#5B3FE4] xl:text-[12.5px]"
                 >
-                  {item.label}
+                  <span className="min-w-0 truncate">{item.label}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#5B3FE4]"
+                    aria-hidden
+                  >
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
                 </Link>
               ))}
             </div>

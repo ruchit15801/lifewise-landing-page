@@ -171,36 +171,58 @@ export function EditorialGuideView({ guide }: { guide: EditorialGuideDefinition 
                 ) : null}
 
                 {sec.table ? (
-                  <div className="no-scrollbar mt-5 overflow-x-auto">
-                    <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-                      {sec.table.caption ? <caption className="sr-only">{sec.table.caption}</caption> : null}
-                      <thead>
-                        <tr className="border-b border-slate-200">
-                          {sec.table.headers.map((h) => (
-                            <th key={h} className="px-3 py-3 font-display font-bold text-slate-950 first:pl-0 last:pr-0">
-                              {h}
-                            </th>
+                  <>
+                    <div className="mt-5 grid gap-2.5 sm:hidden">
+                      {sec.table.rows.map((row) => (
+                        <div
+                          key={row.join("|")}
+                          className="rounded-2xl border border-slate-200/80 bg-slate-50/75 p-3.5 text-xs"
+                        >
+                          {row.map((cell, ci) => (
+                            <div
+                              key={`${ci}-${cell}`}
+                              className={ci === 0 ? "font-display text-sm font-bold text-slate-950" : "mt-1.5 text-slate-700"}
+                            >
+                              {ci > 0 && sec.table?.headers[ci] ? (
+                                <strong className="text-slate-900">{sec.table.headers[ci]}: </strong>
+                              ) : null}
+                              {cell}
+                            </div>
                           ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-200/75">
-                        {sec.table.rows.map((row) => (
-                          <tr key={row.join("|")}>
-                            {row.map((cell, ci) => (
-                              <td
-                                key={`${ci}-${cell}`}
-                                className={`px-3 py-3 first:pl-0 last:pr-0 ${
-                                  ci === 0 ? "font-semibold text-slate-900" : "text-slate-700"
-                                }`}
-                              >
-                                {cell}
-                              </td>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="hidden sm:block no-scrollbar mt-5 overflow-x-auto">
+                      <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                        {sec.table.caption ? <caption className="sr-only">{sec.table.caption}</caption> : null}
+                        <thead>
+                          <tr className="border-b border-slate-200">
+                            {sec.table.headers.map((h) => (
+                              <th key={h} className="px-3 py-3 font-display font-bold text-slate-950 first:pl-0 last:pr-0">
+                                {h}
+                              </th>
                             ))}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200/75">
+                          {sec.table.rows.map((row) => (
+                            <tr key={row.join("|")}>
+                              {row.map((cell, ci) => (
+                                <td
+                                  key={`${ci}-${cell}`}
+                                  className={`px-3 py-3 first:pl-0 last:pr-0 ${
+                                    ci === 0 ? "font-semibold text-slate-900" : "text-slate-700"
+                                  }`}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
                 ) : null}
 
                 {sec.links ? (

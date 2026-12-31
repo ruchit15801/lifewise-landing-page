@@ -98,7 +98,19 @@ export default function SecurityPage() {
               <h2 className="mb-4 text-center font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
                 What we collect, data type by data type
               </h2>
-              <div className="no-scrollbar overflow-x-auto rounded-[28px] border border-[var(--line)] bg-white shadow-[var(--sh)]">
+              <div className="grid gap-3 md:hidden">
+                {V12_SECURITY_ROWS.map((row) => (
+                  <div key={row[0]} className="v12-card p-4 text-xs">
+                    <div className="font-display text-sm font-extrabold text-slate-950">{row[0]}</div>
+                    <p className="mt-1.5 text-slate-700"><strong className="text-slate-900">Collected:</strong> {row[1]}</p>
+                    <p className="mt-1 text-slate-600"><strong className="text-slate-900">Why:</strong> {row[2]}</p>
+                    <div className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 font-semibold text-emerald-800">
+                      Control: {row[3]}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden md:block no-scrollbar overflow-x-auto rounded-[28px] border border-[var(--line)] bg-white shadow-[var(--sh)]">
                 <table className="w-full min-w-[680px] text-left text-sm">
                   <thead className="border-b border-[var(--line)] bg-[#F8F7FF] text-xs font-extrabold uppercase tracking-wider text-slate-700">
                     <tr>

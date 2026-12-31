@@ -728,7 +728,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                     </span>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                     <div className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 dark:bg-slate-800/70 dark:ring-white/10">
                       <p className="text-xs text-slate-500">Current Safe Today</p>
                       <p className="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -852,7 +852,7 @@ export function AutopilotInteractiveStudio({ lang }: { lang: HeroLang }) {
                     <Flame className="h-3.5 w-3.5" />
                     Loan Killer Live Result
                   </span>
-                  <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                     <div>
                       <p className="text-xs text-slate-300">Total Interest Saved</p>
                       <p className="mt-1 font-display text-3xl font-extrabold text-emerald-300">
@@ -1467,7 +1467,7 @@ export function FamilyMoneyMotionDemo() {
           <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
             Is this a family expense? (4 Smart Sharing Rules)
           </p>
-          <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-1.5">
             {(
               [
                 ["add", "Add to Family Money"],

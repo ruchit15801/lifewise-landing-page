@@ -255,7 +255,23 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="font-semibold text-slate-900 dark:text-white mt-4">4.2 Service providers</h3>
           <p>Processors acting on our instructions:</p>
-          <div className="overflow-x-auto mt-3">
+          <div className="mt-3 grid gap-2.5 sm:hidden">
+            {[
+              ["Google Firebase", "Authentication, push notifications (FCM)"],
+              ["Amazon Web Services (S3, Lightsail, Amplify)", "Hosting, file and document storage"],
+              ["MongoDB", "Database"],
+              ["RevenueCat, Apple, Google Play", "Subscriptions and billing"],
+              ["OpenAI, Google Vision / Gemini", "OCR, document/voice understanding, WiseAI (only the content you submit to that feature)"],
+              ["Twilio, Resend", "SMS/OTP and email delivery"],
+              ["Frankfurter (ECB rates), map and flight-status providers", "Exchange rates, maps, live transit (no personal identifiers)"],
+            ].map(([provider, purpose]) => (
+              <div key={provider} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-800/50">
+                <div className="font-semibold text-slate-900 dark:text-white">{provider}</div>
+                <div className="mt-1 text-slate-700 dark:text-slate-300">{purpose}</div>
+              </div>
+            ))}
+          </div>
+          <div className="hidden sm:block overflow-x-auto mt-3">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-100 dark:bg-slate-800">

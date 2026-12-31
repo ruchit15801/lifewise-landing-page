@@ -92,7 +92,7 @@ export default function DocsPage() {
               <p className="mt-1 text-slate-600">
                 Send an Accept header targeting Markdown to receive stripped, token-efficient product documentation paired with accurate canonical headers and <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">Vary: Accept</code> caching rules:
               </p>
-              <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">
+              <pre className="mt-2 max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-lg bg-slate-900 p-3 text-xs text-slate-100 sm:whitespace-pre">
                 <code>{`curl -sH "Accept: text/markdown" https://www.lifewiseee.com/autopilot`}</code>
               </pre>
             </div>
