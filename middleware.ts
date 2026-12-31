@@ -26,6 +26,11 @@ export function middleware(request: NextRequest) {
     });
   }
 
+  // Redirect legacy /support?q={search_term_string} template URLs cleanly to canonical /support
+  if (pathname === "/support" && request.nextUrl.searchParams.has("q")) {
+    return NextResponse.redirect("https://www.lifewiseee.com/support", 301);
+  }
+
   // 2. Normal request flow with enhanced Link & Content-Signal headers
   const response = NextResponse.next();
 
@@ -38,6 +43,7 @@ export function middleware(request: NextRequest) {
       "Link",
       `<https://www.lifewiseee.com${cleanPath}>; rel="canonical", ${discoveryLinks}`
     );
+    response.headers.set("X-Robots-Tag", "noindex, follow");
   } else {
     response.headers.set("Link", discoveryLinks);
   }

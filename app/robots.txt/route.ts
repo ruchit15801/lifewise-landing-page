@@ -7,9 +7,6 @@ export function GET() {
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /*?format=
-Disallow: /*?q=
-Disallow: /*?auto=
 
 # Content Signals (https://contentsignals.org/)
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
@@ -54,16 +51,10 @@ Disallow: /api/
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
-Disallow: /*?format=
-Disallow: /*?q=
-Disallow: /*?auto=
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
-Disallow: /*?format=
-Disallow: /*?q=
-Disallow: /*?auto=
 
 User-agent: Claude-SearchBot
 Allow: /
