@@ -181,16 +181,16 @@ export default function HowItWorksPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
-                <Link href="/guides/autopilot" className="hover:underline">
+                <Link href="/autopilot" className="hover:underline">
                   Read the Autopilot Guide
                 </Link>
-                <Link href="/guides/medicine-reminders" className="hover:underline">
+                <Link href="/medicine-reminders" className="hover:underline">
                   Medicine Escalation Guide
                 </Link>
-                <Link href="/guides/family-hub" className="hover:underline">
+                <Link href="/family-hub" className="hover:underline">
                   Family Hub Roles Guide
                 </Link>
-                <Link href="/guides/wise-ai" className="hover:underline">
+                <Link href="/wiseai" className="hover:underline">
                   WiseAI Privacy &amp; Prompts
                 </Link>
                 <Link href="/security" className="hover:underline">

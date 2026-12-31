@@ -152,7 +152,7 @@ export default function ComparePage() {
                 <Link href="/pricing" className="hover:underline">
                   Free &amp; Paid Plans
                 </Link>
-                <Link href="/guides/autopilot" className="hover:underline">
+                <Link href="/autopilot" className="hover:underline">
                   Autopilot Explained
                 </Link>
                 <Link href="/who-its-for" className="hover:underline">

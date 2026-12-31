@@ -421,9 +421,9 @@ export const GUIDES: readonly GuideDefinition[] = [
           "Turn on Medicines, Health & SOS for grandparents; Study & Routine for students; Autopilot Bills, Shifts & Family Money for working adults."
       },
       {
-        title: "Invite Siblings or Caregivers with Scoped Consent",
+        title: "Invite Siblings or Caregivers Across 5 Permission Layers",
         detail:
-          "Share medicine or bill access with adult siblings while sensitive Health vitals and Family Location stay governed by each member's explicit consent switch."
+          "Assign Owner, Admin, Member, or Caregiver access across 5 isolated switches: Location, Health, Reminders, Documents, and Family Money, and every toggle is revocable anytime."
       },
       {
         title: "Act Once and Everyone Syncs Without Refreshing",
@@ -461,7 +461,8 @@ export const GUIDES: readonly GuideDefinition[] = [
         body: [
           "LifeWise replaces cluttered dashboards with modular cards tailored to life stage:",
           "Care & Health (9 modules): Medicine Tracking, Medication Stock, Doctor Appointments, Health Monitoring, Doctors & Nearby Care (24x7 hospitals & AI triage), Emergency Hub (SOS), Diet & Food, Fitness Tracking, and Mental Health & Wellness.",
-          "Money & Essentials (5 modules): Bill Management & Official Bill Pay, Subscription Tracking, Family Money khata, Insurance & Documents Quick Cards, and Digital Keys (Wi-Fi & household codes). Daily Life & Productivity (7 modules): Daily Routine, Reminder Tasks, Call & Check-in, Work & Shifts, Travel & Visits, Study & Education, and Custom Feature. Home & Safety (3 modules): Assets & Vehicles (RC/PUC), Home Maintenance (AMC), and consent-based Family Location."
+          "Money & Essentials (5 modules): Bill Management & Official Bill Pay, Subscription Tracking, Family Money khata, Insurance & Documents Quick Cards, and Digital Keys (Wi-Fi & household codes). Daily Life & Productivity (7 modules): Daily Routine, Reminder Tasks, Call & Check-in, Work & Shifts, Travel & Visits, Study & Education, and Custom Feature. Home & Safety (3 modules): Assets & Vehicles (RC/PUC), Home Maintenance (AMC), and consent-based Family Location.",
+          "Real-Time Family Chat ties modules together cleanly: attach a live Reminder card or Expense receipt straight into chat (2 MB Starter / 50 MB Family attachment caps), while toggling off any unused module hides it from a card with zero loss of past history."
         ]
       }
     ],
@@ -538,9 +539,9 @@ export const GUIDES: readonly GuideDefinition[] = [
           "If not marked Taken within 30 minutes, LifeWise flips the status to Missed in red and notifies every authorized caregiver, eliminating evening WhatsApp guessing."
       },
       {
-        title: "Track Pill Stock & Reorder Before Running Out",
+        title: "Track Pill Stock, Family Refill Alerts & Doctor Visits",
         detail:
-          "Each Taken tap decrements Medication Stock automatically and warns before strips finish, linking directly to Apollo, 1mg, PharmEasy, Wellness Forever, or Netmeds."
+          "Each Taken tap decrements Medication Stock automatically, triggers a 1-tap Alert Family Chat refill ping before strips finish, links to Apollo, 1mg, PharmEasy, Wellness Forever, or Netmeds, and bridges into 12-specialty Doctor Appointments."
       }
     ],
     comparisonTitle: "Basic Alarm / Pill Apps vs LifeWise Family Care",
@@ -569,10 +570,10 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "interaction-safety",
-        heading: "Medical Safety & Adherence History Without Diagnosing",
+        heading: "Medical Safety, Care Cascade & Doctor Visit Briefs",
         body: [
           "LifeWise maintains clean historical logs for doctor visits by combining medicine adherence streaks with Blood Pressure, Sugar, and Weight readings synced from manual entries, Apple Health, or Android Health Connect.",
-          "Following strict medical safety principles, LifeWise highlights trends, refill alerts, and Pro-tier potential medicine interaction warnings without claiming clinical diagnosis."
+          "When logged vitals trend high (such as BP >= 140/90 or fasting sugar >= 160), LifeWise bridges Health into Diet meal adjustments, Doctors & Nearby Care (10 facility categories + 24x7 hospital finder), and a printable Doctor Visit Brief, highlighting trends and Pro-tier medicine interaction warnings without claiming clinical diagnosis."
         ]
       }
     ],
@@ -624,7 +625,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     definitionTitle: "What is LifeWise Family Money?",
     definitionTerm: "LifeWise Family Money",
     definitionBody:
-      "LifeWise Family Money is a shared household ledger designed specifically for multi-generational families rather than casual roommates. It tracks who paid, who the expense was for, net balances, internal transfers (son to father cleanly separated from spending), Safety Net savings pools, PDF/CSV bank statement imports, and Android UPI payment notification detection with raw message text never stored or uploaded.",
+      "LifeWise Family Money enforces a strict Two-Layer architecture separating Personal Spend History from Shared Family Money so private purchases never leak onto relatives' screens. Every opt-in UPI prompt asks 'Is this a family expense?' with 4 clear choices (Add to Family Money, Keep Personal, Always share, Never share), paired with internal transfers separation, Safety Net savings pools, Official Bill Pay verified HTTPS portals with 1-tap UPI Settle, and Android/iOS statement imports.",
     keyStats: [
       { label: "Bills vs Spend", value: "Never Double-Counted" },
       { label: "Privacy Guarantee", value: "Zero Raw SMS Storage" },
@@ -634,9 +635,9 @@ export const GUIDES: readonly GuideDefinition[] = [
     stepsTitle: "How Family Money Keeps Household Finances Fair",
     steps: [
       {
-        title: "Separate Obligations from Spending",
+        title: "Separate Obligations, Personal History & Family Money",
         detail:
-          "Bills and EMIs live in Fixed Money Shield / Bills; marking a bill Paid can optionally create one linked Family Money ledger entry without duplicating."
+          "Bills and EMIs live in Fixed Money Shield / Official Bill Pay; Personal purchases stay invisible to other family members unless you explicitly add or 'Always share' a payee into Family Money."
       },
       {
         title: "Capture UPI Payments Without Dirty Data",
@@ -680,9 +681,10 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "safety-net-pools",
-        heading: "Shared Safety Net Funds with Transparent Approvals",
+        heading: "Shared Safety Net Funds, Bill Spikes & Appliance Service Bridge",
         body: [
-          "Indian families rarely keep money purely in isolated silos. Siblings contribute toward Papa's medical reserve or a family wedding fund. LifeWise Safety Net Funds let members contribute transparently into named family pools where withdrawals follow clear contributor and approver confirmation rules."
+          "Indian families rarely keep money purely in isolated silos. Siblings contribute toward Papa's medical reserve or a family wedding fund. LifeWise Safety Net Funds let members contribute transparently into named family pools where withdrawals follow clear contributor and approver confirmation rules.",
+          "When an Electricity bill spikes (>= 30% above baseline or >= Rs 4,500), LifeWise surfaces an in-context nudge to book AC/appliance maintenance via verified Home Maintenance Trust Score directories and settle pending dues via Official Bill Pay or 1-tap UPI Settle."
         ]
       }
     ],
@@ -734,29 +736,29 @@ export const GUIDES: readonly GuideDefinition[] = [
     definitionTitle: "What Makes WiseAI Different from Generic AI Chatbots?",
     definitionTerm: "WiseAI Assistant",
     definitionBody:
-      "WiseAI is LifeWise's in-app scoped family assistant paired with OpenAI Whisper bilingual speech parsing. It answers questions about upcoming appointments, overdue bills, Safe to Spend limits, and Family Money across 30+ actionable deep links while maintaining strict privacy isolation: uploaded Aadhaar, PAN, insurance photos, and raw SMS texts are never sent to the AI assistant.",
+      "WiseAI pairs an app-wide family assistant (49 executable deep links across your schedules, Autopilot Safe-to-Spend, and Family Money) with 9 Specialized Module AI Coaches (Doctor, Fitness, Diet, Mental Health, Travel, Work, Study, Money, and Custom) and Whisper Compound Multi-Command Voice Batch parsing, while strictly isolating Aadhaar, PAN, insurance photos, and raw SMS texts from AI prompts.",
     keyStats: [
-      { label: "Deep-Link Actions", value: "30+ App Actions" },
-      { label: "Voice Engine", value: "Hindi + English + Hinglish" },
+      { label: "Deep-Link Actions", value: "49 App Actions · 9 Coaches" },
+      { label: "Voice Engine", value: "Multi-Command Hindi · Eng · Guj" },
       { label: "Vault Isolation", value: "0 Photos Sent to AI" },
       { label: "Indian Law Aligned", value: "DPDP Act 2023" }
     ],
-    stepsTitle: "Speak, Confirm, or Ask in Seconds",
+    stepsTitle: "Speak Multi-Commands, Consult Coaches, or Jump to Action",
     steps: [
       {
-        title: "Speak Naturally in Hindi, English, or Mixed Voice",
+        title: "Speak Compound Voice Batches in English, Hindi or Gujarati",
         detail:
-          "Say 'Papa ko kal subah 8 baje BP tablet leni hai' or '₹500 Swiggy dinner for family yesterday', and Whisper extracts family member, amount, category, and schedule into a prefilled card."
+          "Say 'Add Rs 180 milk to Family Money and remind Papa at 8pm for BP tablet', and Whisper Voice Batch splits one breath into separate prefilled expense and reminder actions to review in one tap."
       },
       {
-        title: "Ask Real Household Questions in Plain Words",
+        title: "Switch Between App-Wide WiseAI & 9 Specialized Module Coaches",
         detail:
-          "Ask 'Who spent the most this month?' or 'Mummy ki next doctor appointment kab hai?' and receive grounded answers directly from your Family Hub."
+          "Consult domain-scoped coaches for Doctor Visits, Diet, Fitness Streaks, Mental Health, Work Shifts, Study Prep, Travel, Money/Autopilot, or Custom habits without context bleed."
       },
       {
-        title: "Jump Straight Into Action Buttons",
+        title: "Execute 49 Deep-Link App Actions in One Tap",
         detail:
-          "Every WiseAI reply includes interactive action buttons to open the right reminder, pay button, or ledger filter immediately."
+          "Every WiseAI reply includes interactive action buttons across 49 app routes to log pills, open Official Bill Pay, settle splits, or review stocks immediately."
       },
       {
         title: "Keep Sensitive IDs Strictly Isolated",
@@ -774,7 +776,7 @@ export const GUIDES: readonly GuideDefinition[] = [
       {
         criterion: "Actionability",
         typical: "Text reply only; no reminders created in-app",
-        lifewise: "30+ deep-link buttons to open screens or create reminders"
+        lifewise: "49 deep-link app actions, 9 coaches & multi-command Voice Batch"
       },
       {
         criterion: "Hinglish / Indian voice input",
@@ -808,7 +810,7 @@ export const GUIDES: readonly GuideDefinition[] = [
     ],
     accentGradient: "from-sky-500/20 via-indigo-500/15 to-violet-500/10",
     cardSummary:
-      "Mixed Hindi/English Whisper voice entry, scoped family AI with 30+ actions, and strict vault & SMS privacy."
+      "Compound Voice Batch, 9 Specialized Module AI Coaches, 49 app actions, and strict vault & SMS privacy."
   },
   {
     slug: "family-safety",
@@ -859,9 +861,9 @@ export const GUIDES: readonly GuideDefinition[] = [
           "A phone can only share its owner's own GPS status with dynamic walk, bike, or car pins gliding smoothly between checkpoints."
       },
       {
-        title: "Set Safe Places & Elder 'I'm OK' Routine Check-Ins",
+        title: "Share Instant QR Location Codes & View Stop Dwell Timeline",
         detail:
-          "Get automatic arrival/leave nudges for School, Work, or Hospital, plus Mummy's 9:00 AM one-tap 'I'm OK' check-in without nagging phone calls."
+          "Beyond live pins, generate a temporary LOC- QR code to share location quickly with relatives, inspect Stop Dwell timelines (Home 6h 20m -> Clinic 42m), and get Safe Places arrival nudges plus Mummy's 1-tap 'I'm OK' check-in."
       },
       {
         title: "Keep Battery, Crash & Medical Quick Card Protected Free",
@@ -900,9 +902,10 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "travel-countdown",
-        heading: "Bonus: Live Train/Flight Countdown Cards & Family Trips Readiness",
+        heading: "Home Maintenance 0-100 Trust Score & Travel Countdowns",
         body: [
-          "Paired with Family Safety, LifeWise's Travel module generates Trip Readiness checklists (passport, visa, insurance, per-traveler medicine supply) and live lock-screen countdown cards showing IndiGo/Air India gate updates or Indian Railways platform and delay status automatically."
+          "Family Safety pairs consent-first location with verified Home Maintenance AMC directories across 30+ appliance brands (Daikin, LG, Samsung, Voltas, Kent, Aquaguard) using a transparent 0-100 Trust Score (Official Portal +30, Phone +25, Website +20, Hours +25, with zero fake ratings or invented repair prices).",
+          "For journeys, LifeWise's Travel module generates Trip Readiness checklists (passport, visa, insurance, per-traveler medicine supply) and live lock-screen countdown cards showing IndiGo/Air India gate updates or Indian Railways platform and delay status automatically."
         ]
       }
     ],
@@ -1126,9 +1129,9 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "proactive-engine-and-life-memory",
-        heading: "Proactive Automation + Monthly Life Memory Cards",
+        heading: "Proactive Automation, Diet/Fitness Balance, Study Prep & Life Memory",
         body: [
-          "LifeWise never waits for you to open every sub-screen manually. Its automation layer monitors upcoming unpaid bills, sudden spending anomalies, fitness stalls, missing blood pressure readings, and weekly Work & Shifts totals to deliver one clean weekly digest.",
+          "LifeWise tracks Diet intake minus Workout calories for daily energy balance, adds student Study Prep (20M/40M/80M modes plus MCQ Test Paper Generator with answer keys), and tracks Custom Habits alongside proactive automation for unpaid bills, spending spikes, fitness stalls, and weekly Work & Shifts totals.",
           "At month-end, bite-sized Life Memory insight cards highlight your top category shifts, savings buffer progress, and compliance wins in an intuitive recap you can share across the household."
         ]
       }
@@ -1238,9 +1241,9 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "india-first-travel-integrations",
-        heading: "Built for Indian Skies, Railways & Highways",
+        heading: "7-Platform Fare Compare, Budget Impact & Indian Rail/Sky Readiness",
         body: [
-          "From festival family train journeys via IRCTC to domestic IndiGo/Air India/Akasa hops and international NRI visits, LifeWise brings flight, rail, destination visa context, airline web check-in shortcuts, and boarding passes into the exact same Family Hub that tracks parents' daily routines.",
+          "From festival family train journeys via IRCTC to domestic IndiGo/Air India/Akasa hops and international NRI visits, LifeWise brings 7-platform travel comparison (Solo, Couple, Family, Group modes), trip budget-load checks synced to Family Money & Autopilot (Comfortable vs Tight vs EMI Risk), airline web check-in shortcuts, and boarding passes into Family Hub.",
           "Whenever a parent visits an adult child abroad or travels across India, every connected caregiver sees departure countdowns, arrival status, and emergency medical backups effortlessly."
         ]
       }
@@ -1350,10 +1353,10 @@ export const GUIDES: readonly GuideDefinition[] = [
     sections: [
       {
         id: "built-for-joint-indian-diaspora",
-        heading: "One Shared Hub Connecting Siblings in Mumbai, Dubai & New Jersey",
+        heading: "Cross-Border OTPs, Shared Medical Pools & 90-Day Referral Rewards",
         body: [
-          "Care rarely falls on one person: one sibling may live in Pune, another in New Jersey, and parents in Surat or Ahmedabad. With scoped multi-caregiver invites, every sibling sees real-time confirmation the second Papa marks his morning BP tablet Taken or pays an electricity bill.",
-          "With Pro's 5 joint-family sub-accounts, doctor-ready bilingual PDFs, and shared Safety Net medical funds requiring contributor approvals, cross-border family care stays organized, transparent, and deeply respectful of parents' independence."
+          "Care rarely falls on one person: one sibling may live in Pune, another in New Jersey, and parents in Surat or Ahmedabad. Fast2SMS Multi-Channel Auth delivers login OTPs over WhatsApp and Global SMS cleanly across India, US, UK, UAE, and Canada, while scoped multi-caregiver invites update every sibling the second Papa marks his morning BP tablet Taken or pays an electricity bill.",
+          "With Pro's 5 joint-family sub-accounts, doctor-ready bilingual PDFs, shared INR Safety Net medical pools viewed live in USD/GBP/AED, and 90-day Referral Rewards (earn points up to 500 pts for 10% subscription discounts or 7 days Family Plan at 10 invites via WISEFAMILY), cross-border family care stays organized, transparent, and deeply respectful of parents' independence."
         ]
       }
     ],

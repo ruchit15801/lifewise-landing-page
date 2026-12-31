@@ -112,16 +112,16 @@ export default function WhoItsForPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
-                <Link href="/guides/family-hub" className="hover:underline">
+                <Link href="/family-hub" className="hover:underline">
                   Family Hub Roles
                 </Link>
-                <Link href="/guides/medicine-reminders" className="hover:underline">
+                <Link href="/medicine-reminders" className="hover:underline">
                   Senior Medicine Care
                 </Link>
-                <Link href="/guides/autopilot" className="hover:underline">
+                <Link href="/autopilot" className="hover:underline">
                   Autopilot Safe to Spend
                 </Link>
-                <Link href="/guides/family-trips" className="hover:underline">
+                <Link href="/family-trips" className="hover:underline">
                   Family Trips &amp; Safety
                 </Link>
                 <Link href="/use-cases" className="hover:underline">

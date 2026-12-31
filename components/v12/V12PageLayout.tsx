@@ -246,42 +246,44 @@ export const V12_USE_CASES = [
 ] as const;
 
 export const V12_GLOSSARY = [
-  ["Family Hub", "The screen where every family member gets their own card with their own medicines, bills, health data and documents. Reminders, insights and WiseAI all pull from it."],
-  ["Module", "One of the 24 per-member areas LifeWise can track, such as Medicine Tracking, Doctors & Nearby Care, Digital Keys, Work & Shifts, or Assets & Vehicles. You switch on only what applies to each person."],
-  ["Caregiver", "A family member connected to another member's card. Caregivers receive the same reminders and alerts, and marking something done updates it for everyone."],
-  ["Family Ledger", "The family money module that records who paid, what was spent, who it was for, contributions and optional balances."],
-  ["Safe to Spend Today", "The daily amount Autopilot calculates after locking savings, EMIs, rent, bills, credit cards, SIPs and recurring cash costs, divided by the days left in the month."],
-  ["Fixed Money Shield", "The part of Autopilot that holds rent, EMIs, utility bills, credit cards and SIPs so they are reserved before you spend."],
-  ["Smart Bounce Shield", "Two warnings that help prevent an auto-debit bounce: a Salary-Week alert when 60% or more of EMIs fall between the 1st and 10th, and a 72-hour Low-Balance Check."],
-  ["New EMI Impact Check", "A forward-looking tool that shows how a new phone, bike or loan EMI would lower your daily Safe to Spend before you commit."],
-  ["Loan Killer", "A tool for an active loan that shows the interest saved and months cut by adding extra monthly payments or a lump sum."],
-  ["Money Leak Alert", "A Family and Pro feature that flags recurring waste, such as several overlapping subscriptions, and shows the possible yearly saving."],
-  ["Safety Net Funds", "Shared emergency pools with transparent contributions and approved withdrawals."],
-  ["Needs Your OK", "The review queue where optionally captured UPI payments wait. Nothing posts to your ledger until you approve it."],
-  ["WiseAI", "The built-in assistant that answers questions about your family's data in plain Hindi or English and can create reminders from voice."],
-  ["Senior Mode", "A setting with larger text, a simpler layout and better visibility, with a one-tap Taken button for parents."],
-  ["Safe Places", "Pinned locations such as Home or Work that can trigger arrival and leave alerts. They exist only when someone turns them on."],
-  ["Life Score", "A 0 to 100 score that combines medicine compliance, on-time bills, health vitals and routines."],
-  ["Quick Card", "An offline card, such as the hospital insurance card with a TPA helpline or an emergency medical card, ready to show when it matters."]
+  ["Family Hub", "The screen where every family member gets their own card with their own active modules out of 24. Reminders, 9 AI coaches, Family Chat, and Insights all pull from it without exposing private personal records."],
+  ["Module", "One of the 24 per-member areas LifeWise tracks across Care & Health (9), Money & Essentials (5), Daily Life & Productivity (7), and Home & Safety (3). Soft-disabling hides a module while preserving history."],
+  ["5 Permission Layers", "Independent backend checks separating Subscription Seats, Family Group Role (Owner, Admin, Member, Caregiver), Per-Module Access, Explicit Caregiver Consent, and Financial Sharing Rules."],
+  ["Family Money (Two-Layer)", "Strict separation between your private Personal Money history and explicitly shared Family Money expenses, using 4-choice rules (Add, Keep Personal, Always Share Category, Never Share)."],
+  ["Caregiver", "A consented family member connected to another member's card. Caregivers receive 30-minute missed-dose escalations and shared updates without automatically seeing private chats or personal spend."],
+  ["Safe to Spend Today", "The daily amount Autopilot calculates after locking savings, EMIs, rent, utility bills, credit cards, SIPs and recurring cash costs, divided by the days left in the month."],
+  ["Fixed Money Shield", "The part of Autopilot that holds rent, EMIs, utility bills, credit cards and SIPs so obligations are reserved before discretionary spending."],
+  ["Official Bill Pay", "Verified HTTPS utility, recharge, broadband, and UPI Pay handoff inside LifeWise that opens official platforms cleanly while storing zero UPI PINs or card CVVs."],
+  ["Smart Bounce Shield", "Two warnings that prevent auto-debit penalties: a Salary-Week alert when 60% or more of EMIs fall between the 1st and 10th, and a 72-hour Low-Balance Check."],
+  ["New EMI Impact Check", "A forward-looking simulator showing how a new phone, bike, travel plan, or loan EMI shifts monthly budget load (Comfortable, Tight, EMI Risk) and daily Safe to Spend."],
+  ["Loan Killer", "An active loan calculator showing total interest saved and tenure months cut when adding extra monthly payments or an annual lump sum."],
+  ["Doctors & Nearby Care", "The 24th member module covering 10 care categories, live hospital discovery, Doctor Appointments (12 specialties), and Health-to-Care cascades with Visit Summary Briefs."],
+  ["Trust Score (0-100)", "Transparent point breakdown (Official Brand Portal, Verified Phone, Website, Hours) across 30+ home service brands so appliance repair comparisons never invent fake ratings."],
+  ["Digital Keys", "Biometric-gated storage inside Money & Essentials for shared Wi-Fi passwords, society gate codes, and household passcodes."],
+  ["WiseAI & Voice Batch", "The module-aware assistant backed by 9 specialized coaches and multilingual speech batching in English, Hindi, and Gujarati that adds tasks, meds, and expenses in real time."],
+  ["Senior Mode", "Simplified large-type interface for parents with a one-tap Taken button, I'm OK check-in, fingerprint/Face ID App Lock, and instant SOS."],
+  ["Safe Places & Stop Dwell", "Opt-in Family Location with geofenced arrival alerts, QR Share invites (LOC codes), and Stop Dwell timeline summaries (e.g., Clinic 42m)."],
+  ["Life Score", "A unified 0 to 100 household discipline score combining medicine compliance (40%), on-time Autopilot bills (35%), and health vitals and routines (25%)."],
+  ["Quick Card", "An offline card, such as the hospital insurance card with TPA helpline or emergency Medical ID, ready to show even without mobile data."]
 ] as const;
 
 export const V12_SECURITY_ROWS = [
-  ["Location", "Only after you enable Family Location or Work and Shifts", "Live sharing, Safe Places, arrival and crash alerts", "You choose who sees it and for how long. Pause in one tap."],
-  ["Health", "Vitals, medicines, doses and appointments you log, plus Apple Health or Health Connect types you approve", "Reminders, adherence and trends", "Sharing with caregivers is a separate permission."],
-  ["Money", "Expenses, bills and subscriptions you enter, scan or import; optional UPI capture fields", "Ledger, Autopilot and Money Leak alerts", "Captured payments wait in Needs Your OK. No card numbers, UPI PINs or bank passwords."],
-  ["Documents", "Files you upload or import, including DigiLocker", "Vault and renewal alerts", "Visible only to you and people you authorise. Never sent to WiseAI."],
-  ["Voice and camera", "Only when you scan or speak", "Scan bills, voice reminders", "Switch them off in Permissions at any time."],
-  ["SMS and Gmail (optional)", "Android SMS and read-only Gmail from transactional senders, only if you opt in", "Auto-add expenses and reminders", "Decline and still add expenses by hand, scan or voice."]
+  ["Location", "Only after you enable Family Location, QR Share, or Work & Shifts", "Live sharing, Stop Dwell timeline, Safe Places, arrival and crash alerts", "You choose who sees it and for how long. Pause in one tap."],
+  ["Health & Wearables", "Vitals, medicines, doses and appointments you log, plus Apple Health or Health Connect types you approve", "Reminders, Health-to-Diet cascades and Doctor Visit Briefs", "Family visibility and Caregiver approvals use separate consent switches."],
+  ["Two-Layer Money", "Personal vs shared expenses, bills and subscriptions; optional Android UPI notification fields", "Safe to Spend, Family Money ledger, Bounce Shield & AC Spike checks", "Personal Money stays private; no card numbers, UPI PINs or bank CVVs stored."],
+  ["Vault & Digital Keys", "Files you upload or import via DigiLocker/Parivahan + Wi-Fi/gate Digital Keys", "Vault, 30/7/1d renewal alerts & biometric key lock", "Isolated in AWS S3; document images are never sent to WiseAI prompts."],
+  ["Smart OCR & Voice", "Only when you scan a prescription/RC/study question or tap Voice Batch", "Prescriptions, Vehicle RC/PUC, Study doubt solver & Whisper voice entries", "Processed only on tap; switch camera/mic off in Permissions anytime."],
+  ["SMS & Gmail (optional)", "Android SMS and allow-listed read-only travel/bill senders, only if you opt in", "Auto-add confirmed bills, flight/IRCTC cards & low-balance warnings", "Decline anytime; manual, voice and CSV/PDF import always work."]
 ] as const;
 
 export const V12_COMPARE_ROWS = [
   ["Reminds caregivers when a dose is missed", "Yes, within 30 minutes", "Usually no", "No", "Only if someone notices"],
-  ["Medicines, bills and insurance in one place", "Yes", "Reminders only", "Money only", "No"],
-  ["A card for each family member", "Yes (Family Hub)", "Usually one user", "Usually one user", "One shared chat"],
-  ["Real-time sync across caregivers", "Yes", "Varies", "Varies", "Manual"],
-  ["Voice reminders in Hindi and Gujarati", "Yes", "Varies", "Rare", "Voice notes only"],
-  ["Daily Safe to Spend and EMI shield", "Yes (Autopilot)", "No", "Some budgeting", "No"],
-  ["Consent-based family location", "Yes, opt-in", "No", "No", "Manual sharing"],
-  ["Senior Mode", "Yes", "Rare", "Rare", "Not applicable"],
-  ["Works offline, syncs later", "Yes", "Varies", "Varies", "Needs data"]
+  ["All 24 member modules + soft-disable", "Yes (Care, Money, Daily, Home)", "Reminders only", "Money only", "No"],
+  ["Two-layer Personal vs Family Money privacy", "Yes (4 smart rules + no leaks)", "No", "Single account", "Shared text chaos"],
+  ["5 separated Family Group & caregiver permissions", "Yes (Role + module scopes)", "No", "Usually shared login", "All-or-nothing group"],
+  ["Voice batch & 9 AI coaches in Hindi/Gujarati", "Yes (EN, HI, GU)", "Varies", "Rare", "Voice notes only"],
+  ["Daily Safe to Spend, Bounce Shield & Official Bill Pay", "Yes (Autopilot + HTTPS handoff)", "No", "Some budgeting", "No"],
+  ["Real-time Family Chat with dose/bill/refill actions", "Yes (2 MB cap + pin/mute)", "No", "No", "No structured actions"],
+  ["Consent location, Stop Dwell & Apple/Galaxy Watch", "Yes, opt-in + free SOS", "No", "No", "Manual location only"],
+  ["Senior Mode + Works offline, syncs later", "Yes", "Rare", "Rare", "Needs mobile data"]
 ] as const;

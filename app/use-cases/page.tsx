@@ -146,13 +146,13 @@ export default function UseCasesPage() {
                 <Link href="/features" className="hover:underline">
                   Explore All Modules
                 </Link>
-                <Link href="/guides/autopilot" className="hover:underline">
+                <Link href="/autopilot" className="hover:underline">
                   Autopilot Setup Guide
                 </Link>
-                <Link href="/guides/family-money" className="hover:underline">
+                <Link href="/family-money" className="hover:underline">
                   Shared Money &amp; Bills Guide
                 </Link>
-                <Link href="/guides/family-safety" className="hover:underline">
+                <Link href="/family-safety" className="hover:underline">
                   SOS &amp; Check-In Guide
                 </Link>
                 <Link href="/compare" className="hover:underline">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { LwIcon } from "@/components/v12/LwIcon";
+import { FeaturesExplorerClient } from "@/components/FeaturesExplorerClient";
 import { ShelfSectionV12 } from "@/components/v12/SetupAndShowcaseV12";
 import {
   V12_MODULES,
@@ -57,8 +58,24 @@ export default function FeaturesPage() {
               question="What can LifeWise track?"
               answer="LifeWise: Your Smart Life Assistant includes 24 per-member modules across Care & Health (9), Money & Essentials (5), Daily Life & Productivity (7), and Home & Safety (3), allowing Indian households to switch on only what fits each parent, spouse, or child. In 2026 benchmarks, our Family Hub model separates bill schedules from Family Money khata, includes Doctors & Nearby Care plus Digital Keys, routes missed doses to connected caregivers within 30 minutes, and protects vaults under India's DPDP Act 2023 safeguards with Free plans starting at Rs. 0 and annual Family tiers saving 37%."
             >
-              <div className="no-scrollbar mt-5 overflow-x-auto">
-                <table className="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
+              <div className="mt-5 grid gap-2.5 sm:hidden">
+                {[
+                  { grp: "Care & Health", cnt: "9 modules", cls: "text-[#5B3FE4]", desc: "Medicines, med stock, doctor visits, vitals, nearby doctors & AI triage, SOS, diet, fitness, wellness" },
+                  { grp: "Money & Essentials", cnt: "5 modules", cls: "text-[#9A3412]", desc: "Bills & official pay, subscriptions, Family Money khata, insurance & documents, Digital Keys" },
+                  { grp: "Daily Life & Productivity", cnt: "7 modules", cls: "text-[#065F46]", desc: "Daily routines, tasks, call check-ins, work & shifts, travel, study & custom trackers" },
+                  { grp: "Home & Safety", cnt: "3 modules", cls: "text-[#1D4ED8]", desc: "Assets & vehicles (RC/PUC), home AMC maintenance, live Family Location map & safe places" }
+                ].map((r) => (
+                  <div key={r.grp} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-slate-900">{r.grp}</span>
+                      <span className={`font-bold ${r.cls}`}>{r.cnt}</span>
+                    </div>
+                    <p className="mt-1 text-slate-700 leading-relaxed">{r.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden sm:block no-scrollbar mt-5 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-slate-200 text-slate-900">
                       <th className="py-2 pr-4 font-bold">Module Group</th>
@@ -103,6 +120,8 @@ export default function FeaturesPage() {
             </V12QuickAnswer>
           </div>
         </section>
+
+        <FeaturesExplorerClient />
 
         <ShelfSectionV12 />
 
@@ -168,36 +187,39 @@ export default function FeaturesPage() {
                 </div>
                 <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
                   <h3 className="font-display text-base font-bold text-[var(--ink)]">
-                    UPI Handoff, IRCTC Trips &amp; Shared Household Bills
+                    Two-Layer Family Money, Official Bill Pay &amp; AC Spike Checks
                   </h3>
                   <p className="mt-1.5">
-                    Track recurring maid, milk, tuition, credit card, and broadband dues in Shared Home Bills with Paid/Unpaid toggles and instant GPay UPI launches. Attach train or flight bookings to Family Trips so relatives follow live ETAs without endless calls.
+                    Personal payments remain completely private unless added or auto-ruled into Family Money via 4 clear rules. Track maid, milk, tuition, and utilities with Paid/Unpaid toggles, verified HTTPS Official Bill Pay, 1-tap UPI settle, and automatic AC Service Center checks on power bill spikes (&ge;30%).
                   </p>
                 </div>
                 <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
                   <h3 className="font-display text-base font-bold text-[var(--ink)]">
-                    Hindi &amp; English WiseAI + Life Score Discipline
+                    9 Specialized AI Coaches, Family Chat &amp; 5 Permission Layers
                   </h3>
                   <p className="mt-1.5">
-                    Ask WiseAI everyday questions such as when Papa&apos;s evening tablet was confirmed or what insurance renewal arrives next week, grounded strictly in family entries. Track steady household resilience with Life Score across health, bills, safety, and vault readiness.
+                    Ask WiseAI in English, Hindi, or Gujarati across 49 deep-link actions, split compound Voice Batch instructions into tasks and expenses, run Diet Calorie Balance or 20M/40M/80M Study Question Papers, coordinate via Real-Time Family Chat (with shared dose/bill/refill cards), and keep 5 strict permission layers separating seats, roles, health, and personal spend.
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[var(--v)]">
-                <Link href="/guides/autopilot" className="hover:underline">
+                <Link href="/autopilot" className="hover:underline">
                   Autopilot Deep Guide
                 </Link>
-                <Link href="/guides/medicine-reminders" className="hover:underline">
+                <Link href="/medicine-reminders" className="hover:underline">
                   Medicine Care Guide
                 </Link>
-                <Link href="/guides/family-hub" className="hover:underline">
+                <Link href="/family-hub" className="hover:underline">
                   Family Hub Guide
                 </Link>
-                <Link href="/guides/family-money" className="hover:underline">
+                <Link href="/family-money" className="hover:underline">
                   Family Money Guide
                 </Link>
-                <Link href="/guides/wise-ai" className="hover:underline">
-                  WiseAI Guide
+                <Link href="/wiseai" className="hover:underline">
+                  WiseAI &amp; 9 AI Coaches Guide
+                </Link>
+                <Link href="/family-safety" className="hover:underline">
+                  Safety, Wearables &amp; Home Care
                 </Link>
                 <Link href="/pricing" className="hover:underline">
                   Compare Module Tiers

@@ -93,7 +93,7 @@ export default function PricingPage() {
                 <Link href="/features" className="hover:underline">
                   Full Module Comparison
                 </Link>
-                <Link href="/guides/autopilot" className="hover:underline">
+                <Link href="/autopilot" className="hover:underline">
                   Autopilot ROI Breakdown
                 </Link>
                 <Link href="/support" className="hover:underline">

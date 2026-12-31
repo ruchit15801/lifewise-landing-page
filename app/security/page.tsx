@@ -192,7 +192,7 @@ export default function SecurityPage() {
                 <Link href="/support" className="hover:underline">
                   Contact Privacy Team
                 </Link>
-                <Link href="/guides/wise-ai" className="hover:underline">
+                <Link href="/wiseai" className="hover:underline">
                   WiseAI Data Rules
                 </Link>
                 <Link href="/faq" className="hover:underline">
